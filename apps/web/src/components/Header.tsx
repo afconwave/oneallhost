@@ -8,13 +8,13 @@ import { SubPromoBanner } from './nav/SubPromoBanner';
 export const Header: React.FC = () => {
   return (
     <header className="w-full bg-white z-50 relative border-0 shadow-none">
-      {/* Tier 1: Namecheap-Style Light Utility Bar (GeoCurrency, Sign in, Cart, Search) */}
+      {/* Tier 1: Top Light Auxiliary Bar */}
       <TopAuxiliaryBar />
 
-      {/* Tier 2: Clean White Main Nav with Full Logo, Floating Badges & Mega-Menu */}
+      {/* Tier 2: Main Navigation Bar with Logo and Top Floating Badges */}
       <MainNav />
 
-      {/* Tier 3: Sub Promo Announcement Strip */}
+      {/* Tier 3: Sub Promo Announcement Bar */}
       <SubPromoBanner />
     </header>
   );

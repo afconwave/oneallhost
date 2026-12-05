@@ -30,7 +30,10 @@ export const CheckoutFlow: React.FC = () => {
   const { geoConfig } = useGeoCurrency();
 
   const initialDomain = searchParams.get('domain') || 'mybusiness.com';
-  const isRenewMode = searchParams.get('mode') === 'renew';
+  const modeParam = (searchParams.get('mode') || searchParams.get('type') || '').toLowerCase();
+  const isRenewMode = modeParam === 'renew';
+  const isTransferMode = modeParam === 'transfer';
+  const initialEppParam = searchParams.get('epp') || '';
   const initialPromoParam = searchParams.get('promo') || '';
   const initialHostingParam = searchParams.get('add') || '';
 
@@ -38,6 +41,7 @@ export const CheckoutFlow: React.FC = () => {
 
   // Order configuration
   const [domainInput, setDomainInput] = useState<string>(initialDomain);
+  const [eppCode, setEppCode] = useState<string>(initialEppParam);
   const [pricing, setPricing] = useState<{ hosting_starter?: number; domain_extensions?: { tld: string; base: number; markup: number }[] }>({});
   const [hostingCatalog, setHostingCatalog] = useState<HostingCatalogOption[]>([]);
   const [selectedPlanId, setSelectedPlanId] = useState<string>(initialHostingParam || 'shared-starter');
@@ -302,10 +306,11 @@ export const CheckoutFlow: React.FC = () => {
     async (paymentReference: string) => {
       const items: any[] = [
         {
-          kind: isRenewMode ? 'renew' : 'domain',
+          kind: isTransferMode ? 'transfer' : isRenewMode ? 'renew' : 'domain',
           domainName: summary.domain,
           years: 1,
           whoisPrivacy: summary.addPrivacy,
+          ...(isTransferMode ? { authCode: eppCode.trim() } : {}),
         },
       ];
       if (summary.addHosting && activeHostingPlan) {
@@ -334,7 +339,7 @@ export const CheckoutFlow: React.FC = () => {
         setFulfillmentResults([]);
       }
     },
-    [summary.domain, summary.addPrivacy, summary.addHosting, summary.appliedPromo, activeHostingPlan, isRenewMode]
+    [summary.domain, summary.addPrivacy, summary.addHosting, summary.appliedPromo, activeHostingPlan, isRenewMode, isTransferMode, eppCode]
   );
 
   // Countdown + real invoice polling while pending
@@ -566,6 +571,23 @@ export const CheckoutFlow: React.FC = () => {
                         </span>
                       </div>
                     </div>
+
+                    {isTransferMode && (
+                      <div>
+                        <label htmlFor="checkout-epp" className="block text-xs font-bold text-[#111111] mb-1.5">
+                          EPP Authorization Code (for Inbound Transfer)
+                        </label>
+                        <input
+                          id="checkout-epp"
+                          type="text"
+                          required
+                          value={eppCode}
+                          onChange={(e) => setEppCode(e.target.value)}
+                          placeholder="Enter EPP / Auth code from current registrar"
+                          className="w-full h-10 px-3 border border-[#D1D5DB] rounded-md text-xs text-[#111111] focus:outline-none focus:border-[#0D3B85]"
+                        />
+                      </div>
+                    )}
 
                     <div className="space-y-3">
                       <div className="text-xs font-bold text-[#111111]">Cloud Hosting &amp; Add-ons</div>

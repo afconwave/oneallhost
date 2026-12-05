@@ -60,6 +60,29 @@ ordersRouter.post('/fulfill', async (req: Request, res: Response) => {
       } else {
         results.push({ kind, ok: false, error: nc.error });
       }
+    } else if (kind === 'transfer' && item.domainName) {
+      if (!item.authCode || !String(item.authCode).trim()) {
+        results.push({ kind, ok: false, error: 'EPP authorization code is required for domain transfer' });
+        continue;
+      }
+      const years = Math.max(1, Number(item.years) || 1);
+      const nc = await namecheapService.transfer(item.domainName, String(item.authCode).trim(), years);
+      if (nc.success) {
+        const domain = await db.domainsRepo.create({
+          userId: user.id,
+          name: String(item.domainName).toLowerCase(),
+          registrar: 'Oneallhost / Namecheap',
+          expiresAt: new Date(Date.now() + years * 365 * 86400000).toISOString().split('T')[0],
+          status: 'active',
+          whoisPrivacy: item.whoisPrivacy ?? true,
+          transferLock: true,
+          autoRenew: true,
+          nameservers: ['ns1.oneallhost.com', 'ns2.oneallhost.com'],
+        });
+        results.push({ kind, ok: true, domain, registrar: nc });
+      } else {
+        results.push({ kind, ok: false, error: nc.error });
+      }
     } else if (kind === 'hosting' && item.planId && item.domain) {
       const plan = CATALOG.find((p) => p.id === item.planId);
       if (!plan) {

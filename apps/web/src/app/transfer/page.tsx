@@ -1,17 +1,30 @@
 'use client';
 
-import React, { useState } from 'react';
-import Link from 'next/link';
+import React, { useState, useEffect } from 'react';
+import { ArrowLeftRight } from 'lucide-react';
 import { Header } from '../../components/Header';
 import { Footer } from '../../components/Footer';
 
 export default function TransferPage() {
   const [domainToTransfer, setDomainToTransfer] = useState('');
+  const [authCode, setAuthCode] = useState('');
+
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      const q = new URLSearchParams(window.location.search).get('domain');
+      if (q) setDomainToTransfer(q);
+    }
+  }, []);
 
   const handleTransferSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (domainToTransfer.trim()) {
-      window.location.href = `/checkout?domain=${encodeURIComponent(domainToTransfer)}&type=transfer`;
+      const params = new URLSearchParams({
+        domain: domainToTransfer.trim(),
+        mode: 'transfer',
+      });
+      if (authCode.trim()) params.set('epp', authCode.trim());
+      window.location.href = `/checkout?${params.toString()}`;
     }
   };
 
@@ -32,22 +45,30 @@ export default function TransferPage() {
             Get +1 Year FREE domain registration extension when you transfer. Plus zero-downtime free hosting migration handled by our experts.
           </p>
 
-          {/* Transfer Search Input */}
+          {/* Flat Transfer Search Input */}
           <form onSubmit={handleTransferSubmit} className="max-w-2xl mx-auto pt-4">
-            <div className="flex flex-col sm:flex-row items-center gap-2 bg-white p-2 rounded-2xl shadow-xl">
-              <div className="flex-1 flex items-center gap-3 px-4 w-full">
-                <i className="fa-solid fa-arrow-right-arrow-left text-[#6B6E68]" />
+            <div className="flex flex-col sm:flex-row items-stretch gap-2 bg-white p-2 rounded-md border border-white/20">
+              <div className="flex-1 flex items-center gap-2.5 px-3">
+                <ArrowLeftRight className="w-4 h-4 text-[#6B6E68] shrink-0" />
                 <input
                   type="text"
+                  required
                   value={domainToTransfer}
                   onChange={(e) => setDomainToTransfer(e.target.value)}
-                  placeholder="Enter your domain to transfer (e.g. mybrand.com)"
-                  className="w-full h-11 text-sm text-[#111111] placeholder:text-[#6B6E68] outline-none font-medium bg-transparent"
+                  placeholder="Domain (e.g. mybrand.com)"
+                  className="w-full h-10 text-xs sm:text-sm text-[#111111] placeholder:text-[#6B6E68] outline-none font-medium bg-transparent"
                 />
               </div>
+              <input
+                type="text"
+                value={authCode}
+                onChange={(e) => setAuthCode(e.target.value)}
+                placeholder="EPP Auth Code (optional)"
+                className="sm:w-44 h-10 px-3 text-xs text-[#111111] placeholder:text-[#6B6E68] bg-[#F9FAFB] border border-[#E5E7EB] rounded-md outline-none focus:border-[#0D3B85]"
+              />
               <button
                 type="submit"
-                className="w-full sm:w-auto h-11 px-8 bg-[#D32F2F] hover:bg-red-700 text-white font-extrabold text-xs rounded-xl transition-colors cursor-pointer shrink-0"
+                className="w-full sm:w-auto h-10 px-6 bg-[#D32F2F] hover:bg-red-700 text-white font-extrabold text-xs rounded-md transition-colors cursor-pointer shrink-0"
               >
                 Transfer Now
               </button>

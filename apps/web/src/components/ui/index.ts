@@ -1,5 +1,4 @@
 export { CountrySelect } from './CountrySelect';
-export { InteractiveDotGrid } from './InteractiveDotGrid';
 export {
   MtnMomoBadge,
   OrangeMoneyBadge,
@@ -12,4 +11,3 @@ export {
   CryptoBadge,
   DynamicLocalPaymentBadges,
 } from './PaymentBrandBadges';
-export { SmoothScroll } from './SmoothScroll';

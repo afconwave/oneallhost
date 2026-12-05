@@ -47,11 +47,11 @@ export default function AboutPage() {
         </div>
 
         {/* Global Edge Infrastructure Display */}
-        <div className="rounded-2xl border border-[#EBEBE7] overflow-hidden shadow-sm bg-black relative min-h-[320px]">
+        <div className="rounded-2xl border border-[#EBEBE7] overflow-hidden shadow-sm bg-[#091F44] relative min-h-[320px]">
           <img
-            src="/images/DomainandHosting/oneallhosternear.png"
+            src="/images/hero/hero-backdrop.png"
             alt="Oneallhost Global Anycast Mesh"
-            className="w-full h-80 object-cover opacity-85"
+            className="w-full h-80 object-cover opacity-85 tint-oneallhost-blue"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex items-end p-6 text-white">
             <div>

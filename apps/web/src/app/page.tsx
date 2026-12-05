@@ -1,16 +1,14 @@
 import React from 'react';
 import { Header } from '../components/Header';
 import { HeroSection } from '../components/home/HeroSection';
-import { TopDealsSection } from '../components/home/TopDealsSection';
-import { DomainAndStagingSpotlight } from '../components/home/DomainAndStagingSpotlight';
+import { ProductOffersSection } from '../components/home/ProductOffersSection';
 import { EveryStepFeatureSection } from '../components/home/EveryStepFeatureSection';
-import { ReliabilityNumbersSection } from '../components/home/ReliabilityNumbersSection';
-import { ConfidenceComparisonSection } from '../components/home/ConfidenceComparisonSection';
-import { PricingMatrixSection } from '../components/home/PricingMatrixSection';
+import { AiBentoSection } from '../components/home/AiBentoSection';
 import { ReviewsSection } from '../components/home/ReviewsSection';
 import { SupportedPaymentMethodsSection } from '../components/home/SupportedPaymentMethodsSection';
+import { NewsletterSection } from '../components/home/NewsletterSection';
 import { FaqSection } from '../components/home/FaqSection';
-import { BottomCtaSection } from '../components/home/BottomCtaSection';
+import { PreFooterCtaSection } from '../components/home/PreFooterCtaSection';
 import { Footer } from '../components/Footer';
 
 export default function HomePage() {
@@ -19,41 +17,28 @@ export default function HomePage() {
       <Header />
 
       <main className="flex-1">
-        {/* 1. Hero Section */}
+        {/* 1. Dark Black + Oneallhost Blue Hero & Search */}
         <HeroSection />
 
-        {/* 2. Top Deals & Promotional Matrix */}
-        <TopDealsSection />
+        {/* 2. Press Bar, 3-Col Dark Pricing & 4-Col Offer Cards */}
+        <ProductOffersSection />
 
-        {/* 3. Permanent Domains & Subdomain Staging Spotlight */}
-        <DomainAndStagingSpotlight />
-
-        {/* 4. Every Step to Online Success Feature Blocks */}
+        {/* 3. White/Ice-Blue Tools Showcase & Namecheap Steps */}
         <EveryStepFeatureSection />
 
-        {/* 5. Infrastructure Reliability Numbers */}
-        <ReliabilityNumbersSection />
+        {/* 4. Dark Infrastructure Co-Pilot Bento & Power Cards */}
+        <AiBentoSection />
 
-        {/* 6. Feature Comparison Matrix */}
-        <ConfidenceComparisonSection />
-
-        {/* 7. Plans & Pricing Matrix */}
-        <PricingMatrixSection />
-
-        {/* 8. Verified Customer Testimonials & Reviews */}
+        {/* 5. Light Testimonials, Payments, Newsletter & FAQs */}
         <ReviewsSection />
-
-        {/* 9. Supported Mobile Money & Card Payment Methods */}
         <SupportedPaymentMethodsSection />
-
-        {/* 10. Frequently Asked Questions Accordion */}
+        <NewsletterSection />
         <FaqSection />
 
-        {/* 11. Bottom Call to Action */}
-        <BottomCtaSection />
+        {/* 6. Dark Pre-Footer CTA with Oneallhost Blue Glow */}
+        <PreFooterCtaSection />
       </main>
 
-      {/* 12. Multi-Column Mega-Footer */}
       <Footer />
     </div>
   );

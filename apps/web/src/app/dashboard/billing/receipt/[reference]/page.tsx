@@ -6,19 +6,20 @@ import Link from 'next/link';
 import { clientAuthHeaders } from '../../../../../lib/session';
 
 export default function ReceiptPage() {
-  const params = useParams<{ reference: string }>();
+  const params = useParams();
+  const reference = Array.isArray(params?.reference) ? params.reference[0] : String(params?.reference || '');
   const [receipt, setReceipt] = useState<any>(null);
   const [error, setError] = useState('');
 
   useEffect(() => {
-    fetch(`/api/receipts/${encodeURIComponent(params.reference)}`, { headers: clientAuthHeaders() })
+    fetch(`/api/receipts/${encodeURIComponent(reference)}`, { headers: clientAuthHeaders() })
       .then((r) => r.json())
       .then((d) => {
         if (d.receipt) setReceipt(d.receipt);
         else setError(d.error || 'Receipt not found');
       })
       .catch(() => setError('Could not load receipt'));
-  }, [params.reference]);
+  }, [reference]);
 
   if (error) {
     return <div className="p-8 text-sm text-red-700">{error} — <Link href="/dashboard/billing" className="underline">Back to billing</Link></div>;

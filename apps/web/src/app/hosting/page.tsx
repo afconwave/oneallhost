@@ -153,7 +153,7 @@ export default function HostingPage() {
             {/* Right Side Illustration */}
             <div className="flex justify-center lg:justify-end">
               <img
-                src="/images/platform/hosting-illustration.svg"
+                src="/images/platform/find-a-hosting.svg"
                 alt="Cloud Hosting Servers"
                 className="w-full max-w-md h-auto object-contain"
               />

@@ -21,7 +21,7 @@ const SITE_LINKS = [
   { title: 'Subdomain Staging Rentals', href: '/domains/rentals', category: 'Domains' },
   { title: 'Shared Web Hosting', href: '/hosting/shared', category: 'Hosting' },
   { title: 'Managed WordPress Cloud', href: '/wordpress', category: 'WordPress' },
-  { title: 'Private Business Email', href: '/email', category: 'Email' },
+  { title: 'Private Business Email', href: '/hosting/email', category: 'Email' },
   { title: 'Cameroon Business Registration', href: '/apps/business-registration-cameroon', category: 'Apps' },
   { title: 'SSL Certificates', href: '/security/ssl-certificates', category: 'Security' },
   { title: 'Domain Transfer (+1 Yr Free)', href: '/domains/transfer', category: 'Transfer' },
@@ -232,11 +232,11 @@ export const TopAuxiliaryBar: React.FC = () => {
   };
 
   return (
-    <div className="bg-[#F0F3F9] text-[#333333] text-xs py-1 px-3 sm:px-8 border-0 relative z-50 font-sans">
+    <div className="bg-[#F0F3F9] text-[#111111] text-xs py-1.5 px-3 sm:px-8 border-b border-[#E3E6EE] relative z-50 font-sans">
       <div className="max-w-7xl mx-auto flex items-center justify-between gap-2">
         {/* Left Aux Links */}
         <div className="flex items-center gap-2.5 sm:gap-4 font-medium shrink-0">
-          <Link href="/dashboard/support" className="hidden md:inline-block hover:text-[#0D3B85] transition-colors">
+          <Link href="/help-center/live-chat" className="hidden md:inline-block hover:text-[#0D3B85] transition-colors">
             Contact us
           </Link>
 
@@ -264,10 +264,10 @@ export const TopAuxiliaryBar: React.FC = () => {
                   e.preventDefault();
                   setIsSignInOpen(!isSignInOpen);
                 }}
-                className="inline-flex items-center px-2.5 py-0.5 sm:px-3 sm:py-1 bg-[#0D3B85] hover:bg-[#1B6FC9] text-white font-bold rounded-lg transition-colors shadow-2xs cursor-pointer text-[11px] sm:text-xs gap-1"
+                className="inline-flex items-center px-2.5 py-0.5 sm:px-3 sm:py-1 bg-[#0D3B85] hover:bg-[#1B6FC9] text-white font-bold rounded-full transition-colors shadow-2xs cursor-pointer text-[11px] sm:text-xs gap-1"
               >
                 <i className="fa-solid fa-gauge-high text-[10px] sm:text-[11px]" />
-                <span>Dashboard</span>
+                <span>Onepanel</span>
                 <i className="fa-solid fa-chevron-down text-[8px] sm:text-[9px] opacity-80" />
               </Link>
             ) : (
@@ -277,11 +277,11 @@ export const TopAuxiliaryBar: React.FC = () => {
                   e.preventDefault();
                   setIsSignInOpen(!isSignInOpen);
                 }}
-                className="inline-flex items-center px-2.5 py-0.5 sm:px-3 sm:py-1 bg-white hover:bg-white/90 text-[#111111] font-bold rounded-lg transition-colors shadow-2xs cursor-pointer text-[11px] sm:text-xs"
+                className="inline-flex items-center px-2.5 py-0.5 sm:px-3 sm:py-1 bg-white hover:bg-gray-50 border border-[#DCDDD8] text-[#111111] font-bold rounded-full transition-colors cursor-pointer text-[11px] sm:text-xs"
               >
                 <i className="fa-solid fa-user text-[10px] sm:text-[11px] mr-1 text-[#0D3B85]" />
                 <span>Sign in</span>
-                <i className="fa-solid fa-chevron-down text-[8px] sm:text-[9px] ml-1 opacity-60" />
+                <i className="fa-solid fa-chevron-down text-[8px] sm:text-[9px] ml-1 opacity-70" />
               </Link>
             )}
 
@@ -496,7 +496,7 @@ export const TopAuxiliaryBar: React.FC = () => {
                       </div>
 
                       <Link href="/checkout" className="block">
-                        <button className="w-full h-8 bg-[#FF5A27] hover:bg-[#e04a1b] text-white font-bold text-xs rounded-lg transition-colors cursor-pointer">
+                        <button className="w-full h-8 bg-[#0D3B85] hover:bg-[#1B6FC9] text-white font-bold text-xs rounded-lg transition-colors cursor-pointer">
                           View Cart &amp; Checkout
                         </button>
                       </Link>

@@ -1,11 +1,9 @@
 export { HeroSection } from './HeroSection';
-export { TopDealsSection } from './TopDealsSection';
-export { DomainAndStagingSpotlight } from './DomainAndStagingSpotlight';
+export { ProductOffersSection } from './ProductOffersSection';
+export { AiBentoSection } from './AiBentoSection';
 export { EveryStepFeatureSection } from './EveryStepFeatureSection';
-export { ReliabilityNumbersSection } from './ReliabilityNumbersSection';
-export { ConfidenceComparisonSection } from './ConfidenceComparisonSection';
-export { PricingMatrixSection } from './PricingMatrixSection';
-export { FaqSection } from './FaqSection';
-export { BottomCtaSection } from './BottomCtaSection';
 export { ReviewsSection } from './ReviewsSection';
+export { NewsletterSection } from './NewsletterSection';
 export { SupportedPaymentMethodsSection } from './SupportedPaymentMethodsSection';
+export { FaqSection } from './FaqSection';
+export { PreFooterCtaSection } from './PreFooterCtaSection';

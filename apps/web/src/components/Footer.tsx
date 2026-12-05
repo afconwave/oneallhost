@@ -25,8 +25,8 @@ export const Footer: React.FC = () => {
             Need help? We&apos;re always here for you.
           </span>
           <Link
-            href="/support"
-            className="inline-flex items-center gap-2 px-5 py-2 rounded-lg bg-[#2C6E63] hover:bg-[#23584F] text-white text-xs font-bold transition-colors shadow-xs"
+            href="/help-center/live-chat"
+            className="inline-flex items-center gap-2 px-5 py-2 rounded-lg bg-[#0D3B85] hover:bg-[#1B6FC9] text-white text-xs font-bold transition-colors shadow-xs"
           >
             <MessageSquare className="w-4 h-4 fill-white" />
             <span>Go to Live Chat page</span>
@@ -34,8 +34,8 @@ export const Footer: React.FC = () => {
         </div>
       </div>
 
-      {/* 2. Main Dark Mega-Footer Body */}
-      <div className="w-full bg-[#181818] text-[#D1D5DB] pt-14 pb-12 px-4 sm:px-6 lg:px-8">
+      {/* 2. Main Dark Navy Mega-Footer Body */}
+      <div className="w-full bg-[#071736] text-[#CBD5E1] pt-14 pb-12 px-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8">
             
@@ -51,13 +51,13 @@ export const Footer: React.FC = () => {
 
               <div className="space-y-2 text-xs font-semibold">
                 <div>
-                  <Link href="/about" className="text-white hover:text-[#DE3723] transition-colors inline-flex items-center gap-1.5 group">
+                  <Link href="/about" className="text-white hover:text-[#9CCC65] transition-colors inline-flex items-center gap-1.5 group">
                     <span>About Oneallhost</span>
                     <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
                   </Link>
                 </div>
                 <div>
-                  <Link href="/about" className="text-white hover:text-[#DE3723] transition-colors inline-flex items-center gap-1.5 group">
+                  <Link href="/blog" className="text-white hover:text-[#9CCC65] transition-colors inline-flex items-center gap-1.5 group">
                     <span>Read our blog</span>
                     <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
                   </Link>
@@ -81,11 +81,11 @@ export const Footer: React.FC = () => {
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="you@yours.com"
-                      className="h-10 px-3.5 bg-[#262626] border border-[#3A3A3A] text-white text-xs rounded-l-md outline-none focus:border-[#DE3723] w-full placeholder:text-[#6B7280]"
+                      className="h-10 px-3.5 bg-[#091F44] border border-white/15 text-white text-xs rounded-l-md outline-none focus:border-[#7CB342] w-full placeholder:text-[#94A3B8]"
                     />
                     <button
                       type="submit"
-                      className="h-10 px-5 bg-[#DE3723] hover:bg-[#C52D1C] text-white font-bold text-xs rounded-r-md transition-colors shrink-0"
+                      className="h-10 px-5 bg-[#7CB342] hover:bg-[#4E7525] text-white font-bold text-xs rounded-r-md transition-colors shrink-0 cursor-pointer"
                     >
                       Join
                     </button>
@@ -139,7 +139,7 @@ export const Footer: React.FC = () => {
                     <li><Link href="/domains/transfer" className="hover:text-white transition-colors">Domain Transfer</Link></li>
                     <li><Link href="/domains/explore-new-tlds" className="hover:text-white transition-colors">New TLDs</Link></li>
                     <li><Link href="/domains/personal" className="hover:text-white transition-colors">Personal Domain</Link></li>
-                    <li><Link href="/domains/market" className="hover:text-white transition-colors">Oneallhost Market</Link></li>
+                    <li><Link href="/market" className="hover:text-white transition-colors">Oneallhost Market</Link></li>
                     <li><Link href="/domains/whois" className="hover:text-white transition-colors">Whois Lookup</Link></li>
                     <li><Link href="/security/premiumdns" className="hover:text-white transition-colors">PremiumDNS</Link></li>
                     <li><Link href="/domains/freedns" className="hover:text-white transition-colors">FreeDNS</Link></li>
@@ -192,13 +192,13 @@ export const Footer: React.FC = () => {
                     <li>
                       <Link href="/security/protect-website" className="hover:text-white transition-colors inline-flex items-center gap-1">
                         <span>Website Security</span>
-                        <span className="bg-[#DE3723] text-white text-[9px] font-extrabold px-1 py-0.2 rounded">NEW</span>
+                        <span className="bg-[#1B6FC9] text-white text-[9px] font-extrabold px-1 py-0.2 rounded">NEW</span>
                       </Link>
                     </li>
                     <li>
                       <Link href="/security/fix-hacked-website" className="hover:text-white transition-colors inline-flex items-center gap-1">
                         <span>Fix Hacked Website</span>
-                        <span className="bg-[#DE3723] text-white text-[9px] font-extrabold px-1 py-0.2 rounded">SOS</span>
+                        <span className="bg-[#0D3B85] text-white text-[9px] font-extrabold px-1 py-0.2 rounded">SOS</span>
                       </Link>
                     </li>
                     <li><Link href="/security/premiumdns" className="hover:text-white transition-colors">PremiumDNS</Link></li>
@@ -206,13 +206,13 @@ export const Footer: React.FC = () => {
                     <li>
                       <Link href="/vpn" className="hover:text-white transition-colors inline-flex items-center gap-1">
                         <span>FastVPN</span>
-                        <span className="bg-[#DE3723] text-white text-[9px] font-extrabold px-1 py-0.2 rounded">UPDATED</span>
+                        <span className="bg-[#7CB342] text-white text-[9px] font-extrabold px-1 py-0.2 rounded">UPDATED</span>
                       </Link>
                     </li>
                     <li>
                       <Link href="/cyber-insurance" className="hover:text-white transition-colors inline-flex items-center gap-1">
                         <span>Cyber Insurance</span>
-                        <span className="bg-[#DE3723] text-white text-[9px] font-extrabold px-1 py-0.2 rounded">NEW</span>
+                        <span className="bg-[#1B6FC9] text-white text-[9px] font-extrabold px-1 py-0.2 rounded">NEW</span>
                       </Link>
                     </li>
                     <li><Link href="/security/2fa-two-factor-authentication" className="hover:text-white transition-colors">2FA</Link></li>
@@ -240,11 +240,11 @@ export const Footer: React.FC = () => {
                 <div>
                   <h4 className="font-bold text-white uppercase tracking-wider mb-2 text-xs inline-flex items-center gap-1">
                     <span>Transfer to Us</span>
-                    <span className="bg-[#DE3723] text-white text-[9px] font-extrabold px-1 py-0.2 rounded">TRY ME</span>
+                    <span className="bg-[#1B6FC9] text-white text-[9px] font-extrabold px-1 py-0.2 rounded">TRY ME</span>
                   </h4>
                   <ul className="space-y-1.5 text-[#9CA3AF]">
                     <li><Link href="/domains/transfer" className="hover:text-white transition-colors">Domain Transfer</Link></li>
-                    <li><Link href="/hosting/hosting-migrate-to-oneallhost" className="hover:text-white transition-colors">Migrate Hosting</Link></li>
+                    <li><Link href="/hosting/migrate" className="hover:text-white transition-colors">Migrate Hosting</Link></li>
                     <li><Link href="/wordpress/migrate" className="hover:text-white transition-colors">Migrate WordPress</Link></li>
                   </ul>
                 </div>
@@ -259,7 +259,7 @@ export const Footer: React.FC = () => {
 
                 <div className="pt-2">
                   <h4 className="font-bold text-white uppercase tracking-wider mb-2 text-xs">
-                    <Link href="/promos" className="hover:text-[#DE3723] transition-colors">Promos</Link>
+                    <Link href="/promos" className="hover:text-[#9CCC65] transition-colors">Promos</Link>
                   </h4>
                 </div>
               </div>
@@ -268,7 +268,7 @@ export const Footer: React.FC = () => {
               <div className="space-y-4">
                 <div>
                   <h4 className="font-bold text-white uppercase tracking-wider mb-2 text-xs">
-                    <Link href="/guru-guides" className="hover:text-[#DE3723] transition-colors">Guru Guides</Link>
+                    <Link href="/guru-guides" className="hover:text-[#9CCC65] transition-colors">Guru Guides</Link>
                   </h4>
                 </div>
 
@@ -279,7 +279,7 @@ export const Footer: React.FC = () => {
                     <li><Link href="/support/knowledgebase" className="hover:text-white transition-colors">Knowledgebase</Link></li>
                     <li><Link href="/dashboard/support" className="hover:text-white transition-colors">Submit Ticket</Link></li>
                     <li><Link href="/help-center/live-chat" className="hover:text-white transition-colors">Live Chat</Link></li>
-                    <li><Link href="/support/report-abuse" className="hover:text-white transition-colors">Report Abuse</Link></li>
+                    <li><Link href="/help-center" className="hover:text-white transition-colors">Report Abuse</Link></li>
                   </ul>
                 </div>
 
@@ -363,13 +363,13 @@ export const Footer: React.FC = () => {
 
                 <div className="pt-2 space-y-2">
                   <h4 className="font-bold text-white uppercase tracking-wider text-xs">
-                    <Link href="/careers" className="hover:text-[#DE3723] transition-colors">Careers</Link>
+                    <Link href="/careers" className="hover:text-[#9CCC65] transition-colors">Careers</Link>
                   </h4>
                   <h4 className="font-bold text-white uppercase tracking-wider text-xs">
-                    <Link href="/affiliates" className="hover:text-[#DE3723] transition-colors">Affiliates</Link>
+                    <Link href="/affiliates" className="hover:text-[#9CCC65] transition-colors">Affiliates</Link>
                   </h4>
                   <h4 className="font-bold text-white uppercase tracking-wider text-xs">
-                    <a href="mailto:feedback@oneallhost.com?subject=Send%20us%20Feedback" className="hover:text-[#DE3723] transition-colors">Send us Feedback</a>
+                    <a href="mailto:feedback@oneallhost.com?subject=Send%20us%20Feedback" className="hover:text-[#9CCC65] transition-colors">Send us Feedback</a>
                   </h4>
                 </div>
               </div>
@@ -378,7 +378,7 @@ export const Footer: React.FC = () => {
           </div>
 
           {/* 4. Single-line Dark Legal / Copyright Strip */}
-          <div className="mt-14 pt-8 border-t border-[#2B2B2B] flex flex-col md:flex-row items-start md:items-center justify-between gap-4 text-[11px] text-[#9CA3AF]">
+          <div className="mt-14 pt-8 border-t border-white/10 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 text-[11px] text-[#94A3B8]">
             <div>
               <p>The entirety of this site is protected by copyright © 2000–2026 Oneallhost, Inc.</p>
               <p className="text-[10px] text-[#6B7280]">4600 East Washington Street, Suite 300, Phoenix, AZ 85034, USA</p>

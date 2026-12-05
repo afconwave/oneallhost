@@ -1,5 +1,5 @@
 @media print {
-  header, footer, nav, aside, .print\\:hidden, [data-print-hide] {
+  header, footer, nav, aside, .print\:hidden, [data-print-hide] {
     display: none !important;
   }
   body {

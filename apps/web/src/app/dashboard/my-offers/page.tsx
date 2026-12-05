@@ -104,7 +104,7 @@ export default function DashboardOffersPage() {
           >
             <div className="space-y-2">
               <div className="flex items-center justify-between">
-                <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#FFF2ED] text-[#FF5A27]">
+                <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#EBF3FE] text-[#0D3B85]">
                   {offer.badge}
                 </span>
                 <span className="text-xs font-black text-[#008A5E] bg-[#E8F8F3] px-2.5 py-0.5 rounded-full">
@@ -125,7 +125,7 @@ export default function DashboardOffersPage() {
               </div>
 
               <Link href={offer.link}>
-                <button className="h-8 px-4 bg-[#FF5A27] hover:bg-[#e04a1b] text-white font-bold text-xs rounded-lg transition-colors cursor-pointer inline-flex items-center gap-1">
+                <button className="h-8 px-4 bg-[#0D3B85] hover:bg-[#1B6FC9] text-white font-bold text-xs rounded-full transition-colors cursor-pointer inline-flex items-center gap-1">
                   <span>Claim Offer</span>
                   <ArrowRight className="w-3 h-3" />
                 </button>

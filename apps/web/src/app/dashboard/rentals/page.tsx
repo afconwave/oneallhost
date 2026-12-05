@@ -56,7 +56,7 @@ export default function RentalsManagementPage() {
           <h1 className="text-2xl font-extrabold text-[#111111]">Subdomain Staging &amp; Leases</h1>
           <p className="text-xs text-[#6B6E68] mt-1">Rent is credited toward a later domain purchase after the lease is paid.</p>
         </div>
-        <Link href="/domains/rentals" className="h-10 px-4 bg-[#FF5A27] text-white font-bold text-xs rounded-xl inline-flex items-center gap-1.5">
+        <Link href="/domains/rentals" className="h-10 px-4 bg-[#0D3B85] hover:bg-[#1B6FC9] text-white font-bold text-xs rounded-full inline-flex items-center gap-1.5 transition-colors">
           <Plus className="w-4 h-4" /> Lease Staging Subdomain
         </Link>
       </div>

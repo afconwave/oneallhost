@@ -24,7 +24,7 @@ export default function HostingMigrateToOneallhostPage() {
             </p>
             <div className="flex flex-wrap gap-4 pt-2">
               <Link href="/auth/register">
-                <button className="h-12 px-8 bg-[#D32F2F] hover:bg-red-700 text-white font-extrabold text-sm rounded-xl transition-all shadow-lg cursor-pointer">
+                <button className="h-12 px-8 bg-[#7CB342] hover:bg-[#4E7525] text-white font-extrabold text-sm rounded-xl transition-all shadow-lg cursor-pointer">
                   Request Free Migration
                 </button>
               </Link>

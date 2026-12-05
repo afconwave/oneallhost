@@ -14,7 +14,7 @@ export const TermsContent: React.FC = () => {
       <section className="bg-[#091F44] text-white py-14 px-4 sm:px-8">
         <div className="max-w-4xl mx-auto space-y-3 text-center sm:text-left">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-xs font-semibold text-white">
-            <Scale className="w-3.5 h-3.5 text-[#FF5A27]" />
+            <Scale className="w-3.5 h-3.5 text-[#1B6FC9]" />
             <span>Legal Agreement &amp; Operating Policies</span>
           </div>
           <h1 className="text-3xl sm:text-5xl font-extrabold text-white">

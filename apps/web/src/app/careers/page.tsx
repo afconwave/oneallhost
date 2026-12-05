@@ -1,11 +1,11 @@
 'use client';
 
 import React from 'react';
-import { StorefrontSlugPage } from '@/components/templates/StorefrontSlugPage';
+import { ServiceLandingPage } from '@/components/templates/ServiceLandingPage';
 
 export default function CareersPage() {
   return (
-    <StorefrontSlugPage
+    <ServiceLandingPage
       config={{
         badge: 'Careers at Oneallhost',
         title: 'Build Cloud & Registry Infrastructure for Africa and Beyond',

@@ -106,8 +106,8 @@ export const DomainsPanelView: React.FC = () => {
         </div>
       </div>
 
-      {/* View Switcher Tabs */}
-      <div className="inline-flex items-center gap-1 p-1 rounded-full bg-white border border-[#E5E7EB] text-xs">
+      {/* Flattened Underline Tabs */}
+      <div className="flex items-center gap-1 border-b border-[#E5E7EB] text-xs overflow-x-auto">
         {[
           { id: 'inventory' as const, label: `Portfolio (${ownedDomains.length})` },
           { id: 'register' as const, label: 'Register New' },
@@ -117,10 +117,10 @@ export const DomainsPanelView: React.FC = () => {
             key={tab.id}
             type="button"
             onClick={() => setActiveTab(tab.id)}
-            className={`px-4 py-1.5 rounded-full font-bold transition-colors cursor-pointer ${
+            className={`px-4 py-2.5 rounded-none border-b-2 -mb-px font-bold whitespace-nowrap transition-colors cursor-pointer ${
               activeTab === tab.id
-                ? 'bg-[#0D3B85] text-white'
-                : 'text-[#6B6E68] hover:text-[#111111]'
+                ? 'border-[#0D3B85] text-[#091F44] bg-white'
+                : 'border-transparent text-[#6B6E68] hover:text-[#111111]'
             }`}
           >
             {tab.label}

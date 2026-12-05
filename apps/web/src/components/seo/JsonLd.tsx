@@ -12,12 +12,12 @@ export function JsonLd() {
         url: 'https://oneallhost.com',
         logo: {
           '@type': 'ImageObject',
-          url: 'https://oneallhost.com/brand/logo-mark.png',
+          url: 'https://oneallhost.com/brand/favicon.png',
           width: '512',
           height: '512',
           caption: 'Oneallhost Brand Logo',
         },
-        image: 'https://oneallhost.com/brand/logo-horizontal.png',
+        image: 'https://oneallhost.com/brand/logo.png',
         description:
           'Unified ICANN domain registrar, flexible staging subdomain rentals, and high-performance cloud hosting with native Mobile Money and Card settlement.',
         sameAs: [

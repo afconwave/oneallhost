@@ -13,7 +13,7 @@ export default function GrowthToolsPage() {
       <section className="bg-[#091F44] text-white py-20 px-4 sm:px-8">
         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
           <div className="space-y-6">
-            <span className="inline-block px-3 py-1 bg-[#FF5A27] text-white text-xs font-black uppercase rounded tracking-wide">
+            <span className="inline-block px-3 py-1 bg-[#1B6FC9] text-white text-xs font-black uppercase rounded tracking-wide">
               AI Growth Tools
             </span>
             <h1 className="text-3xl sm:text-5xl font-extrabold text-white leading-tight">

@@ -3,7 +3,7 @@
 import React from 'react';
 import { Header } from '../Header';
 import { Footer } from '../Footer';
-import { RefreshCcw, Sparkles, Server, Globe, ShieldCheck } from 'lucide-react';
+import { RefreshCcw, Tag, Server, Globe, ShieldCheck } from 'lucide-react';
 
 export const RefundContent: React.FC = () => {
   return (
@@ -31,7 +31,7 @@ export const RefundContent: React.FC = () => {
         {/* 100% Staging Rebate Highlight */}
         <div className="bg-gradient-to-r from-[#0D3B85] to-[#1E56B0] text-white p-6 sm:p-8 rounded-2xl shadow-md space-y-3">
           <div className="flex items-center gap-2">
-            <Sparkles className="w-5 h-5 text-amber-300" />
+            <Tag className="w-5 h-5 text-amber-300" />
             <h2 className="text-lg font-bold text-white">100% Developer Staging Subdomain Rebate Program</h2>
           </div>
           <p className="text-xs sm:text-sm text-blue-100 leading-relaxed">

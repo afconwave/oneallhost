@@ -348,8 +348,8 @@ export const BillingPanelView: React.FC = () => {
         </div>
       </div>
 
-      {/* Mobile/Tablet Tab Pills (synced with secondary sidebar) */}
-      <div className="inline-flex items-center gap-1 p-1 rounded-full bg-white border border-[#E5E7EB] text-xs">
+      {/* Flattened Underline Tabs */}
+      <div className="flex items-center gap-1 border-b border-[#E5E7EB] text-xs overflow-x-auto">
         {[
           { id: 'overview', label: 'Subscriptions & Wallet', href: '/dashboard/billing' },
           { id: 'history', label: `Payment History (${invoices.length})`, href: '/dashboard/billing?tab=history' },
@@ -359,10 +359,10 @@ export const BillingPanelView: React.FC = () => {
             key={t.id}
             type="button"
             onClick={() => router.push(t.href)}
-            className={`px-4 py-1.5 rounded-full font-bold transition-colors cursor-pointer ${
+            className={`px-4 py-2.5 rounded-none border-b-2 -mb-px font-bold whitespace-nowrap transition-colors cursor-pointer ${
               activeTab === t.id
-                ? 'bg-[#1B6FC9] text-white'
-                : 'text-[#6B6E68] hover:text-[#111111]'
+                ? 'border-[#0D3B85] text-[#091F44] bg-white'
+                : 'border-transparent text-[#6B6E68] hover:text-[#111111]'
             }`}
           >
             {t.label}

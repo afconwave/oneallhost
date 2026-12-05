@@ -2,9 +2,9 @@
 
 import React from 'react';
 import { useParams } from 'next/navigation';
-import { StorefrontSlugPage, SlugPageConfig } from '@/components/templates/StorefrontSlugPage';
+import { ServiceLandingPage, ServiceLandingConfig } from '@/components/templates/ServiceLandingPage';
 
-const RELATE_MAP: Record<string, SlugPageConfig> = {
+const RELATE_MAP: Record<string, ServiceLandingConfig> = {
   seo: {
     badge: 'Growth Tools · SEO',
     title: 'SEO Optimization & Search Visibility',
@@ -93,6 +93,6 @@ export default function RelateSlugPage() {
   const params = useParams();
   const slug = String(params?.slug || 'seo').toLowerCase();
   const config = RELATE_MAP[slug] || RELATE_MAP.seo;
-  return <StorefrontSlugPage config={config} />;
+  return <ServiceLandingPage config={config} />;
 }
 

@@ -1,11 +1,11 @@
 'use client';
 
 import React from 'react';
-import { StorefrontSlugPage } from '@/components/templates/StorefrontSlugPage';
+import { ServiceLandingPage } from '@/components/templates/ServiceLandingPage';
 
 export default function PersonalDomainsPage() {
   return (
-    <StorefrontSlugPage
+    <ServiceLandingPage
       config={{
         badge: 'Personal Identity',
         title: 'Claim Your Personal Name Domain',

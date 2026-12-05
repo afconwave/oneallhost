@@ -4,7 +4,7 @@ import React, { useState, useMemo } from 'react';
 import { Header } from '../../../components/Header';
 import { Footer } from '../../../components/Footer';
 import { Card, Badge, Button, Table, TableHeader, TableBody, TableRow, TableHead, TableCell } from '@oneallhost/ui';
-import { Search, ShieldCheck, ArrowRight, Sparkles, Globe, Filter } from 'lucide-react';
+import { Search, ShieldCheck, ArrowRight, Globe, Filter } from 'lucide-react';
 import Link from 'next/link';
 
 interface TldItem {
@@ -243,7 +243,7 @@ export default function FullTldListPage() {
         <div className="p-6 rounded-2xl bg-[#F8FAF6] border border-[#D6E8C2] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-xl bg-[#7CB342] text-white flex items-center justify-center shrink-0">
-              <Sparkles className="w-5 h-5" />
+              <Globe className="w-5 h-5" />
             </div>
             <div>
               <h4 className="text-sm font-bold text-[#111111]">Need temporary subdomains or staging URLs?</h4>

@@ -6,7 +6,7 @@ import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import {
   Repeat,
-  Sparkles,
+  Tag,
   Zap,
   ShieldCheck,
   ArrowRight,
@@ -114,7 +114,7 @@ export default function SubdomainRentalsPage() {
       <section className="bg-[#0B1528] text-white py-14 px-4 sm:px-8 relative overflow-hidden">
         <div className="max-w-5xl mx-auto space-y-6 text-center">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-xs font-semibold text-white backdrop-blur-xs">
-            <Sparkles className="w-3.5 h-3.5 text-[#FF5A27]" />
+            <Tag className="w-3.5 h-3.5 text-[#1B6FC9]" />
             <span>100% Purchase Rebate on All Domain Registrations</span>
           </div>
 
@@ -155,7 +155,7 @@ export default function SubdomainRentalsPage() {
 
               <button
                 type="submit"
-                className="h-10 sm:h-11 px-5 sm:px-6 bg-[#FF5A27] hover:bg-[#e04a1b] text-white font-extrabold text-xs sm:text-sm rounded-xl transition-all shadow-xs flex items-center justify-center gap-1.5 cursor-pointer w-full sm:w-auto shrink-0"
+                className="h-10 sm:h-11 px-5 sm:px-6 bg-[#1B6FC9] hover:bg-[#0D3B85] text-white font-extrabold text-xs sm:text-sm rounded-xl transition-all shadow-xs flex items-center justify-center gap-1.5 cursor-pointer w-full sm:w-auto shrink-0"
               >
                 <span>Lease for $0.25</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -180,7 +180,7 @@ export default function SubdomainRentalsPage() {
       {/* 2. 100% Rebate Workflow Diagram */}
       <section className="py-16 px-4 sm:px-8 max-w-6xl mx-auto space-y-8">
         <div className="text-center space-y-2 max-w-2xl mx-auto">
-          <span className="text-[11px] font-bold uppercase tracking-wider text-[#FF5A27]">
+          <span className="text-[11px] font-bold uppercase tracking-wider text-[#1B6FC9]">
             How It Works
           </span>
           <h2 className="text-2xl sm:text-3xl font-extrabold text-[#111111]">

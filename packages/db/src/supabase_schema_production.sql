@@ -192,3 +192,66 @@ CREATE TABLE IF NOT EXISTS public.ticket_messages (
 );
 CREATE INDEX IF NOT EXISTS idx_ticket_msgs_ticket_id ON public.ticket_messages (ticket_id);
 
+-- 12. PROMO CAMPAIGNS & COUNTDOWNS
+CREATE TABLE IF NOT EXISTS public.promo_campaigns (
+    id TEXT PRIMARY KEY DEFAULT ('prm-' || substr(md5(random()::text), 1, 12)),
+    title TEXT NOT NULL,
+    badge_text VARCHAR(64) DEFAULT 'LIMITED OFFER',
+    banner_text TEXT NOT NULL,
+    code VARCHAR(64) NOT NULL UNIQUE,
+    discount_type VARCHAR(20) NOT NULL CHECK (discount_type IN ('percent', 'fixed_usd')),
+    discount_value NUMERIC(10,2) NOT NULL,
+    min_order_usd NUMERIC(10,2) DEFAULT 0,
+    cta_label VARCHAR(80) DEFAULT 'Claim Offer',
+    cta_href TEXT DEFAULT '/promos',
+    starts_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    ends_at TIMESTAMPTZ NOT NULL,
+    show_banner BOOLEAN DEFAULT true,
+    show_countdown BOOLEAN DEFAULT true,
+    is_active BOOLEAN DEFAULT true,
+    redemptions INTEGER DEFAULT 0,
+    created_at TIMESTAMPTZ DEFAULT NOW(),
+    updated_at TIMESTAMPTZ DEFAULT NOW()
+);
+CREATE INDEX IF NOT EXISTS idx_promo_campaigns_code ON public.promo_campaigns (code);
+CREATE INDEX IF NOT EXISTS idx_promo_campaigns_active ON public.promo_campaigns (is_active, ends_at);
+
+-- 13. PROVISIONED HOSTING ACCOUNTS
+CREATE TABLE IF NOT EXISTS public.hosting_accounts (
+    id TEXT PRIMARY KEY DEFAULT ('hst-' || substr(md5(random()::text), 1, 12)),
+    user_id TEXT REFERENCES public.users(id) ON DELETE CASCADE,
+    domain TEXT NOT NULL,
+    plan_id TEXT NOT NULL,
+    plan_name TEXT NOT NULL,
+    tier VARCHAR(40) NOT NULL,
+    whm_username VARCHAR(32) NOT NULL,
+    status VARCHAR(30) DEFAULT 'pending_whm' CHECK (status IN ('active', 'pending_whm', 'suspended')),
+    monthly_price_usd NUMERIC(10,2) NOT NULL,
+    payment_reference TEXT,
+    created_at TIMESTAMPTZ DEFAULT NOW(),
+    updated_at TIMESTAMPTZ DEFAULT NOW()
+);
+CREATE INDEX IF NOT EXISTS idx_hosting_accounts_user_id ON public.hosting_accounts (user_id);
+
+-- 14. BACKGROUND AI AGENT TASKS
+CREATE TABLE IF NOT EXISTS public.agent_tasks (
+    id TEXT PRIMARY KEY DEFAULT ('agt-' || substr(md5(random()::text), 1, 12)),
+    user_id TEXT REFERENCES public.users(id) ON DELETE CASCADE,
+    title TEXT NOT NULL,
+    prompt TEXT NOT NULL,
+    task_type VARCHAR(40) NOT NULL,
+    target_domain TEXT,
+    status VARCHAR(20) DEFAULT 'queued' CHECK (status IN ('queued', 'running', 'completed', 'failed')),
+    steps JSONB DEFAULT '[]'::jsonb,
+    result_summary TEXT,
+    actions_taken JSONB DEFAULT '[]'::jsonb,
+    error TEXT,
+    created_at TIMESTAMPTZ DEFAULT NOW(),
+    started_at TIMESTAMPTZ,
+    completed_at TIMESTAMPTZ,
+    updated_at TIMESTAMPTZ DEFAULT NOW()
+);
+CREATE INDEX IF NOT EXISTS idx_agent_tasks_user_id ON public.agent_tasks (user_id);
+CREATE INDEX IF NOT EXISTS idx_agent_tasks_status ON public.agent_tasks (status);
+
+

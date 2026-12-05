@@ -2,8 +2,111 @@
 
 import React, { useState, useRef, useEffect } from 'react';
 import Link from 'next/link';
+import {
+  Activity,
+  ArrowLeftRight,
+  BookOpen,
+  Briefcase,
+  Building2,
+  ChevronDown,
+  Clock,
+  Cpu,
+  CreditCard,
+  FileCheck,
+  Gauge,
+  Globe,
+  GraduationCap,
+  HardDrive,
+  IdCard,
+  KeyRound,
+  Layers,
+  LayoutTemplate,
+  LifeBuoy,
+  ListChecks,
+  Lock,
+  Mail,
+  MailCheck,
+  MailOpen,
+  Menu,
+  Network,
+  Newspaper,
+  Palette,
+  Radio,
+  RefreshCw,
+  Rocket,
+  Search,
+  Server,
+  Shield,
+  ShieldAlert,
+  ShieldCheck,
+  ShoppingCart,
+  Store,
+  TableProperties,
+  Tag,
+  TrendingUp,
+  Truck,
+  User,
+  UserCheck,
+  UserCog,
+  Users,
+  X,
+  Zap,
+  type LucideIcon,
+} from 'lucide-react';
 import { BrandLogo } from '@oneallhost/ui';
 import { NAV_ITEMS } from './navData';
+
+const NAV_ICON_MAP: Record<string, LucideIcon> = {
+  'fa-solid fa-magnifying-glass': Search,
+  'fa-solid fa-arrows-rotate': RefreshCw,
+  'fa-solid fa-arrow-right-arrow-left': ArrowLeftRight,
+  'fa-solid fa-list-check': ListChecks,
+  'fa-solid fa-table-list': TableProperties,
+  'fa-solid fa-store': Store,
+  'fa-solid fa-id-card': IdCard,
+  'fa-solid fa-shield-halved': ShieldCheck,
+  'fa-solid fa-network-wired': Network,
+  'fa-solid fa-server': Server,
+  'fa-brands fa-wordpress': LayoutTemplate,
+  'fa-solid fa-users-gear': Users,
+  'fa-solid fa-microchip': Cpu,
+  'fa-solid fa-hard-drive': HardDrive,
+  'fa-solid fa-truck-ramp-box': Truck,
+  'fa-solid fa-arrow-right-to-bracket': ArrowLeftRight,
+  'fa-solid fa-envelope-open-text': MailOpen,
+  'fa-solid fa-rocket': Rocket,
+  'fa-solid fa-briefcase': Briefcase,
+  'fa-solid fa-file-contract': FileCheck,
+  'fa-solid fa-chart-line': TrendingUp,
+  'fa-solid fa-palette': Palette,
+  'fa-solid fa-lock': Lock,
+  'fa-solid fa-user-shield': UserCheck,
+  'fa-solid fa-shield-virus': ShieldAlert,
+  'fa-solid fa-kit-medical': LifeBuoy,
+  'fa-solid fa-tower-cell': Radio,
+  'fa-solid fa-bolt': Zap,
+  'fa-solid fa-shield-cat': Shield,
+  'fa-solid fa-building-shield': Building2,
+  'fa-solid fa-key': KeyRound,
+  'fa-solid fa-filter-circle-xmark': MailCheck,
+  'fa-solid fa-truck-arrow-right': Truck,
+  'fa-solid fa-book': BookOpen,
+  'fa-solid fa-graduation-cap': GraduationCap,
+  'fa-solid fa-newspaper': Newspaper,
+  'fa-solid fa-cubes-stacked': Layers,
+  'fa-solid fa-signal': Activity,
+  'fa-solid fa-gauge': Gauge,
+  'fa-solid fa-clock-rotate-left': Clock,
+  'fa-solid fa-globe': Globe,
+  'fa-solid fa-envelope': Mail,
+  'fa-solid fa-credit-card': CreditCard,
+  'fa-solid fa-tag': Tag,
+  'fa-solid fa-user-gear': UserCog,
+};
+
+function getNavIcon(iconClass: string): LucideIcon {
+  return NAV_ICON_MAP[iconClass] || Globe;
+}
 
 export const MainNav: React.FC = () => {
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
@@ -68,28 +171,29 @@ export const MainNav: React.FC = () => {
   };
 
   return (
-    <div className="max-w-7xl mx-auto px-3 sm:px-8 h-16 sm:h-24 flex items-center justify-between gap-4 sm:gap-6 relative" ref={navRef}>
+    <div className="max-w-7xl mx-auto px-3 sm:px-8 h-14 sm:h-[68px] flex items-center justify-between gap-4 sm:gap-6 relative" ref={navRef}>
       {/* Left: Brand Logo */}
       <Link href="/" className="flex items-center shrink-0 py-1">
-        <BrandLogo variant="horizontal" height={52} className="h-9 sm:h-14 md:h-18 w-auto origin-left" />
+        <BrandLogo variant="horizontal" height={44} className="h-8 sm:h-11 w-auto origin-left" />
       </Link>
 
-      {/* Desktop Navigation Link Cluster with Top Floating Badges */}
-      <nav className="hidden lg:flex items-center gap-6 xl:gap-8 h-full" aria-label="Primary">
-        {NAV_ITEMS.map((item) => {
+      {/* Desktop Navigation Link Cluster */}
+      <nav className="hidden lg:flex items-center gap-4 xl:gap-5 h-full" aria-label="Primary">
+        {NAV_ITEMS.map((item, idx) => {
           const isOpen = activeDropdown === item.label;
+          const isRightAligned = idx >= NAV_ITEMS.length - 3;
           return (
             <div
               key={item.label}
-              className="relative h-full flex flex-col justify-center items-start cursor-pointer"
+              className="relative h-full flex flex-col justify-center items-start"
               onMouseEnter={() => openDropdown(item.label)}
               onMouseLeave={scheduleClose}
             >
-              {/* Floating Top Badge Tag */}
-              <div className="h-4 flex items-center mb-0.5">
+              {/* Subtle Floating Badge */}
+              <div className="h-3.5 flex items-center">
                 {item.badge ? (
                   <span
-                    className={`px-1.5 py-0.2 text-[8px] font-black uppercase text-white rounded tracking-wide ${item.badgeColor}`}
+                    className={`px-1 py-0 text-[7.5px] font-semibold uppercase text-white rounded-sm tracking-wider ${item.badgeColor}`}
                   >
                     {item.badge}
                   </span>
@@ -100,36 +204,46 @@ export const MainNav: React.FC = () => {
 
               <Link
                 href={item.href}
-                className={`text-sm font-extrabold text-[#111111] hover:text-[#0D3B85] transition-colors py-0.5 ${
+                className={`inline-flex items-center gap-1 text-[13px] font-medium tracking-tight text-[#111111] hover:text-[#0D3B85] transition-colors pb-1 ${
                   isOpen ? 'text-[#0D3B85]' : ''
                 }`}
               >
-                {item.label}
+                <span>{item.label}</span>
+                {item.items && item.items.length > 0 && (
+                  <ChevronDown className={`w-3 h-3 stroke-[1.75] text-[#8E928C] transition-transform duration-150 ${isOpen ? 'rotate-180 text-[#0D3B85]' : ''}`} />
+                )}
               </Link>
 
-              {/* Clean, Simple Dropdown Popover */}
+              {/* Clean Minimalist Dropdown Menu */}
               {isOpen && item.items && (
-                <div className="absolute top-full left-0 mt-0 pt-0 z-50">
-                  <div className="w-[20rem] bg-white rounded-xl shadow-xl p-2 border-0 animate-in fade-in duration-150 space-y-0.5">
-                    {item.items.map((sub) => (
-                      <Link
-                        key={sub.label}
-                        href={sub.href}
-                        onClick={() => setActiveDropdown(null)}
-                        className="flex items-start gap-2.5 px-3 py-2 rounded-lg hover:bg-[#F5F7FA] transition-colors group"
-                      >
-                        <i className={`${sub.icon} text-xs text-[#6B6E68] group-hover:text-[#0D3B85] shrink-0 mt-1`} />
-                        <div className="min-w-0 flex-1">
-                          <div className="font-bold text-xs text-[#111111] group-hover:text-[#0D3B85] flex items-center gap-2 transition-colors">
-                            <span>{sub.label}</span>
-                            {sub.badge && (
-                              <span className="px-1.5 py-0.2 bg-[#7CB342] text-white rounded text-[8px] font-black uppercase tracking-wider">{sub.badge}</span>
-                            )}
+                <div className={`absolute top-full ${isRightAligned ? 'right-0' : 'left-0'} pt-0.5 z-50`}>
+                  <div className="w-72 bg-white rounded-md shadow-[0_12px_32px_-8px_rgba(9,31,68,0.16)] ring-1 ring-black/5 py-1.5 px-1.5 space-y-0.5">
+                    {item.items.map((sub) => {
+                      const Icon = getNavIcon(sub.icon);
+                      return (
+                        <Link
+                          key={sub.label}
+                          href={sub.href}
+                          onClick={() => setActiveDropdown(null)}
+                          className="flex items-start gap-2.5 px-2.5 py-2 rounded hover:bg-[#F5F8FC] transition-colors group"
+                        >
+                          <Icon className="w-4 h-4 stroke-[1.5] text-[#6B6E68] group-hover:text-[#0D3B85] shrink-0 mt-0.5 transition-colors" />
+                          <div className="min-w-0 flex-1">
+                            <div className="text-[13px] font-medium text-[#111111] group-hover:text-[#0D3B85] flex items-center gap-1.5 transition-colors">
+                              <span className="truncate">{sub.label}</span>
+                              {sub.badge && (
+                                <span className="px-1.5 py-0.5 bg-[#EFF5FC] text-[#0D3B85] rounded text-[9px] font-semibold uppercase tracking-wide shrink-0">
+                                  {sub.badge}
+                                </span>
+                              )}
+                            </div>
+                            <div className="text-[11px] text-[#6B6E68] leading-snug mt-0.5 font-normal truncate">
+                              {sub.desc}
+                            </div>
                           </div>
-                          <div className="text-[11px] text-[#6B6E68] leading-snug mt-0.5 font-normal">{sub.desc}</div>
-                        </div>
-                      </Link>
-                    ))}
+                        </Link>
+                      );
+                    })}
                   </div>
                 </div>
               )}
@@ -143,9 +257,9 @@ export const MainNav: React.FC = () => {
         type="button"
         aria-label="Toggle menu"
         onClick={() => setIsMobileOpen(!isMobileOpen)}
-        className="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-xl text-[#111111] hover:bg-gray-100 transition-colors"
+        className="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg border border-gray-200 text-[#111111] hover:bg-gray-50 transition-colors"
       >
-        <i className={`fa-solid ${isMobileOpen ? 'fa-xmark' : 'fa-bars'} text-lg`} />
+        {isMobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
       </button>
 
       {/* Mobile Panel with Scrollable Drawer & Sub-Items */}
@@ -179,33 +293,37 @@ export const MainNav: React.FC = () => {
                           type="button"
                           onClick={() => setOpenMobileSub(isSubOpen ? null : item.label)}
                           className="p-2 text-gray-500 hover:text-[#0D3B85]"
+                          aria-label={`Toggle ${item.label} submenu`}
                         >
-                          <i className={`fa-solid fa-chevron-down text-xs transition-transform ${isSubOpen ? 'rotate-180 text-[#0D3B85]' : ''}`} />
+                          <ChevronDown className={`w-4 h-4 transition-transform ${isSubOpen ? 'rotate-180 text-[#0D3B85]' : ''}`} />
                         </button>
                       )}
                     </div>
 
                     {/* Sub-items accordion */}
                     {hasSub && isSubOpen && (
-                      <div className="pl-4 pr-2 py-1 space-y-1 bg-gray-50/70 rounded-xl mt-1">
-                        {item.items!.map((sub) => (
-                          <Link
-                            key={sub.label}
-                            href={sub.href}
-                            onClick={() => setIsMobileOpen(false)}
-                            className="flex items-center justify-between px-3 py-2 text-xs font-semibold text-gray-700 hover:text-[#0D3B85] hover:bg-white rounded-lg transition-colors"
-                          >
-                            <span className="flex items-center gap-2">
-                              <i className={`${sub.icon} text-[11px] text-gray-400`} />
-                              <span>{sub.label}</span>
-                            </span>
-                            {sub.badge && (
-                              <span className="px-1 py-0.2 bg-[#7CB342] text-white text-[8px] font-black rounded uppercase">
-                                {sub.badge}
+                      <div className="pl-3 pr-2 py-1.5 space-y-1 bg-gray-50/70 rounded-xl mt-1">
+                        {item.items!.map((sub) => {
+                          const Icon = getNavIcon(sub.icon);
+                          return (
+                            <Link
+                              key={sub.label}
+                              href={sub.href}
+                              onClick={() => setIsMobileOpen(false)}
+                              className="flex items-center justify-between px-2.5 py-2 text-xs font-semibold text-gray-700 hover:text-[#0D3B85] hover:bg-white rounded-lg transition-colors"
+                            >
+                              <span className="flex items-center gap-2.5">
+                                <Icon className="w-3.5 h-3.5 stroke-[1.75] text-[#6B6E68] shrink-0" />
+                                <span>{sub.label}</span>
                               </span>
-                            )}
-                          </Link>
-                        ))}
+                              {sub.badge && (
+                                <span className="px-1.5 py-0.5 bg-[#7CB342] text-white text-[8px] font-black rounded uppercase">
+                                  {sub.badge}
+                                </span>
+                              )}
+                            </Link>
+                          );
+                        })}
                       </div>
                     )}
                   </div>
@@ -221,7 +339,7 @@ export const MainNav: React.FC = () => {
                     onClick={() => setIsMobileOpen(false)}
                     className="w-full min-h-[40px] px-4 bg-[#0D3B85] text-white font-bold text-xs rounded-xl flex items-center justify-center gap-2"
                   >
-                    <i className="fa-solid fa-gauge-high text-xs" />
+                    <Gauge className="w-4 h-4" />
                     <span>Go to Dashboard Console</span>
                   </Link>
                   <button
@@ -238,7 +356,7 @@ export const MainNav: React.FC = () => {
                   onClick={() => setIsMobileOpen(false)}
                   className="w-full min-h-[40px] px-4 bg-[#0D3B85] text-white font-bold text-xs rounded-xl flex items-center justify-center gap-2"
                 >
-                  <i className="fa-solid fa-user text-xs" />
+                  <User className="w-4 h-4" />
                   <span>Sign In to Dashboard</span>
                 </Link>
               )}
@@ -247,7 +365,7 @@ export const MainNav: React.FC = () => {
                 onClick={() => setIsMobileOpen(false)}
                 className="w-full min-h-[40px] px-4 bg-[#F8FAF6] text-[#4E7525] border border-[#D6E8C2] font-bold text-xs rounded-xl flex items-center justify-center gap-2"
               >
-                <i className="fa-solid fa-cart-shopping text-xs" />
+                <ShoppingCart className="w-4 h-4" />
                 <span>View Cart &amp; Checkout</span>
               </Link>
             </div>

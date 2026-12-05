@@ -3,6 +3,9 @@
  * Computes live revenue, dynamic audits, domain lifecycle, and real-time transaction ledgers.
  */
 
+import fs from 'fs';
+import os from 'os';
+import path from 'path';
 import { supabase, isSupabaseConfigured } from './client';
 
 export interface UserRecord {
@@ -21,6 +24,8 @@ export interface UserRecord {
   supportPinExpiresAt: string;
   isStaff: boolean;
   staffRole?: string;
+  passwordHash?: string;
+  totpSecret?: string;
   status: 'active' | 'suspended' | 'banned';
   createdAt: string;
 }
@@ -109,6 +114,68 @@ export interface SystemAnnouncementRecord {
   updatedAt: string;
 }
 
+export interface PromoCampaignRecord {
+  id: string;
+  title: string;
+  badgeText: string;
+  bannerText: string;
+  code: string;
+  discountType: 'percent' | 'fixed_usd';
+  discountValue: number;
+  minOrderUsd: number;
+  ctaLabel: string;
+  ctaHref: string;
+  startsAt: string;
+  endsAt: string;
+  showBanner: boolean;
+  showCountdown: boolean;
+  isActive: boolean;
+  redemptions: number;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface HostingAccountRecord {
+  id: string;
+  userId: string;
+  domain: string;
+  planId: string;
+  planName: string;
+  tier: string;
+  whmUsername: string;
+  status: 'active' | 'pending_whm' | 'suspended';
+  monthlyPriceUsd: number;
+  paymentReference?: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface AgentTaskStep {
+  label: string;
+  status: 'done' | 'running' | 'failed';
+  detail?: string;
+  timestamp: string;
+}
+
+export interface AgentTaskRecord {
+  id: string;
+  userId: string;
+  title: string;
+  prompt: string;
+  taskType: 'domain_audit' | 'dns_diagnostics' | 'expiry_watch' | 'billing_summary' | 'general_assist';
+  targetDomain?: string;
+  autoApply?: boolean;
+  status: 'queued' | 'running' | 'completed' | 'failed';
+  steps: AgentTaskStep[];
+  resultSummary?: string;
+  actionsTaken: string[];
+  error?: string;
+  createdAt: string;
+  startedAt?: string;
+  completedAt?: string;
+  updatedAt: string;
+}
+
 class SupabaseDatabaseEngine {
   // Resilient memory cache backing live Supabase sync
   private usersCache: Map<string, UserRecord> = new Map();
@@ -119,6 +186,10 @@ class SupabaseDatabaseEngine {
   private auditLogsCache: AuditLogRecord[] = [];
   private waitlistCache: WaitlistRecord[] = [];
   private announcementsCache: SystemAnnouncementRecord[] = [];
+  private promosCache: PromoCampaignRecord[] = [];
+  private hostingCache: HostingAccountRecord[] = [];
+  private agentTasksCache: AgentTaskRecord[] = [];
+  private localStateDir = path.join(os.tmpdir(), 'oneallhost-db-state');
   private pricingCache: any = {
     domain_extensions: [
       { tld: '.com', base: 9.00, markup: 2.99 },
@@ -198,6 +269,38 @@ class SupabaseDatabaseEngine {
         ]
       }
     ];
+
+    this.loadLocalSnapshots();
+  }
+
+  private snapshotPath(name: string): string {
+    return path.join(this.localStateDir, `${name}.json`);
+  }
+
+  private readSnapshot<T>(name: string): T | null {
+    try {
+      const p = this.snapshotPath(name);
+      if (!fs.existsSync(p)) return null;
+      return JSON.parse(fs.readFileSync(p, 'utf8')) as T;
+    } catch {
+      return null;
+    }
+  }
+
+  private writeSnapshot(name: string, data: unknown): void {
+    try {
+      fs.mkdirSync(this.localStateDir, { recursive: true });
+      fs.writeFileSync(this.snapshotPath(name), JSON.stringify(data, null, 2), 'utf8');
+    } catch {}
+  }
+
+  private loadLocalSnapshots(): void {
+    const promos = this.readSnapshot<PromoCampaignRecord[]>('promos');
+    if (Array.isArray(promos)) this.promosCache = promos;
+    const hosting = this.readSnapshot<HostingAccountRecord[]>('hosting');
+    if (Array.isArray(hosting)) this.hostingCache = hosting;
+    const tasks = this.readSnapshot<AgentTaskRecord[]>('agent_tasks');
+    if (Array.isArray(tasks)) this.agentTasksCache = tasks;
   }
 
   // --- Users & Wallet ---
@@ -719,6 +822,63 @@ class SupabaseDatabaseEngine {
       const all = Array.from(this.paymentsCache.values());
       return userId ? all.filter((p) => p.userId === userId) : all;
     },
+
+    findByReference: async (reference: string): Promise<PaymentRecord | undefined> => {
+      const clean = String(reference || '').trim();
+      if (!clean) return undefined;
+      if (isSupabaseConfigured) {
+        try {
+          const { data } = await supabase
+            .from('payments')
+            .select('*')
+            .or(`reference.eq.${clean},id.eq.${clean}`)
+            .limit(1)
+            .maybeSingle();
+          if (data) {
+            const mapped: PaymentRecord = {
+              id: data.id,
+              userId: data.user_id,
+              client: data.client,
+              method: data.method,
+              amountUsd: Number(data.amount_usd),
+              amountXaf: Number(data.amount_xaf),
+              status: data.status,
+              item: data.item,
+              reference: data.reference,
+              timestamp: data.timestamp,
+            };
+            this.paymentsCache.set(mapped.id, mapped);
+            return mapped;
+          }
+        } catch (err) {
+          console.error('[Supabase payments.findByReference]', err);
+        }
+      }
+      return Array.from(this.paymentsCache.values()).find(
+        (p) => p.reference === clean || p.id === clean
+      );
+    },
+
+    updateStatus: async (
+      reference: string,
+      status: PaymentRecord['status']
+    ): Promise<PaymentRecord | undefined> => {
+      const existing = await this.paymentsRepo.findByReference(reference);
+      if (!existing) return undefined;
+      const updated: PaymentRecord = { ...existing, status };
+      if (isSupabaseConfigured) {
+        try {
+          await supabase
+            .from('payments')
+            .update({ status })
+            .or(`reference.eq.${reference},id.eq.${reference}`);
+        } catch (err) {
+          console.error('[Supabase payments.updateStatus]', err);
+        }
+      }
+      this.paymentsCache.set(updated.id, updated);
+      return updated;
+    },
   };
 
   // --- Saved Payment Methods / Cards ---
@@ -1130,6 +1290,385 @@ class SupabaseDatabaseEngine {
       }
       throw new Error('Ticket not found');
     }
+  };
+
+  // --- Promo Campaigns & Countdown Engine ---
+  public promosRepo = {
+    list: async (): Promise<PromoCampaignRecord[]> => {
+      if (isSupabaseConfigured) {
+        try {
+          const { data } = await supabase
+            .from('promo_campaigns')
+            .select('*')
+            .order('created_at', { ascending: false });
+          if (data) {
+            this.promosCache = data.map((row: any) => ({
+              id: row.id,
+              title: row.title,
+              badgeText: row.badge_text || 'PROMO',
+              bannerText: row.banner_text,
+              code: String(row.code || '').toUpperCase(),
+              discountType: row.discount_type === 'fixed_usd' ? 'fixed_usd' : 'percent',
+              discountValue: Number(row.discount_value || 0),
+              minOrderUsd: Number(row.min_order_usd || 0),
+              ctaLabel: row.cta_label || 'Claim Offer',
+              ctaHref: row.cta_href || '/promos',
+              startsAt: row.starts_at,
+              endsAt: row.ends_at,
+              showBanner: Boolean(row.show_banner),
+              showCountdown: Boolean(row.show_countdown),
+              isActive: Boolean(row.is_active),
+              redemptions: Number(row.redemptions || 0),
+              createdAt: row.created_at,
+              updatedAt: row.updated_at,
+            }));
+          }
+        } catch (err) {
+          console.error('[Supabase promos.list]', err);
+        }
+      }
+      return [...this.promosCache].sort(
+        (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
+      );
+    },
+
+    getActive: async (): Promise<{ bannerPromo: PromoCampaignRecord | null; promos: PromoCampaignRecord[] }> => {
+      const all = await this.promosRepo.list();
+      const now = Date.now();
+      const active = all.filter((p) => {
+        if (!p.isActive) return false;
+        const start = new Date(p.startsAt).getTime();
+        const end = new Date(p.endsAt).getTime();
+        return !Number.isNaN(start) && !Number.isNaN(end) && now >= start && now < end;
+      });
+      const bannerPromo = active.find((p) => p.showBanner) || null;
+      return { bannerPromo, promos: active };
+    },
+
+    findByCode: async (code: string): Promise<PromoCampaignRecord | undefined> => {
+      const clean = String(code || '').trim().toUpperCase();
+      if (!clean) return undefined;
+      const all = await this.promosRepo.list();
+      return all.find((p) => p.code.toUpperCase() === clean);
+    },
+
+    validateCode: async (code: string, orderAmountUsd: number) => {
+      const promo = await this.promosRepo.findByCode(code);
+      if (!promo) {
+        return { valid: false as const, error: 'Promo code not found' };
+      }
+      if (!promo.isActive) {
+        return { valid: false as const, error: 'This promo campaign is currently paused' };
+      }
+      const now = Date.now();
+      if (now < new Date(promo.startsAt).getTime()) {
+        return { valid: false as const, error: 'This promo campaign has not started yet' };
+      }
+      if (now >= new Date(promo.endsAt).getTime()) {
+        return { valid: false as const, error: 'This promo countdown has expired' };
+      }
+      if (orderAmountUsd < (promo.minOrderUsd || 0)) {
+        return {
+          valid: false as const,
+          error: `Minimum order of $${Number(promo.minOrderUsd).toFixed(2)} USD required for ${promo.code}`,
+        };
+      }
+      const rawDiscount =
+        promo.discountType === 'percent'
+          ? (orderAmountUsd * promo.discountValue) / 100
+          : promo.discountValue;
+      const discountUsd = Number(Math.min(orderAmountUsd, Math.max(0, rawDiscount)).toFixed(2));
+      const finalAmountUsd = Number(Math.max(0.01, orderAmountUsd - discountUsd).toFixed(2));
+      return { valid: true as const, promo, discountUsd, finalAmountUsd };
+    },
+
+    create: async (
+      input: Omit<PromoCampaignRecord, 'id' | 'redemptions' | 'createdAt' | 'updatedAt'>
+    ): Promise<PromoCampaignRecord> => {
+      const now = new Date().toISOString();
+      const record: PromoCampaignRecord = {
+        ...input,
+        id: `prm-${Date.now()}-${Math.floor(100 + Math.random() * 900)}`,
+        code: input.code.trim().toUpperCase(),
+        discountValue: Number(input.discountValue),
+        minOrderUsd: Number(input.minOrderUsd || 0),
+        redemptions: 0,
+        createdAt: now,
+        updatedAt: now,
+      };
+      if (isSupabaseConfigured) {
+        try {
+          await supabase.from('promo_campaigns').insert({
+            id: record.id,
+            title: record.title,
+            badge_text: record.badgeText,
+            banner_text: record.bannerText,
+            code: record.code,
+            discount_type: record.discountType,
+            discount_value: record.discountValue,
+            min_order_usd: record.minOrderUsd,
+            cta_label: record.ctaLabel,
+            cta_href: record.ctaHref,
+            starts_at: record.startsAt,
+            ends_at: record.endsAt,
+            show_banner: record.showBanner,
+            show_countdown: record.showCountdown,
+            is_active: record.isActive,
+          });
+        } catch (err) {
+          console.error('[Supabase promos.create]', err);
+        }
+      }
+      this.promosCache.unshift(record);
+      this.writeSnapshot('promos', this.promosCache);
+      return record;
+    },
+
+    update: async (id: string, updates: Partial<PromoCampaignRecord>): Promise<PromoCampaignRecord | null> => {
+      const idx = this.promosCache.findIndex((p) => p.id === id);
+      if (idx === -1) return null;
+      const updated: PromoCampaignRecord = {
+        ...this.promosCache[idx],
+        ...updates,
+        ...(updates.code ? { code: updates.code.trim().toUpperCase() } : {}),
+        updatedAt: new Date().toISOString(),
+      };
+      this.promosCache[idx] = updated;
+      this.writeSnapshot('promos', this.promosCache);
+
+      if (isSupabaseConfigured) {
+        try {
+          await supabase
+            .from('promo_campaigns')
+            .update({
+              title: updated.title,
+              badge_text: updated.badgeText,
+              banner_text: updated.bannerText,
+              code: updated.code,
+              discount_type: updated.discountType,
+              discount_value: updated.discountValue,
+              min_order_usd: updated.minOrderUsd,
+              cta_label: updated.ctaLabel,
+              cta_href: updated.ctaHref,
+              starts_at: updated.startsAt,
+              ends_at: updated.endsAt,
+              show_banner: updated.showBanner,
+              show_countdown: updated.showCountdown,
+              is_active: updated.isActive,
+              redemptions: updated.redemptions,
+              updated_at: updated.updatedAt,
+            })
+            .eq('id', id);
+        } catch (err) {
+          console.error('[Supabase promos.update]', err);
+        }
+      }
+      return updated;
+    },
+
+    delete: async (id: string): Promise<boolean> => {
+      const before = this.promosCache.length;
+      this.promosCache = this.promosCache.filter((p) => p.id !== id);
+      this.writeSnapshot('promos', this.promosCache);
+      if (isSupabaseConfigured) {
+        try {
+          await supabase.from('promo_campaigns').delete().eq('id', id);
+        } catch {}
+      }
+      return this.promosCache.length < before;
+    },
+  };
+
+  // --- Provisioned Hosting Accounts ---
+  public hostingRepo = {
+    list: async (userId?: string): Promise<HostingAccountRecord[]> => {
+      if (isSupabaseConfigured) {
+        try {
+          let q = supabase.from('hosting_accounts').select('*').order('created_at', { ascending: false });
+          if (userId) q = q.eq('user_id', userId);
+          const { data } = await q;
+          if (data) {
+            const mapped: HostingAccountRecord[] = data.map((row: any) => ({
+              id: row.id,
+              userId: row.user_id,
+              domain: row.domain,
+              planId: row.plan_id,
+              planName: row.plan_name,
+              tier: row.tier,
+              whmUsername: row.whm_username,
+              status: row.status,
+              monthlyPriceUsd: Number(row.monthly_price_usd || 0),
+              paymentReference: row.payment_reference,
+              createdAt: row.created_at,
+              updatedAt: row.updated_at,
+            }));
+            if (!userId) this.hostingCache = mapped;
+            return mapped;
+          }
+        } catch (err) {
+          console.error('[Supabase hosting.list]', err);
+        }
+      }
+      const list = userId ? this.hostingCache.filter((h) => h.userId === userId) : this.hostingCache;
+      return [...list].sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
+    },
+
+    create: async (
+      input: Omit<HostingAccountRecord, 'id' | 'createdAt' | 'updatedAt'>
+    ): Promise<HostingAccountRecord> => {
+      const now = new Date().toISOString();
+      const record: HostingAccountRecord = {
+        ...input,
+        id: `hst-${Date.now()}-${Math.floor(100 + Math.random() * 900)}`,
+        createdAt: now,
+        updatedAt: now,
+      };
+      if (isSupabaseConfigured) {
+        try {
+          await supabase.from('hosting_accounts').insert({
+            id: record.id,
+            user_id: record.userId,
+            domain: record.domain,
+            plan_id: record.planId,
+            plan_name: record.planName,
+            tier: record.tier,
+            whm_username: record.whmUsername,
+            status: record.status,
+            monthly_price_usd: record.monthlyPriceUsd,
+            payment_reference: record.paymentReference,
+          });
+        } catch (err) {
+          console.error('[Supabase hosting.create]', err);
+        }
+      }
+      this.hostingCache.unshift(record);
+      this.writeSnapshot('hosting', this.hostingCache);
+      return record;
+    },
+  };
+
+  // --- Background AI Agent Tasks ---
+  public agentTasksRepo = {
+    list: async (userId?: string): Promise<AgentTaskRecord[]> => {
+      if (isSupabaseConfigured) {
+        try {
+          let q = supabase.from('agent_tasks').select('*').order('created_at', { ascending: false });
+          if (userId) q = q.eq('user_id', userId);
+          const { data } = await q;
+          if (data) {
+            const mapped: AgentTaskRecord[] = data.map((row: any) => ({
+              id: row.id,
+              userId: row.user_id,
+              title: row.title,
+              prompt: row.prompt,
+              taskType: row.task_type,
+              targetDomain: row.target_domain,
+              status: row.status,
+              steps: Array.isArray(row.steps) ? row.steps : [],
+              resultSummary: row.result_summary,
+              actionsTaken: Array.isArray(row.actions_taken) ? row.actions_taken : [],
+              error: row.error,
+              createdAt: row.created_at,
+              startedAt: row.started_at,
+              completedAt: row.completed_at,
+              updatedAt: row.updated_at,
+            }));
+            if (!userId) this.agentTasksCache = mapped;
+            return mapped;
+          }
+        } catch (err) {
+          console.error('[Supabase agentTasks.list]', err);
+        }
+      }
+      const list = userId ? this.agentTasksCache.filter((t) => t.userId === userId) : this.agentTasksCache;
+      return [...list].sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
+    },
+
+    getById: async (id: string): Promise<AgentTaskRecord | undefined> => {
+      const list = await this.agentTasksRepo.list();
+      return list.find((t) => t.id === id);
+    },
+
+    create: async (
+      input: Pick<AgentTaskRecord, 'userId' | 'title' | 'prompt' | 'taskType' | 'targetDomain' | 'autoApply'>
+    ): Promise<AgentTaskRecord> => {
+      const now = new Date().toISOString();
+      const record: AgentTaskRecord = {
+        ...input,
+        id: `agt-${Date.now()}-${Math.floor(100 + Math.random() * 900)}`,
+        status: 'queued',
+        steps: [
+          { label: 'Task queued for background assistant', status: 'done', timestamp: now },
+        ],
+        actionsTaken: [],
+        createdAt: now,
+        updatedAt: now,
+      };
+      if (isSupabaseConfigured) {
+        try {
+          await supabase.from('agent_tasks').insert({
+            id: record.id,
+            user_id: record.userId,
+            title: record.title,
+            prompt: record.prompt,
+            task_type: record.taskType,
+            target_domain: record.targetDomain,
+            status: record.status,
+            steps: record.steps,
+            actions_taken: record.actionsTaken,
+          });
+        } catch (err) {
+          console.error('[Supabase agentTasks.create]', err);
+        }
+      }
+      this.agentTasksCache.unshift(record);
+      this.writeSnapshot('agent_tasks', this.agentTasksCache);
+      return record;
+    },
+
+    update: async (id: string, updates: Partial<AgentTaskRecord>): Promise<AgentTaskRecord | null> => {
+      const idx = this.agentTasksCache.findIndex((t) => t.id === id);
+      if (idx === -1) return null;
+      const updated: AgentTaskRecord = {
+        ...this.agentTasksCache[idx],
+        ...updates,
+        updatedAt: new Date().toISOString(),
+      };
+      this.agentTasksCache[idx] = updated;
+      this.writeSnapshot('agent_tasks', this.agentTasksCache);
+      if (isSupabaseConfigured) {
+        try {
+          await supabase
+            .from('agent_tasks')
+            .update({
+              status: updated.status,
+              steps: updated.steps,
+              result_summary: updated.resultSummary,
+              actions_taken: updated.actionsTaken,
+              error: updated.error,
+              started_at: updated.startedAt,
+              completed_at: updated.completedAt,
+              updated_at: updated.updatedAt,
+            })
+            .eq('id', id);
+        } catch (err) {
+          console.error('[Supabase agentTasks.update]', err);
+        }
+      }
+      return updated;
+    },
+
+    delete: async (id: string, userId: string): Promise<boolean> => {
+      const before = this.agentTasksCache.length;
+      this.agentTasksCache = this.agentTasksCache.filter((t) => !(t.id === id && t.userId === userId));
+      this.writeSnapshot('agent_tasks', this.agentTasksCache);
+      if (isSupabaseConfigured) {
+        try {
+          await supabase.from('agent_tasks').delete().eq('id', id).eq('user_id', userId);
+        } catch {}
+      }
+      return this.agentTasksCache.length < before;
+    },
   };
 
   // --- Dynamic Live Compute Engine ---

@@ -590,7 +590,7 @@ export const TldRegistrationTemplate: React.FC<{ tldKey: string; defaultCategory
               </div>
               <button
                 type="submit"
-                className="w-full sm:w-auto h-10 sm:h-11 px-5 sm:px-6 bg-[#FF5A27] hover:bg-[#e04a1b] text-white font-extrabold text-xs sm:text-sm rounded-xl transition-all shadow-xs flex items-center justify-center gap-1.5 cursor-pointer shrink-0"
+                className="w-full sm:w-auto h-10 sm:h-11 px-5 sm:px-6 bg-[#1B6FC9] hover:bg-[#0D3B85] text-white font-extrabold text-xs sm:text-sm rounded-xl transition-all shadow-xs flex items-center justify-center gap-1.5 cursor-pointer shrink-0"
               >
                 <span>Search</span>
                 <i className="fa-solid fa-arrow-right text-[10px]" />
@@ -793,7 +793,7 @@ export const TldRegistrationTemplate: React.FC<{ tldKey: string; defaultCategory
           </div>
 
           <div className="bg-white p-6 rounded-2xl space-y-3 shadow-xs border border-[#F0F0EE]">
-            <div className="w-10 h-10 rounded-xl bg-orange-50 text-[#FF5A27] flex items-center justify-center">
+            <div className="w-10 h-10 rounded-xl bg-[#EFF5FC] text-[#1B6FC9] flex items-center justify-center">
               <i className="fa-solid fa-tower-cell text-base" />
             </div>
             <h3 className="font-bold text-sm text-[#111111]">PremiumDNS</h3>

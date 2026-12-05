@@ -76,54 +76,61 @@ export async function resolveAuthenticatedUser(req: Request): Promise<UserRecord
   return user;
 }
 
-export async function requireAuth(req: Request, res: Response, next: NextFunction) {
+export async function requireAuth(req: Request, res: Response, next?: NextFunction): Promise<void> {
   try {
     const user = await resolveAuthenticatedUser(req);
     if (!user) {
-      return res.status(401).json({ success: false, error: 'Authentication required', code: 'SESSION_EXPIRED' });
+      res.status(401).json({ success: false, error: 'Authentication required', code: 'SESSION_EXPIRED' });
+      return;
     }
     (req as any).user = user;
-    return next();
+    if (next) next();
   } catch (err: any) {
-    return res.status(401).json({ success: false, error: err.message || 'Authentication failed', code: 'SESSION_EXPIRED' });
+    res.status(401).json({ success: false, error: err.message || 'Authentication failed', code: 'SESSION_EXPIRED' });
   }
 }
 
-export async function requireStaff(req: Request, res: Response, next: NextFunction) {
+export async function requireStaff(req: Request, res: Response, next?: NextFunction): Promise<void> {
   try {
     const user = await resolveAuthenticatedUser(req);
     if (!user) {
-      return res.status(401).json({ success: false, error: 'Authentication required', code: 'SESSION_EXPIRED' });
+      res.status(401).json({ success: false, error: 'Authentication required', code: 'SESSION_EXPIRED' });
+      return;
     }
     if (!user.isStaff) {
-      return res.status(403).json({ success: false, error: 'Staff access required' });
+      res.status(403).json({ success: false, error: 'Staff access required' });
+      return;
     }
     (req as any).user = user;
-    return next();
+    if (next) next();
   } catch (err: any) {
-    return res.status(401).json({ success: false, error: err.message || 'Authentication failed' });
+    res.status(401).json({ success: false, error: err.message || 'Authentication failed' });
   }
 }
 
-export function requireWebhookSecret(req: Request, res: Response, next: NextFunction) {
+export function requireWebhookSecret(req: Request, res: Response, next?: NextFunction): void {
   const expected = process.env.SWYCHR_WEBHOOK_SECRET || process.env.PAYMENTS_WEBHOOK_SECRET || '';
   if (!expected) {
     if (process.env.NODE_ENV === 'production') {
-      return res.status(503).json({ error: 'Webhook secret is not configured' });
+      res.status(503).json({ error: 'Webhook secret is not configured' });
+      return;
     }
-    return next();
+    if (next) next();
+    return;
   }
   const provided =
     String(req.headers['x-webhook-secret'] || '') ||
     String(req.headers['x-swychr-signature'] || '') ||
     String(req.body?.signature || '');
   if (!provided || provided.length !== expected.length) {
-    return res.status(401).json({ error: 'Invalid webhook signature' });
+    res.status(401).json({ error: 'Invalid webhook signature' });
+    return;
   }
   const a = Buffer.from(provided);
   const b = Buffer.from(expected);
   if (!crypto.timingSafeEqual(a, b)) {
-    return res.status(401).json({ error: 'Invalid webhook signature' });
+    res.status(401).json({ error: 'Invalid webhook signature' });
+    return;
   }
-  return next();
+  if (next) next();
 }

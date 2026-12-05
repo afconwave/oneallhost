@@ -118,3 +118,84 @@ adminRouter.put('/pricing', async (req: Request, res: Response) => {
   await db.auditLogsRepo.log('PRICING_UPDATED', (req as any).user.email, 'catalog');
   return res.json({ success: true, pricing: updated });
 });
+
+// --- Promo Campaigns & Countdown Management ---
+adminRouter.get('/promos', async (_req: Request, res: Response) => {
+  const promos = await db.promosRepo.list();
+  return res.json({ success: true, serverNow: new Date().toISOString(), promos });
+});
+
+adminRouter.post('/promos', async (req: Request, res: Response) => {
+  const {
+    title,
+    badgeText = 'LIMITED DEAL',
+    bannerText,
+    code,
+    discountType = 'percent',
+    discountValue,
+    minOrderUsd = 0,
+    ctaLabel = 'Claim Offer',
+    ctaHref = '/domains',
+    startsAt,
+    endsAt,
+    showBanner = true,
+    showCountdown = true,
+    isActive = true,
+  } = req.body || {};
+
+  if (!title || !bannerText || !code || discountValue === undefined || !endsAt) {
+    return res.status(400).json({
+      success: false,
+      error: 'title, bannerText, code, discountValue, and endsAt are required',
+    });
+  }
+
+  const endDate = new Date(String(endsAt));
+  if (Number.isNaN(endDate.getTime())) {
+    return res.status(400).json({ success: false, error: 'endsAt must be a valid ISO date/time' });
+  }
+
+  const startDate = startsAt ? new Date(String(startsAt)) : new Date();
+  const created = await db.promosRepo.create({
+    title: String(title).trim(),
+    badgeText: String(badgeText).trim(),
+    bannerText: String(bannerText).trim(),
+    code: String(code).trim().toUpperCase(),
+    discountType: discountType === 'fixed_usd' ? 'fixed_usd' : 'percent',
+    discountValue: Number(discountValue),
+    minOrderUsd: Number(minOrderUsd || 0),
+    ctaLabel: String(ctaLabel).trim(),
+    ctaHref: String(ctaHref).trim(),
+    startsAt: startDate.toISOString(),
+    endsAt: endDate.toISOString(),
+    showBanner: Boolean(showBanner),
+    showCountdown: Boolean(showCountdown),
+    isActive: Boolean(isActive),
+  });
+  await db.auditLogsRepo.log('PROMO_CREATED', (req as any).user.email, created.code, {
+    id: created.id,
+    endsAt: created.endsAt,
+  });
+  return res.status(201).json({ success: true, promo: created });
+});
+
+adminRouter.put('/promos/:id', async (req: Request, res: Response) => {
+  const updated = await db.promosRepo.update(String(req.params.id), req.body || {});
+  if (!updated) {
+    return res.status(404).json({ success: false, error: 'Promo campaign not found' });
+  }
+  await db.auditLogsRepo.log('PROMO_UPDATED', (req as any).user.email, updated.code, {
+    id: updated.id,
+    isActive: updated.isActive,
+  });
+  return res.json({ success: true, promo: updated });
+});
+
+adminRouter.delete('/promos/:id', async (req: Request, res: Response) => {
+  const deleted = await db.promosRepo.delete(String(req.params.id));
+  if (!deleted) {
+    return res.status(404).json({ success: false, error: 'Promo campaign not found' });
+  }
+  await db.auditLogsRepo.log('PROMO_DELETED', (req as any).user.email, String(req.params.id));
+  return res.json({ success: true });
+});

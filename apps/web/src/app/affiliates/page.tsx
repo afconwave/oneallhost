@@ -1,11 +1,11 @@
 'use client';
 
 import React from 'react';
-import { StorefrontSlugPage } from '@/components/templates/StorefrontSlugPage';
+import { ServiceLandingPage } from '@/components/templates/ServiceLandingPage';
 
 export default function AffiliatesPage() {
   return (
-    <StorefrontSlugPage
+    <ServiceLandingPage
       config={{
         badge: 'Partner & Affiliate Program',
         title: 'Earn Recurring Rewards Referring Oneallhost',

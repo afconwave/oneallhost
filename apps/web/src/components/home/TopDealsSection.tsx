@@ -12,7 +12,7 @@ const DEALS = [
     desc: 'Lease staging subdomains for 24h, 7d, or 30 days. 100% of rental fees credited back on domain purchase.',
     price: '$0.99',
     unit: '/ 24h (~610 XAF)',
-    href: '/rentals',
+    href: '/domains/rentals',
     color: 'bg-emerald-100 text-emerald-900',
   },
   {
@@ -26,13 +26,13 @@ const DEALS = [
     color: 'bg-blue-100 text-[#0D3B85]',
   },
   {
-    tag: 'EARLY ACCESS',
+    tag: 'CLOUD NVMe',
     title: 'Managed Cloud Hosting',
     badge: 'NVMe SPEED',
     desc: 'High-speed NVMe hosting with Central & West Africa low-latency edge caching and 24/7 SLA.',
-    price: '$24.99',
-    unit: '/ mo (~15,375 XAF)',
-    href: '/hosting-waitlist',
+    price: '$4.99',
+    unit: '/ mo (~3,075 XAF)',
+    href: '/hosting/shared',
     color: 'bg-gray-200 text-[#111111]',
   },
   {
@@ -42,7 +42,7 @@ const DEALS = [
     desc: 'Professional @yourdomain.com email with AI spam protection and built-in webmail workspace.',
     price: '$0.00',
     unit: '/ 1st mo (then $1.25/mo)',
-    href: '/dashboard/support',
+    href: '/email',
     color: 'bg-amber-100 text-amber-950',
   },
 ];

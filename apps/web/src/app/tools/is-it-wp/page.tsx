@@ -15,7 +15,6 @@ import {
   Lock,
   Clock,
   ArrowRight,
-  Sparkles,
   Puzzle,
   Layout,
   RefreshCw,
@@ -256,7 +255,7 @@ function IsItWpContent() {
                 {/* Free WP Migration Banner CTA */}
                 <div className="shrink-0 w-full md:w-auto p-4 rounded-2xl bg-white border border-[#EBEBE7] space-y-2 text-center md:text-left">
                   <div className="text-xs font-bold text-[#111111] flex items-center justify-center md:justify-start gap-1.5">
-                    <Zap className="w-4 h-4 text-[#FF5A27]" />
+                    <Zap className="w-4 h-4 text-[#1B6FC9]" />
                     <span>Oneallhost Managed WP Cloud</span>
                   </div>
                   <p className="text-[11px] text-[#6B6E68] max-w-xs">
@@ -265,7 +264,7 @@ function IsItWpContent() {
                   <Button
                     variant="primary"
                     size="sm"
-                    className="w-full bg-[#DE3723] hover:bg-[#C52D1C] text-white font-bold rounded-xl gap-1.5 shadow-xs"
+                    className="w-full bg-[#0D3B85] hover:bg-[#1B6FC9] text-white font-bold rounded-xl gap-1.5 shadow-xs"
                     onClick={() => router.push('/wordpress/migrate')}
                   >
                     <span>Migrate Website Free</span>
@@ -410,7 +409,7 @@ function IsItWpContent() {
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
             <div className="p-5 rounded-2xl bg-white border border-[#EBEBE7] space-y-2">
-              <Sparkles className="w-5 h-5 text-[#21759B]" />
+              <Layout className="w-5 h-5 text-[#21759B]" />
               <h4 className="font-bold text-sm text-[#111111]">Theme Fingerprinting</h4>
               <p className="text-xs text-[#6B6E68]">
                 Inspects <code className="text-[#21759B]">/wp-content/themes/</code> paths and parses active stylesheet headers to identify the exact theme name and author.
@@ -426,7 +425,7 @@ function IsItWpContent() {
             </div>
 
             <div className="p-5 rounded-2xl bg-white border border-[#EBEBE7] space-y-2">
-              <SlidersHorizontal className="w-5 h-5 text-[#DE3723]" />
+              <SlidersHorizontal className="w-5 h-5 text-[#0D3B85]" />
               <h4 className="font-bold text-sm text-[#111111]">Server &amp; Caching Header Audit</h4>
               <p className="text-xs text-[#6B6E68]">
                 Verifies LiteSpeed LSCache, Cloudflare Edge headers, and HTTP response performance metrics directly from the server.

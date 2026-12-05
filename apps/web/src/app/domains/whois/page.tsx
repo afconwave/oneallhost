@@ -152,7 +152,7 @@ function WhoisContent() {
                 type="submit"
                 variant="primary"
                 size="md"
-                className="rounded-xl px-6 font-bold bg-[#DE3723] hover:bg-[#C52D1C] text-white shrink-0"
+                className="rounded-xl px-6 font-bold bg-[#0D3B85] hover:bg-[#1B6FC9] text-white shrink-0"
                 isLoading={isLoading}
               >
                 Search WHOIS
@@ -592,7 +592,7 @@ function WhoisContent() {
             </div>
 
             <div className="p-5 rounded-2xl bg-white border border-[#EBEBE7] space-y-2">
-              <RefreshCw className="w-5 h-5 text-[#DE3723]" />
+              <RefreshCw className="w-5 h-5 text-[#0D3B85]" />
               <h3 className="font-bold text-sm text-[#111111]">Free Seamless Transfer</h3>
               <p className="text-xs text-[#6B6E68]">
                 Transfer your existing domain to Oneallhost in minutes and receive an automatic +1 year registration extension included.

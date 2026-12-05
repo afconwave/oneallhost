@@ -41,8 +41,8 @@ export const Footer: React.FC = () => {
             
             {/* Left Column: Brand Info, Newsletter & Socials (4 cols on desktop) */}
             <div className="lg:col-span-4 space-y-6">
-              <Link href="/" className="inline-block">
-                <BrandLogo variant="horizontal" height={36} />
+              <Link href="/" className="inline-flex items-center bg-white px-3 py-1.5 rounded-xl shadow-xs">
+                <BrandLogo variant="horizontal" height={34} />
               </Link>
               
               <p className="text-xs text-[#9CA3AF] leading-relaxed max-w-sm">
@@ -169,7 +169,7 @@ export const Footer: React.FC = () => {
                     <li><Link href="/hosting/vps" className="hover:text-white transition-colors">VPS Hosting</Link></li>
                     <li><Link href="/hosting/dedicated-servers" className="hover:text-white transition-colors">Dedicated Servers</Link></li>
                     <li><Link href="/hosting/email" className="hover:text-white transition-colors">Private Email Hosting</Link></li>
-                    <li><Link href="/hosting/hosting-migrate-to-oneallhost" className="hover:text-white transition-colors">Migrate to Oneallhost</Link></li>
+                    <li><Link href="/hosting/migrate" className="hover:text-white transition-colors">Migrate to Oneallhost</Link></li>
                   </ul>
                 </div>
 

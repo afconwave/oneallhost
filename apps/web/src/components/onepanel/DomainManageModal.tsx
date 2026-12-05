@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { Button } from '@oneallhost/ui';
+import { Button, toast } from '@oneallhost/ui';
 import {
   Globe,
   ShieldCheck,
@@ -48,16 +48,23 @@ export const DomainManageModal: React.FC<DomainManageModalProps> = ({
   const [nsMode, setNsMode] = useState<'default' | 'custom'>('default');
   const [customNs1, setCustomNs1] = useState('ns1.oneallhost.com');
   const [customNs2, setCustomNs2] = useState('ns2.oneallhost.com');
+  const [isSavingNs, setIsSavingNs] = useState(false);
 
-  const [eppCode, setEppCode] = useState('');
+  const [eppInfo, setEppInfo] = useState<{ note?: string; registrarStatus?: string; authCode?: string } | null>(null);
   const [isGeneratingEpp, setIsGeneratingEpp] = useState(false);
   const [copiedEpp, setCopiedEpp] = useState(false);
 
   useEffect(() => {
     if (!domain) return;
     setModalTab('dns');
-    setEppCode('');
+    setEppInfo(null);
     setCopiedEpp(false);
+
+    const domainNs: string[] = Array.isArray(domain.nameservers) ? domain.nameservers : [];
+    const isCustom = domainNs.length >= 2 && !domainNs.every((n) => n.includes('oneallhost.com'));
+    setNsMode(isCustom ? 'custom' : 'default');
+    setCustomNs1(domainNs[0] || 'ns1.oneallhost.com');
+    setCustomNs2(domainNs[1] || 'ns2.oneallhost.com');
 
     fetch(`/api/domains/${domain.id}/dns`, { headers: clientAuthHeaders() })
       .then((res) => (res.ok ? res.json() : null))
@@ -84,8 +91,16 @@ export const DomainManageModal: React.FC<DomainManageModalProps> = ({
       });
       if (res.ok) {
         const data = await res.json();
-        if (data?.record) setDnsRecords((prev) => [...prev, data.record]);
+        if (Array.isArray(data?.records)) {
+          setDnsRecords(data.records);
+        } else if (data?.record) {
+          setDnsRecords((prev) => [...prev, data.record]);
+        }
         setNewRecValue('');
+        toast.success(data?.note || 'DNS record saved.');
+      } else {
+        const err = await res.json().catch(() => ({}));
+        toast.error(err?.error || 'Could not save DNS record');
       }
     } finally {
       setIsSavingRecord(false);
@@ -125,8 +140,41 @@ export const DomainManageModal: React.FC<DomainManageModalProps> = ({
         headers: clientAuthHeaders(),
         body: JSON.stringify({ enabled: next }),
       });
-      if (res.ok) onDomainUpdated({ ...domain, transferLock: next });
+      const data = await res.json().catch(() => ({}));
+      if (res.ok) {
+        onDomainUpdated({ ...domain, transferLock: next });
+        toast.success(data?.note || `Transfer lock ${next ? 'enabled' : 'disabled'}.`);
+      }
     } catch {}
+  };
+
+  const handleSaveNameservers = async () => {
+    if (!domain) return;
+    const nameservers =
+      nsMode === 'default'
+        ? ['ns1.oneallhost.com', 'ns2.oneallhost.com']
+        : [customNs1.trim(), customNs2.trim()].filter(Boolean);
+    if (nameservers.length < 2) {
+      toast.error('Provide at least two valid nameservers.');
+      return;
+    }
+    setIsSavingNs(true);
+    try {
+      const res = await fetch(`/api/domains/${domain.id}/nameservers`, {
+        method: 'PUT',
+        headers: clientAuthHeaders(),
+        body: JSON.stringify({ nameservers }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        toast.error(data?.error || 'Failed to update nameservers');
+        return;
+      }
+      onDomainUpdated({ ...domain, nameservers });
+      toast.success(data?.note || 'Nameservers updated.');
+    } finally {
+      setIsSavingNs(false);
+    }
   };
 
   const handleGenerateEpp = async () => {
@@ -136,10 +184,16 @@ export const DomainManageModal: React.FC<DomainManageModalProps> = ({
         method: 'POST',
         headers: clientAuthHeaders(),
       });
-      if (res.ok) {
-        const data = await res.json();
-        setEppCode(data.authCode || '');
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        toast.error(data?.error || 'Failed to query EPP status');
+        return;
       }
+      setEppInfo({
+        note: data.note,
+        registrarStatus: data.registrarStatus,
+        authCode: data.authCode,
+      });
     } finally {
       setIsGeneratingEpp(false);
     }
@@ -346,6 +400,18 @@ export const DomainManageModal: React.FC<DomainManageModalProps> = ({
                   </div>
                 </label>
               </div>
+              <div className="pt-2 flex justify-end">
+                <Button
+                  type="button"
+                  variant="primary"
+                  size="sm"
+                  isLoading={isSavingNs}
+                  onClick={handleSaveNameservers}
+                  className="bg-[#0D3B85] hover:bg-[#1B6FC9] text-xs font-bold"
+                >
+                  Save Nameservers
+                </Button>
+              </div>
             </div>
           )}
 
@@ -414,7 +480,7 @@ export const DomainManageModal: React.FC<DomainManageModalProps> = ({
                   Generate your authorization code to transfer this domain to another registrar.
                 </p>
 
-                {!eppCode ? (
+                {!eppInfo ? (
                   <Button
                     type="button"
                     variant="primary"
@@ -423,22 +489,32 @@ export const DomainManageModal: React.FC<DomainManageModalProps> = ({
                     isLoading={isGeneratingEpp}
                     className="bg-[#0D3B85] hover:bg-[#1B6FC9] text-xs font-bold"
                   >
-                    Generate EPP Auth Code
+                    Check Transfer / EPP Status
                   </Button>
                 ) : (
-                  <div className="flex items-center justify-between p-3 rounded-lg bg-white border border-[#DCDDD8] font-mono text-sm font-bold text-[#0D3B85]">
-                    <span>{eppCode}</span>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        navigator.clipboard.writeText(eppCode);
-                        setCopiedEpp(true);
-                      }}
-                      className="inline-flex items-center gap-1 text-xs font-sans font-bold text-[#111111] hover:text-[#0D3B85] cursor-pointer"
-                    >
-                      {copiedEpp ? <Check className="w-4 h-4 text-emerald-600" /> : <Copy className="w-4 h-4" />}
-                      <span>{copiedEpp ? 'Copied' : 'Copy'}</span>
-                    </button>
+                  <div className="p-3.5 rounded-lg bg-white border border-[#DCDDD8] space-y-2">
+                    {eppInfo.registrarStatus && (
+                      <div className="text-xs font-bold text-[#091F44]">
+                        Registrar Status: <span className="text-[#4E7525]">{eppInfo.registrarStatus}</span>
+                      </div>
+                    )}
+                    {eppInfo.note && <p className="text-xs text-[#6B6E68]">{eppInfo.note}</p>}
+                    {eppInfo.authCode && (
+                      <div className="flex items-center justify-between pt-1 font-mono text-sm font-bold text-[#0D3B85]">
+                        <span>{eppInfo.authCode}</span>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            navigator.clipboard.writeText(eppInfo.authCode || '');
+                            setCopiedEpp(true);
+                          }}
+                          className="inline-flex items-center gap-1 text-xs font-sans font-bold text-[#111111] hover:text-[#0D3B85] cursor-pointer"
+                        >
+                          {copiedEpp ? <Check className="w-4 h-4 text-emerald-600" /> : <Copy className="w-4 h-4" />}
+                          <span>{copiedEpp ? 'Copied' : 'Copy'}</span>
+                        </button>
+                      </div>
+                    )}
                   </div>
                 )}
               </div>

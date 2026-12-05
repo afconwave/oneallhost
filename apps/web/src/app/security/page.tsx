@@ -135,7 +135,7 @@ export default function SecurityPage() {
           {/* PremiumDNS */}
           <div className="bg-white p-8 rounded-3xl space-y-5 shadow-xs border-0 flex flex-col justify-between">
             <div className="space-y-4">
-              <div className="w-12 h-12 rounded-2xl bg-orange-50 text-[#FF5A27] flex items-center justify-center">
+              <div className="w-12 h-12 rounded-2xl bg-[#EFF5FC] text-[#1B6FC9] flex items-center justify-center">
                 <i className="fa-solid fa-tower-cell text-xl" />
               </div>
               <h3 className="text-xl font-bold text-[#111111]">PremiumDNS Anycast</h3>

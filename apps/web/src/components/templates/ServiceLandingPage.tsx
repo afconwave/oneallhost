@@ -6,7 +6,7 @@ import { ArrowRight, CheckCircle2, ShieldCheck } from 'lucide-react';
 import { Header } from '../Header';
 import { Footer } from '../Footer';
 
-export interface SlugPageConfig {
+export interface ServiceLandingConfig {
   badge: string;
   title: string;
   subtitle: string;
@@ -18,7 +18,7 @@ export interface SlugPageConfig {
   cards: { title: string; desc: string }[];
 }
 
-export const StorefrontSlugPage: React.FC<{ config: SlugPageConfig }> = ({ config }) => {
+export const ServiceLandingPage: React.FC<{ config: ServiceLandingConfig }> = ({ config }) => {
   return (
     <div className="min-h-screen bg-white text-[#111111] flex flex-col font-sans">
       <Header />

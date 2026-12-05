@@ -1,11 +1,11 @@
 'use client';
 
 import React from 'react';
-import { StorefrontSlugPage } from '@/components/templates/StorefrontSlugPage';
+import { ServiceLandingPage } from '@/components/templates/ServiceLandingPage';
 
 export default function HelpCenterLiveChatPage() {
   return (
-    <StorefrontSlugPage
+    <ServiceLandingPage
       config={{
         badge: '24/7 Engineering Support',
         title: 'Live Chat & Priority Support Desk',

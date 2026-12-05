@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect, useMemo } from 'react';
 import Link from 'next/link';
-import { Button } from '@oneallhost/ui';
+import { Button, toast } from '@oneallhost/ui';
 import {
   Server,
   LayoutGrid,
@@ -34,6 +34,7 @@ interface CatalogPlan {
 
 export const HostingPanelView: React.FC = () => {
   const [plans, setPlans] = useState<CatalogPlan[]>([]);
+  const [hostingAccounts, setHostingAccounts] = useState<any[]>([]);
   const [domains, setDomains] = useState<any[]>([]);
   const [rentals, setRentals] = useState<any[]>([]);
   const [whmReady, setWhmReady] = useState(false);
@@ -64,12 +65,14 @@ export const HostingPanelView: React.FC = () => {
     const headers = clientAuthHeaders();
     Promise.all([
       fetch('/api/hosting/catalog', { headers }).then((r) => (r.ok ? r.json() : null)),
+      fetch('/api/hosting/my-plans', { headers }).then((r) => (r.ok ? r.json() : { plans: [] })),
       fetch('/api/users/domains', { headers }).then((r) => (r.ok ? r.json() : { domains: [] })),
       fetch('/api/users/rentals', { headers }).then((r) => (r.ok ? r.json() : { rentals: [] })),
     ])
-      .then(([catData, domData, renData]) => {
+      .then(([catData, hostData, domData, renData]) => {
         if (catData?.all && Array.isArray(catData.all)) setPlans(catData.all);
         setWhmReady(Boolean(catData?.whmReady));
+        setHostingAccounts(Array.isArray(hostData?.plans) ? hostData.plans : []);
         setDomains(Array.isArray(domData?.domains) ? domData.domains : []);
         setRentals(Array.isArray(renData?.rentals) ? renData.rentals : []);
       })
@@ -87,6 +90,16 @@ export const HostingPanelView: React.FC = () => {
   };
 
   const sites = useMemo(() => {
+    const hostingSites = hostingAccounts.map((h) => ({
+      id: `hst-${h.id}`,
+      rawId: h.id,
+      domain: h.domain,
+      stack: `${h.planName || h.planId} · cPanel`,
+      status: h.status === 'pending_whm' ? 'Awaiting WHM' : h.status || 'Active',
+      expiresAt: 'Monthly',
+      kind: 'Hosting',
+      href: '/dashboard/hosting',
+    }));
     const domSites = domains.map((d) => ({
       id: `dom-${d.id}`,
       domain: d.name,
@@ -105,14 +118,14 @@ export const HostingPanelView: React.FC = () => {
       kind: 'Staging',
       href: '/dashboard/rentals',
     }));
-    const all = [...domSites, ...renSites];
+    const all = [...hostingSites, ...domSites, ...renSites];
     const q = query.trim().toLowerCase();
     return all.filter((s) => {
       const matchesQ = !q || s.domain.toLowerCase().includes(q) || s.stack.toLowerCase().includes(q);
       const matchesFav = !favoritesOnly || favoriteIds.includes(s.id);
       return matchesQ && matchesFav;
     });
-  }, [domains, rentals, query, favoritesOnly, favoriteIds]);
+  }, [hostingAccounts, domains, rentals, query, favoritesOnly, favoriteIds]);
 
   const handleJoinWaitlist = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -209,6 +222,50 @@ export const HostingPanelView: React.FC = () => {
                 <span>Next Steps</span>
               </div>
               <div className="flex flex-wrap gap-2">
+                {managingSite.kind === 'Hosting' && managingSite.rawId && (
+                  <>
+                    <button
+                      type="button"
+                      onClick={async () => {
+                        const res = await fetch(`/api/hosting/${managingSite.rawId}/sso`, {
+                          method: 'POST',
+                          headers: clientAuthHeaders(),
+                          body: JSON.stringify({ service: 'cpaneld' }),
+                        });
+                        const data = await res.json().catch(() => ({}));
+                        if (res.ok && data?.url) {
+                          window.open(data.url, '_blank', 'noopener,noreferrer');
+                        } else {
+                          toast.error(data?.error || 'cPanel SSO is awaiting WHM server credentials.');
+                        }
+                      }}
+                      className="px-4 py-2 rounded-full bg-[#0D3B85] hover:bg-[#1B6FC9] text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
+                    >
+                      <span>Open cPanel SSO</span>
+                      <ExternalLink className="w-3.5 h-3.5" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={async () => {
+                        const res = await fetch(`/api/hosting/${managingSite.rawId}/sso`, {
+                          method: 'POST',
+                          headers: clientAuthHeaders(),
+                          body: JSON.stringify({ service: 'webmaild' }),
+                        });
+                        const data = await res.json().catch(() => ({}));
+                        if (res.ok && data?.url) {
+                          window.open(data.url, '_blank', 'noopener,noreferrer');
+                        } else {
+                          toast.error(data?.error || 'Webmail SSO is awaiting WHM server credentials.');
+                        }
+                      }}
+                      className="px-4 py-2 rounded-full border border-[#DCDDD8] text-xs font-semibold hover:bg-[#F7F8FC] inline-flex items-center gap-1.5 cursor-pointer"
+                    >
+                      <span>Launch Webmail</span>
+                      <ExternalLink className="w-3.5 h-3.5" />
+                    </button>
+                  </>
+                )}
                 <Link
                   href="/dashboard/domain-list"
                   className="px-4 py-2 rounded-full border border-[#DCDDD8] text-xs font-semibold hover:bg-[#F7F8FC]"

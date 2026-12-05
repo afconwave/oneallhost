@@ -11,6 +11,13 @@ export const metadata: Metadata = {
   title: 'Oneallhost — Domain Registration, Subdomain Leasing & Cloud Hosting',
   description:
     'Unified ICANN domain registrar, flexible staging subdomain rentals, and high-performance cloud hosting with native Mobile Money and Card settlement.',
+  icons: {
+    icon: [
+      { url: '/brand/favicon.png', type: 'image/png' },
+    ],
+    shortcut: '/brand/favicon.png',
+    apple: '/brand/favicon.png',
+  },
 };
 
 export const viewport: Viewport = {
@@ -29,6 +36,9 @@ export default function RootLayout({
   return (
     <html lang="en" data-scroll-behavior="smooth">
       <head>
+        <link rel="icon" type="image/png" href="/brand/favicon.png" />
+        <link rel="shortcut icon" type="image/png" href="/brand/favicon.png" />
+        <link rel="apple-touch-icon" href="/brand/favicon.png" />
         <JsonLd />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />

@@ -1,9 +1,12 @@
 import React from 'react';
 import { Header } from '../components/Header';
 import { HeroSection } from '../components/home/HeroSection';
-import { ProductOffersSection } from '../components/home/ProductOffersSection';
+import { TopDealsSection } from '../components/home/TopDealsSection';
+import { DomainAndStagingSpotlight } from '../components/home/DomainAndStagingSpotlight';
 import { EveryStepFeatureSection } from '../components/home/EveryStepFeatureSection';
-import { AiBentoSection } from '../components/home/AiBentoSection';
+import { ReliabilityNumbersSection } from '../components/home/ReliabilityNumbersSection';
+import { ConfidenceComparisonSection } from '../components/home/ConfidenceComparisonSection';
+import { PricingMatrixSection } from '../components/home/PricingMatrixSection';
 import { ReviewsSection } from '../components/home/ReviewsSection';
 import { SupportedPaymentMethodsSection } from '../components/home/SupportedPaymentMethodsSection';
 import { NewsletterSection } from '../components/home/NewsletterSection';
@@ -17,28 +20,44 @@ export default function HomePage() {
       <Header />
 
       <main className="flex-1">
-        {/* 1. Dark Black + Oneallhost Blue Hero & Search */}
+        {/* 1. Fitted Hero Section */}
         <HeroSection />
 
-        {/* 2. Press Bar, 3-Col Dark Pricing & 4-Col Offer Cards */}
-        <ProductOffersSection />
+        {/* 2. Top Deals & Promotional Matrix */}
+        <TopDealsSection />
 
-        {/* 3. White/Ice-Blue Tools Showcase & Namecheap Steps */}
+        {/* 3. Permanent Domains & Subdomain Staging Spotlight */}
+        <DomainAndStagingSpotlight />
+
+        {/* 4. Every Step to Online Success Feature Blocks */}
         <EveryStepFeatureSection />
 
-        {/* 4. Dark Infrastructure Co-Pilot Bento & Power Cards */}
-        <AiBentoSection />
+        {/* 5. Infrastructure Reliability Numbers */}
+        <ReliabilityNumbersSection />
 
-        {/* 5. Light Testimonials, Payments, Newsletter & FAQs */}
+        {/* 6. Feature Comparison Matrix */}
+        <ConfidenceComparisonSection />
+
+        {/* 7. Plans & Pricing Matrix (Restored Original Slot) */}
+        <PricingMatrixSection />
+
+        {/* 8. Flowing Partner Logos & Customer Reviews */}
         <ReviewsSection />
+
+        {/* 9. Flowing Supported Mobile Money & Card Payment Methods */}
         <SupportedPaymentMethodsSection />
+
+        {/* 10. Newsletter */}
         <NewsletterSection />
+
+        {/* 11. Frequently Asked Questions Accordion */}
         <FaqSection />
 
-        {/* 6. Dark Pre-Footer CTA with Oneallhost Blue Glow */}
+        {/* 12. Bottom Call to Action */}
         <PreFooterCtaSection />
       </main>
 
+      {/* 13. Multi-Column Mega-Footer */}
       <Footer />
     </div>
   );

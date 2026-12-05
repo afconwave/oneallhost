@@ -8,7 +8,8 @@ import {
   CreditCard,
   User,
   HelpCircle,
-  Sparkles,
+  Tag,
+  Bot,
   Repeat,
   Clock,
   Layers,
@@ -72,8 +73,9 @@ export const ONEPANEL_PRIMARY_ITEMS: OnepanelNavGroup[] = [
   { id: 'emails', label: 'Emails', href: '/dashboard/private-email', icon: Mail },
   { id: 'ssl', label: 'SSL & Security', href: '/dashboard/ssl-certificates', icon: ShieldCheck },
   { id: 'billing', label: 'Billing', href: '/dashboard/billing', icon: CreditCard },
+  { id: 'assistant', label: 'AI Agent', href: '/dashboard/assistant', icon: Bot, badge: 'AUTO' },
   { id: 'support', label: 'Support', href: '/dashboard/support', icon: HelpCircle },
-  { id: 'offers', label: 'More Services', href: '/dashboard/my-offers', icon: Sparkles, badge: 'DEALS' },
+  { id: 'offers', label: 'More Services', href: '/dashboard/my-offers', icon: Tag, badge: 'DEALS' },
 ];
 
 export const ONEPANEL_EXTRA_SECTIONS: OnepanelSection[] = [
@@ -108,6 +110,8 @@ export const BILLING_SECONDARY_ITEMS = [
 
 export const ONEPANEL_QUICK_COMMANDS = [
   { label: 'Onepanel Home', desc: 'Portfolio overview & action checklist', href: '/dashboard' },
+  { label: 'Background AI Agent', desc: 'Delegate DNS, expiry & portfolio tasks', href: '/dashboard/assistant' },
+  { label: 'Admin Promo Manager', desc: 'Create promos & live countdown timers', href: '/dashboard/admin/promos' },
   { label: 'Domain Portfolio & DNS', desc: 'Manage A, CNAME, MX, TXT, WHOIS & lock', href: '/dashboard/domain-list' },
   { label: 'Cloud Hosting & Catalog', desc: 'Provision NVMe cloud & manage plans', href: '/dashboard/hosting-list' },
   { label: 'Subdomain Staging Leases', desc: 'View staging leases & 100% rebates', href: '/dashboard/rentals' },

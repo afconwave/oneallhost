@@ -15,31 +15,36 @@ const PAYMENT_METHODS = [
 ];
 
 export const SupportedPaymentMethodsSection: React.FC = () => {
-  return (
-    <section className="py-16 bg-[#FAFAF9] border-t border-[#EBEBE7] font-sans">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 text-center space-y-6">
-        <div className="space-y-2">
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-[#111111] font-display">
-            Instant Checkout in Local &amp; Global Currencies
-          </h2>
-          <p className="text-xs sm:text-sm text-[#6B6E68] max-w-xl mx-auto font-medium">
-            Auto-detected regional currencies with native Mobile Money, Cards, Bank Transfer, and Tether USDT.
-          </p>
-        </div>
+  const track = [...PAYMENT_METHODS, ...PAYMENT_METHODS];
 
-        {/* Static Clean Centered Block Design (No Flow / No Marquee) */}
-        <div className="pt-2 flex flex-wrap items-center justify-center gap-6 sm:gap-10">
-          {PAYMENT_METHODS.map((item) => (
+  return (
+    <section className="py-14 bg-white border-t border-[#EBEBE7] font-sans overflow-hidden">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 text-center space-y-2 mb-8">
+        <h2 className="text-2xl sm:text-3xl font-extrabold text-[#111111]">
+          Instant Checkout in Local &amp; Global Currencies
+        </h2>
+        <p className="text-xs sm:text-sm text-[#6B6E68] max-w-xl mx-auto font-medium">
+          Auto-detected regional currencies with native Mobile Money, Cards, Bank Transfer, and Tether USDT.
+        </p>
+      </div>
+
+      {/* Flat Borderless Continuous Flow */}
+      <div className="flow-track w-full overflow-hidden py-2">
+        <div className="animate-flow items-center gap-10 sm:gap-14 px-4">
+          {track.map((item, idx) => (
             <div
-              key={item.name}
-              className="flex items-center justify-center h-10 px-2 transition-transform hover:scale-105"
+              key={`${item.name}-${idx}`}
+              className="flex items-center gap-2.5 shrink-0"
             >
               <img
                 src={item.file}
                 alt={item.name}
                 title={item.name}
-                className="h-7 sm:h-8 w-auto max-w-[100px] object-contain"
+                className="h-7 sm:h-8 w-auto max-w-[96px] object-contain"
               />
+              <span className="text-xs font-semibold text-[#111111] whitespace-nowrap">
+                {item.name}
+              </span>
             </div>
           ))}
         </div>

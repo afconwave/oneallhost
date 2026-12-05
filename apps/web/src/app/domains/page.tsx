@@ -11,7 +11,7 @@ import { Search, ShieldCheck, Zap, RefreshCw, Lock, ArrowRight, Layers, Cpu, Arr
 const TOP_TLDS = [
   { tld: '.com', price: '$6.79', renew: '$13.99', badge: 'POPULAR', color: 'bg-red-600', link: '/domains/registration/gtld/com' },
   { tld: '.cm', price: '$28.00', renew: '$37.99', badge: 'LOCAL REGISTRY', color: 'bg-emerald-600', link: '/domains/registration/cctld/cm' },
-  { tld: '.store', price: '$0.98', renew: '$2.88', badge: 'HOT DEAL', color: 'bg-[#FF5A27]', link: '/domains/registration/gtld/store' },
+  { tld: '.store', price: '$0.98', renew: '$2.88', badge: 'HOT DEAL', color: 'bg-[#1B6FC9]', link: '/domains/registration/gtld/store' },
 ];
 
 const TLD_TABLE = [
@@ -96,7 +96,7 @@ export default function DomainsPage() {
                     <span className="text-xs text-[#6B6E68]"> / 1st yr</span>
                   </div>
                   <Link href={item.link}>
-                    <button className="h-10 px-5 bg-[#FF5A27] hover:bg-[#e04a1b] text-white font-bold text-xs rounded-xl cursor-pointer transition-all shadow-xs">
+                    <button className="h-10 px-5 bg-[#1B6FC9] hover:bg-[#0D3B85] text-white font-bold text-xs rounded-xl cursor-pointer transition-all shadow-xs">
                       Register
                     </button>
                   </Link>

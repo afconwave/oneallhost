@@ -2,9 +2,9 @@
 
 import React from 'react';
 import { useParams } from 'next/navigation';
-import { StorefrontSlugPage, SlugPageConfig } from '@/components/templates/StorefrontSlugPage';
+import { ServiceLandingPage, ServiceLandingConfig } from '@/components/templates/ServiceLandingPage';
 
-const VISUAL_MAP: Record<string, SlugPageConfig> = {
+const VISUAL_MAP: Record<string, ServiceLandingConfig> = {
   'site-maker': {
     badge: 'Visual · Site Maker',
     title: 'Launch a Responsive Website in Minutes',
@@ -65,6 +65,6 @@ export default function VisualSlugPage() {
   const params = useParams();
   const slug = String(params?.slug || 'site-maker').toLowerCase();
   const config = VISUAL_MAP[slug] || VISUAL_MAP['site-maker'];
-  return <StorefrontSlugPage config={config} />;
+  return <ServiceLandingPage config={config} />;
 }
 

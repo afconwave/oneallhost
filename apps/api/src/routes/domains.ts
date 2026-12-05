@@ -5,6 +5,14 @@ import { db } from '@oneallhost/db';
 
 export const domainRouter = Router();
 
+domainRouter.get('/provider-status', (_req: Request, res: Response) => {
+  return res.json({
+    success: true,
+    registrar: 'namecheap-xml',
+    namecheapConfigured: namecheapService.configured(),
+  });
+});
+
 const dnsRecordsStore: Map<string, Array<{ id: string; type: string; host: string; value: string; ttl: number; priority?: number }>> = new Map();
 
 async function ownedDomain(req: Request, domainId: string) {
@@ -135,32 +143,107 @@ domainRouter.get('/whois', async (req: Request, res: Response) => {
 domainRouter.get('/:id/dns', async (req: Request, res: Response) => {
   const domain = await ownedDomain(req, String(req.params.id));
   if (!domain) return res.status(404).json({ error: 'Domain not found' });
-  return res.json({ success: true, domainId: domain.id, records: dnsRecordsStore.get(domain.id) || [] });
+
+  const localRecords = dnsRecordsStore.get(domain.id) || [];
+  if (namecheapService.configured()) {
+    const live = await namecheapService.getDnsHosts(domain.name);
+    if (live.success) {
+      dnsRecordsStore.set(domain.id, live.hosts);
+      return res.json({ success: true, domainId: domain.id, source: 'namecheap-live', records: live.hosts });
+    }
+    return res.json({
+      success: true,
+      domainId: domain.id,
+      source: 'local-cache',
+      registrarNote: live.error,
+      records: localRecords,
+    });
+  }
+  return res.json({ success: true, domainId: domain.id, source: 'local-cache', records: localRecords });
 });
 
 domainRouter.post('/:id/dns', async (req: Request, res: Response) => {
   const domain = await ownedDomain(req, String(req.params.id));
   if (!domain) return res.status(404).json({ error: 'Domain not found' });
-  const { type, host, value, ttl = 3600, priority } = req.body || {};
+  const { type, host, value, ttl = 1800, priority } = req.body || {};
   if (!type || !host || !value) return res.status(400).json({ error: 'type, host, and value are required' });
-  const record = { id: `rec-${Date.now()}`, type, host, value, ttl: Number(ttl), priority: priority ? Number(priority) : undefined };
-  const existing = dnsRecordsStore.get(domain.id) || [];
-  existing.push(record);
-  dnsRecordsStore.set(domain.id, existing);
-  await db.auditLogsRepo.log('DNS_RECORD_ADDED', (req as any).user.email, `${domain.name} ${type} ${host}`);
-  return res.status(201).json({
-    success: true,
-    record,
-    note: 'Stored locally. Live zone publish needs nameserver API credentials.',
+
+  const record = {
+    id: `rec-${Date.now()}`,
+    type: String(type).toUpperCase(),
+    host: String(host).trim(),
+    value: String(value).trim(),
+    ttl: Number(ttl),
+    priority: priority ? Number(priority) : undefined,
+  };
+
+  let baseRecords = dnsRecordsStore.get(domain.id) || [];
+  if (namecheapService.configured() && baseRecords.length === 0) {
+    const live = await namecheapService.getDnsHosts(domain.name);
+    if (live.success) baseRecords = live.hosts;
+  }
+
+  const nextRecords = [...baseRecords, record];
+  dnsRecordsStore.set(domain.id, nextRecords);
+
+  let registrarSynced = false;
+  let note = 'Stored in zone cache.';
+  if (namecheapService.configured()) {
+    const sync = await namecheapService.setDnsHosts(domain.name, nextRecords);
+    registrarSynced = sync.success;
+    note = sync.success ? 'Published to Namecheap live Anycast DNS.' : `Cached locally (Namecheap: ${sync.error})`;
+  }
+
+  await db.auditLogsRepo.log('DNS_RECORD_ADDED', (req as any).user.email, `${domain.name} ${record.type} ${record.host}`, {
+    registrarSynced,
   });
+  return res.status(201).json({ success: true, registrarSynced, note, record, records: nextRecords });
 });
 
 domainRouter.delete('/:id/dns/:recId', async (req: Request, res: Response) => {
   const domain = await ownedDomain(req, String(req.params.id));
   if (!domain) return res.status(404).json({ error: 'Domain not found' });
+
   const existing = dnsRecordsStore.get(domain.id) || [];
-  dnsRecordsStore.set(domain.id, existing.filter((r) => r.id !== String(req.params.recId)));
-  return res.json({ success: true });
+  const filtered = existing.filter((r) => r.id !== String(req.params.recId));
+  dnsRecordsStore.set(domain.id, filtered);
+
+  let registrarSynced = false;
+  if (namecheapService.configured() && filtered.length > 0) {
+    const sync = await namecheapService.setDnsHosts(domain.name, filtered);
+    registrarSynced = sync.success;
+  }
+
+  await db.auditLogsRepo.log('DNS_RECORD_REMOVED', (req as any).user.email, `${domain.name} ${req.params.recId}`);
+  return res.json({ success: true, registrarSynced, records: filtered });
+});
+
+domainRouter.put('/:id/nameservers', async (req: Request, res: Response) => {
+  const domain = await ownedDomain(req, String(req.params.id));
+  if (!domain) return res.status(404).json({ error: 'Domain not found' });
+
+  const incoming: string[] = Array.isArray(req.body?.nameservers)
+    ? req.body.nameservers.map((s: any) => String(s).trim()).filter(Boolean)
+    : [];
+  if (incoming.length < 2) {
+    return res.status(400).json({ error: 'At least 2 nameservers are required' });
+  }
+
+  const sync = namecheapService.configured()
+    ? await namecheapService.setCustomNameservers(domain.name, incoming)
+    : { success: false, error: 'Namecheap API not configured' };
+
+  const updated = await db.domainsRepo.update(domain.id, { nameservers: incoming });
+  await db.auditLogsRepo.log('DOMAIN_NS_UPDATED', (req as any).user.email, domain.name, {
+    nameservers: incoming,
+    registrarSynced: sync.success,
+  });
+  return res.json({
+    success: true,
+    registrarSynced: sync.success,
+    note: sync.success ? 'Nameservers synced to Namecheap.' : sync.error,
+    domain: updated,
+  });
 });
 
 domainRouter.put('/:id/whois', async (req: Request, res: Response) => {
@@ -173,15 +256,42 @@ domainRouter.put('/:id/whois', async (req: Request, res: Response) => {
 domainRouter.put('/:id/lock', async (req: Request, res: Response) => {
   const domain = await ownedDomain(req, String(req.params.id));
   if (!domain) return res.status(404).json({ error: 'Domain not found' });
-  const updated = await db.domainsRepo.update(domain.id, { transferLock: Boolean(req.body?.enabled) });
-  return res.json({ success: true, domain: updated });
+  const enabled = Boolean(req.body?.enabled);
+
+  const sync = namecheapService.configured()
+    ? await namecheapService.setRegistrarLock(domain.name, enabled)
+    : { success: false, error: 'Namecheap API not configured' };
+
+  const updated = await db.domainsRepo.update(domain.id, { transferLock: enabled });
+  await db.auditLogsRepo.log('DOMAIN_LOCK_UPDATED', (req as any).user.email, domain.name, {
+    enabled,
+    registrarSynced: sync.success,
+  });
+  return res.json({
+    success: true,
+    registrarSynced: sync.success,
+    note: sync.success ? `Registrar lock ${enabled ? 'enabled' : 'disabled'} on Namecheap.` : sync.error,
+    domain: updated,
+  });
 });
 
 domainRouter.post('/:id/epp', async (req: Request, res: Response) => {
   const domain = await ownedDomain(req, String(req.params.id));
   if (!domain) return res.status(404).json({ error: 'Domain not found' });
-  return res.status(501).json({
-    error: 'namecheap.domains.getContacts / EPP retrieve is not wired. No auth code was generated.',
-    domainId: domain.id,
+
+  const info = await namecheapService.getDomainInfo(domain.name);
+  if (!info.success) {
+    return res.status(400).json({
+      success: false,
+      error: info.error || 'Could not query registrar domain info for EPP status',
+      domainId: domain.id,
+    });
+  }
+  return res.json({
+    success: true,
+    domain: domain.name,
+    registrarStatus: info.status,
+    expires: info.expires,
+    note: 'Namecheap sends EPP auth codes directly to the verified registrant email upon domain unlock.',
   });
 });

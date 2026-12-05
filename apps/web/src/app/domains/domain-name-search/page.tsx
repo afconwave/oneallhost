@@ -47,7 +47,7 @@ export default function DomainNameSearchPage() {
       <section className="bg-[#0B1528] text-white py-16 px-4 sm:px-8 relative overflow-hidden">
         <div className="max-w-5xl mx-auto space-y-6 text-center">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-xs font-semibold text-white backdrop-blur-xs">
-            <i className="fa-solid fa-bolt text-[#FF5A27]" />
+            <i className="fa-solid fa-bolt text-[#1B6FC9]" />
             <span>Instant Anycast DNS Propagation in Sub-3 Minutes</span>
           </div>
 
@@ -115,7 +115,7 @@ export default function DomainNameSearchPage() {
                   <span className="text-xl font-black text-[#111111] group-hover:text-[#0D3B85] transition-colors">
                     .{tldItem.tld.toUpperCase()}
                   </span>
-                  <span className="px-2 py-0.5 rounded-md text-[10px] font-bold bg-[#FFF2ED] text-[#FF5A27]">
+                  <span className="px-2 py-0.5 rounded-md text-[10px] font-bold bg-[#FFF2ED] text-[#1B6FC9]">
                     {tldItem.badge}
                   </span>
                 </div>

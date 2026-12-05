@@ -2,7 +2,7 @@
 
 import React from 'react';
 import { useParams } from 'next/navigation';
-import { StorefrontSlugPage, SlugPageConfig } from '@/components/templates/StorefrontSlugPage';
+import { ServiceLandingPage, ServiceLandingConfig } from '@/components/templates/ServiceLandingPage';
 
 const SSL_TITLES: Record<string, { title: string; badge: string; desc: string }> = {
   'ssl-com': {
@@ -47,7 +47,7 @@ export default function SslSlugPage() {
   const slug = String(params?.slug || 'domain-validation').toLowerCase();
   const entry = SSL_TITLES[slug] || SSL_TITLES['domain-validation'];
 
-  const config: SlugPageConfig = {
+  const config: ServiceLandingConfig = {
     badge: entry.badge,
     title: entry.title,
     subtitle: entry.desc,
@@ -72,6 +72,6 @@ export default function SslSlugPage() {
     ],
   };
 
-  return <StorefrontSlugPage config={config} />;
+  return <ServiceLandingPage config={config} />;
 }
 

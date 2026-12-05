@@ -35,6 +35,14 @@ body {
   overflow-x: hidden;
 }
 
+code, pre, kbd, samp, .font-mono {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+}
+
+h2 {
+  font-style: italic;
+}
+
 img, video, canvas, svg {
   max-width: 100%;
   height: auto;
@@ -121,10 +129,31 @@ table {
   transform: translateX(36px);
 }
 
+/* Smooth Horizontal Flow Marquee for Partners & Payments */
+@keyframes marqueeFlow {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-flow {
+  display: flex;
+  width: max-content;
+  animation: marqueeFlow 28s linear infinite;
+}
+
+.flow-track:hover .animate-flow {
+  animation-play-state: paused;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .hero-prop-left,
   .hero-prop-right,
-  .mega-menu-swap {
+  .mega-menu-swap,
+  .animate-flow {
     animation: none !important;
   }
   .arrow-slide-link .arrow-slide-track {

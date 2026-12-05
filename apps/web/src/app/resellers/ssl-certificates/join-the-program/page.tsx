@@ -1,11 +1,11 @@
 'use client';
 
 import React from 'react';
-import { StorefrontSlugPage } from '@/components/templates/StorefrontSlugPage';
+import { ServiceLandingPage } from '@/components/templates/ServiceLandingPage';
 
 export default function ResellerSslJoinPage() {
   return (
-    <StorefrontSlugPage
+    <ServiceLandingPage
       config={{
         badge: 'Reseller SSL Program',
         title: 'Wholesale SSL Certificates for Agencies & Hosts',

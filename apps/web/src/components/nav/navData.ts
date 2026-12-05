@@ -24,7 +24,7 @@ export const NAV_ITEMS: NavGroup[] = [
       { label: 'Domain Name Search', href: '/domains/domain-name-search', desc: 'Search 400+ TLDs with sub-3-minute Anycast DNS', icon: 'fa-solid fa-magnifying-glass', badge: 'POPULAR' },
       { label: 'Subdomain Staging Rentals', href: '/domains/rentals', desc: 'Lease staging subdomains with 100% purchase rebate', icon: 'fa-solid fa-arrows-rotate', badge: '100% REBATE' },
       { label: 'Domain Transfer', href: '/domains/transfer', desc: 'Transfer your domain to Oneallhost with +1 YR free', icon: 'fa-solid fa-arrow-right-arrow-left', badge: '+1 YR FREE' },
-      { label: 'New TLDs', href: '/domains/explore-new-tlds', desc: 'Explore the newest domain extensions available', icon: 'fa-solid fa-sparkles', badge: 'NEW' },
+      { label: 'New TLDs', href: '/domains/explore-new-tlds', desc: 'Explore the newest domain extensions available', icon: 'fa-solid fa-globe', badge: 'NEW' },
       { label: 'Bulk Domain Search', href: '/domains/bulk-domain-search', desc: 'Search and register up to 5,000 domains at once', icon: 'fa-solid fa-list-check' },
       { label: 'TLD List', href: '/domains/full-tld-list', desc: 'Complete list of 400+ TLD extensions and prices', icon: 'fa-solid fa-table-list' },
       { label: 'Oneallhost Market', href: '/market', desc: 'Buy and sell premium domain names securely', icon: 'fa-solid fa-store' },
@@ -51,7 +51,7 @@ export const NAV_ITEMS: NavGroup[] = [
     items: [
       { label: 'WordPress Cloud', href: '/wordpress', desc: 'Ultra-fast managed WordPress with 99.9% SLA', icon: 'fa-brands fa-wordpress', badge: 'FAST' },
       { label: 'Migrate WordPress', href: '/wordpress/migrate', desc: 'Seamlessly move your WP site with zero downtime', icon: 'fa-solid fa-arrow-right-to-bracket' },
-      { label: 'Is WP Site Detector', href: '/tools/is-it-wp', desc: 'Check if a website uses WordPress, its theme & plugins', icon: 'fa-solid fa-wand-magic-sparkles', badge: 'FREE' },
+      { label: 'Is WP Site Detector', href: '/tools/is-it-wp', desc: 'Check if a website uses WordPress, its theme & plugins', icon: 'fa-solid fa-magnifying-glass', badge: 'FREE' },
     ],
   },
   {

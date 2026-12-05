@@ -19,6 +19,12 @@ hostingRouter.get('/catalog', (req: Request, res: Response) => {
   });
 });
 
+hostingRouter.get('/my-plans', requireAuth, async (req: Request, res: Response) => {
+  const user = (req as any).user;
+  const plans = await db.hostingRepo.list(user.id);
+  return res.json({ success: true, plans });
+});
+
 hostingRouter.post('/waitlist', async (req: Request, res: Response) => {
   try {
     const { email, tier = 'professional' } = req.body;
@@ -67,6 +73,73 @@ hostingRouter.post('/provision', requireAuth, async (req: Request, res: Response
     contactEmail: user.email,
     package: plan.whmPackage || 'onh_starter',
   });
+  const account = await db.hostingRepo.create({
+    userId: user.id,
+    domain: String(domain).toLowerCase(),
+    planId: plan.id,
+    planName: plan.name,
+    tier: plan.family || 'hosting',
+    whmUsername: username,
+    status: result.success ? 'active' : 'pending_whm',
+    monthlyPriceUsd: plan.priceUsd,
+    paymentReference,
+  });
   await db.auditLogsRepo.log('HOSTING_PROVISION', user.email, `${plan.id} for ${domain}: ${result.message}`);
-  return res.status(result.success ? 201 : 202).json({ success: result.success, queued: !result.success, plan, result });
+  return res.status(result.success ? 201 : 202).json({ success: result.success, queued: !result.success, plan, account, result });
+});
+
+hostingRouter.get('/:id/status', requireAuth, async (req: Request, res: Response) => {
+  const user = (req as any).user;
+  const list = await db.hostingRepo.list(user.isStaff ? undefined : user.id);
+  const account = list.find((h) => h.id === String(req.params.id));
+  if (!account) return res.status(404).json({ error: 'Hosting account not found' });
+
+  const whmSummary = whmClient.configured()
+    ? await whmClient.getAccountSummary(account.whmUsername)
+    : { success: false, message: 'WHM server credentials not yet configured' };
+
+  return res.json({ success: true, account, whmSummary });
+});
+
+hostingRouter.post('/:id/sso', requireAuth, async (req: Request, res: Response) => {
+  const user = (req as any).user;
+  const service = req.body?.service === 'webmaild' ? 'webmaild' : 'cpaneld';
+  const list = await db.hostingRepo.list(user.isStaff ? undefined : user.id);
+  const account = list.find((h) => h.id === String(req.params.id));
+  if (!account) return res.status(404).json({ error: 'Hosting account not found' });
+
+  const sso = await whmClient.createUserSession(account.whmUsername, service);
+  if (!sso.success || !sso.url) {
+    return res.status(400).json({ success: false, error: sso.message || 'Could not open cPanel SSO session' });
+  }
+  await db.auditLogsRepo.log('CPANEL_SSO_OPENED', user.email, `${account.domain} (${service})`);
+  return res.json({ success: true, service, url: sso.url });
+});
+
+hostingRouter.post('/:id/email-accounts', requireAuth, async (req: Request, res: Response) => {
+  const user = (req as any).user;
+  const { localPart, password, quotaMb = 1024 } = req.body || {};
+  if (!localPart || !password) {
+    return res.status(400).json({ error: 'localPart and password are required' });
+  }
+  const cleanLocal = String(localPart).trim().toLowerCase().replace(/[^a-z0-9._-]/g, '');
+  if (!cleanLocal) return res.status(400).json({ error: 'Valid mailbox name is required' });
+
+  const list = await db.hostingRepo.list(user.isStaff ? undefined : user.id);
+  const account = list.find((h) => h.id === String(req.params.id));
+  if (!account) return res.status(404).json({ error: 'Hosting account not found' });
+
+  const created = await whmClient.createEmailAccount(
+    account.whmUsername,
+    account.domain,
+    cleanLocal,
+    String(password),
+    Number(quotaMb) || 1024
+  );
+  if (!created.success) {
+    return res.status(400).json({ success: false, error: created.message });
+  }
+  const mailbox = created.email || `${cleanLocal}@${account.domain}`;
+  await db.auditLogsRepo.log('EMAIL_MAILBOX_CREATED', user.email, mailbox);
+  return res.status(201).json({ success: true, email: mailbox, message: created.message });
 });

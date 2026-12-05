@@ -16,12 +16,11 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
   const getLogoSrc = () => {
     switch (variant) {
       case 'mark-only':
-        return '/brand/logo-mark.png';
+        return '/brand/favicon.png';
       case 'stacked':
-        return '/brand/logo-stacked.png';
       case 'horizontal':
       default:
-        return '/brand/logo-horizontal.png';
+        return '/brand/logo.png';
     }
   };
 

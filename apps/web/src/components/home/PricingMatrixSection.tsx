@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { Button } from '@oneallhost/ui';
-import { Check, Zap, ShieldCheck, Globe, Server, ArrowRight, Sparkles } from 'lucide-react';
+import { Check, Zap, ShieldCheck, Globe, Server, ArrowRight } from 'lucide-react';
 
 export const PricingMatrixSection: React.FC = () => {
   const [billingCycle, setBillingCycle] = useState<'annual' | 'monthly'>('annual');
@@ -209,9 +209,9 @@ export const PricingMatrixSection: React.FC = () => {
                 </div>
               </div>
 
-              <Link href="/hosting-waitlist" className="block pt-2">
+              <Link href="/checkout?add=shared-pro" className="block pt-2">
                 <Button variant="outline" size="lg" className="w-full min-h-[48px] rounded-xl text-xs sm:text-sm font-bold text-[#0D3B85] border-[#DCDDD8] hover:bg-blue-50 active:scale-98">
-                  <span>Join Early Access Waitlist</span>
+                  <span>Launch Cloud Hosting</span>
                   <ArrowRight className="w-4 h-4 ml-1.5" />
                 </Button>
               </Link>

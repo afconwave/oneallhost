@@ -16,7 +16,8 @@ import {
   PanelLeftOpen,
   Pin,
   Search,
-  Sparkles,
+  Bot,
+  Tag,
   Sun,
   Moon,
   Monitor,
@@ -41,6 +42,7 @@ interface UserSummary {
   name: string;
   email: string;
   balanceUsd?: number;
+  isStaff?: boolean;
 }
 
 interface NotificationItem {
@@ -54,9 +56,11 @@ const BillingSecondarySidebar: React.FC<{ pathname: string | null }> = ({ pathna
   const activeTab = searchParams?.get('tab') || 'overview';
 
   return (
-    <aside className="w-52 bg-[#F2F4F8] border-r border-[#E3E6EE] p-4 space-y-3">
-      <div className="px-2 text-sm font-extrabold text-[#111111]">Billing</div>
-      <nav className="space-y-1">
+    <aside className="w-56 bg-[linear-gradient(180deg,#090C12_0%,#040508_55%,#070A10_100%)] border-r border-white/10 py-4 space-y-2 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]">
+      <div className="px-4 pb-2 text-xs font-bold uppercase tracking-wider text-white/45 border-b border-white/10">
+        Billing
+      </div>
+      <nav className="space-y-0.5">
         {BILLING_SECONDARY_ITEMS.map((sub) => {
           const Icon = sub.icon;
           const isBillingRoot = pathname === '/dashboard/billing';
@@ -69,13 +73,13 @@ const BillingSecondarySidebar: React.FC<{ pathname: string | null }> = ({ pathna
             <Link
               key={sub.id}
               href={sub.href}
-              className={`flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold transition-colors ${
+              className={`flex items-center gap-2.5 px-4 py-2.5 rounded-none border-l-[3px] text-xs transition-colors ${
                 active
-                  ? 'bg-white text-[#111111] shadow-2xs'
-                  : 'text-[#4B5563] hover:bg-white/70 hover:text-[#111111]'
+                  ? 'border-l-[#39FF14] bg-white/[0.05] text-white font-semibold shadow-[-2px_0_12px_rgba(57,255,20,0.42)]'
+                  : 'border-l-transparent text-white/65 hover:bg-white/[0.03] hover:text-white font-medium'
               }`}
             >
-              <Icon className={`w-4 h-4 shrink-0 ${active ? 'text-[#1B6FC9]' : 'text-[#6B6E68]'}`} />
+              <Icon className={`w-4 h-4 shrink-0 ${active ? 'text-white' : 'text-white/50'}`} />
               <span>{sub.label}</span>
             </Link>
           );
@@ -167,6 +171,7 @@ export const OnepanelShell: React.FC<{ children: React.ReactNode }> = ({ childre
               name: data.user.name,
               email: data.user.email,
               balanceUsd: Number(data.user.balanceUsd || 0),
+              isStaff: Boolean(data.user.isStaff),
             });
           }
         }
@@ -268,12 +273,12 @@ export const OnepanelShell: React.FC<{ children: React.ReactNode }> = ({ childre
   }
 
   const renderPrimarySidebarContent = (onNavigate?: () => void, compact = false) => (
-    <div className="flex flex-col h-full justify-between py-4 px-2.5">
-      <div className="space-y-4">
+    <div className="flex flex-col h-full justify-between py-3">
+      <div className="space-y-3">
         {/* Pinned Favorites */}
         {!compact && pinnedIds.length > 0 && (
-          <div className="space-y-1 pb-2 border-b border-[#E3E6EE]">
-            <div className="px-2.5 text-[10px] font-bold uppercase tracking-wider text-[#6B6E68]">
+          <div className="space-y-0.5 pb-2 border-b border-white/10">
+            <div className="px-4 py-1 text-[10px] font-bold uppercase tracking-wider text-white/40">
               Pinned
             </div>
             {ONEPANEL_EXTRA_SECTIONS.flatMap((s) => s.items)
@@ -285,15 +290,15 @@ export const OnepanelShell: React.FC<{ children: React.ReactNode }> = ({ childre
                     key={`pin-${item.id}`}
                     href={item.href}
                     onClick={onNavigate}
-                    className="group flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-xs font-semibold text-[#111111] hover:bg-white transition-colors"
+                    className="group flex items-center gap-2.5 px-4 py-2 rounded-none border-l-[3px] border-l-transparent text-xs font-medium text-white/75 hover:bg-white/[0.04] hover:text-white transition-colors"
                   >
-                    <Icon className="w-4 h-4 text-[#1B6FC9] shrink-0" />
+                    <Icon className="w-4 h-4 text-white/60 group-hover:text-white shrink-0" />
                     <span className="flex-1 truncate">{item.label}</span>
                     <button
                       type="button"
                       onClick={(e) => togglePin(item.id, e)}
                       title="Unpin"
-                      className="text-[#1B6FC9] opacity-80 hover:opacity-100"
+                      className="text-white/60 hover:text-white"
                     >
                       <Pin className="w-3 h-3 fill-current" />
                     </button>
@@ -303,7 +308,7 @@ export const OnepanelShell: React.FC<{ children: React.ReactNode }> = ({ childre
           </div>
         )}
 
-        {/* Primary Group (White elevated active pill matching hPanel) */}
+        {/* Primary Group (Flat tabs on night shiny black with green neon edge) */}
         <nav className="space-y-0.5" aria-label="Onepanel navigation">
           {ONEPANEL_PRIMARY_ITEMS.map((item) => {
             const Icon = item.icon;
@@ -314,10 +319,10 @@ export const OnepanelShell: React.FC<{ children: React.ReactNode }> = ({ childre
             return (
               <div key={item.id}>
                 <div
-                  className={`flex items-center rounded-xl transition-all ${
+                  className={`flex items-center rounded-none border-l-[3px] transition-colors ${
                     active
-                      ? 'bg-white text-[#111111] shadow-2xs font-bold'
-                      : 'text-[#4B5563] hover:bg-white/70 hover:text-[#111111]'
+                      ? 'border-l-[#39FF14] bg-white/[0.05] text-white font-semibold shadow-[-2px_0_12px_rgba(57,255,20,0.42)]'
+                      : 'border-l-transparent text-white/70 hover:bg-white/[0.03] hover:text-white font-medium'
                   }`}
                 >
                   <Link
@@ -325,15 +330,13 @@ export const OnepanelShell: React.FC<{ children: React.ReactNode }> = ({ childre
                     onClick={onNavigate}
                     title={compact ? item.label : undefined}
                     className={`flex-1 flex items-center ${
-                      compact ? 'justify-center px-2 py-2.5' : 'gap-2.5 px-3 py-2'
+                      compact ? 'justify-center px-2 py-2.5' : 'gap-2.5 px-3.5 py-2.5'
                     } text-xs min-w-0`}
                   >
-                    <Icon
-                      className={`w-4 h-4 shrink-0 ${active ? 'text-[#1B6FC9]' : 'text-[#6B6E68]'}`}
-                    />
+                    <Icon className={`w-4 h-4 shrink-0 ${active ? 'text-white' : 'text-white/55'}`} />
                     {!compact && <span className="truncate">{item.label}</span>}
                     {!compact && item.badge && (
-                      <span className="ml-auto px-1.5 py-0.5 rounded-full bg-[#EFF5FC] text-[#1B6FC9] text-[9px] font-extrabold uppercase">
+                      <span className="ml-auto px-1.5 py-0.5 bg-white/10 text-white/80 text-[9px] font-bold uppercase tracking-wide">
                         {item.badge}
                       </span>
                     )}
@@ -346,7 +349,7 @@ export const OnepanelShell: React.FC<{ children: React.ReactNode }> = ({ childre
                       onClick={() =>
                         setOpenGroups((prev) => ({ ...prev, [item.id]: !prev[item.id] }))
                       }
-                      className="p-2 text-[#6B6E68] hover:text-[#111111] cursor-pointer"
+                      className="p-2 text-white/45 hover:text-white cursor-pointer"
                     >
                       <ChevronDown
                         className={`w-3.5 h-3.5 transition-transform ${isOpen ? 'rotate-180' : ''}`}
@@ -356,7 +359,7 @@ export const OnepanelShell: React.FC<{ children: React.ReactNode }> = ({ childre
                 </div>
 
                 {hasChildren && isOpen && (
-                  <div className="ml-4 pl-3 border-l border-[#DCE1EC] my-1 space-y-0.5">
+                  <div className="bg-black/40 border-b border-white/5">
                     {item.children!.map((sub) => {
                       const subActive = pathname === sub.href;
                       return (
@@ -364,15 +367,15 @@ export const OnepanelShell: React.FC<{ children: React.ReactNode }> = ({ childre
                           key={sub.id}
                           href={sub.href}
                           onClick={onNavigate}
-                          className={`flex items-center justify-between px-2.5 py-1.5 rounded-lg text-xs transition-colors ${
+                          className={`flex items-center justify-between pl-10 pr-3.5 py-2 rounded-none border-l-[3px] text-xs transition-colors ${
                             subActive
-                              ? 'font-bold text-[#1B6FC9] bg-white shadow-2xs'
-                              : 'font-medium text-[#4B5563] hover:text-[#111111] hover:bg-white/70'
+                              ? 'border-l-[#39FF14] bg-white/[0.04] font-semibold text-white shadow-[-2px_0_10px_rgba(57,255,20,0.35)]'
+                              : 'border-l-transparent font-normal text-white/60 hover:text-white hover:bg-white/[0.02]'
                           }`}
                         >
                           <span className="truncate">{sub.label}</span>
                           {sub.badge && (
-                            <span className="px-1.5 py-0.2 rounded bg-[#EEF6E6] text-[#4E7525] text-[9px] font-bold">
+                            <span className="px-1.5 py-0.5 bg-white/10 text-white/75 text-[9px] font-semibold">
                               {sub.badge}
                             </span>
                           )}
@@ -384,6 +387,25 @@ export const OnepanelShell: React.FC<{ children: React.ReactNode }> = ({ childre
               </div>
             );
           })}
+          {currentUser?.isStaff && (
+            <div className="pt-2 mt-2 border-t border-white/10">
+              <Link
+                href="/dashboard/admin/promos"
+                onClick={onNavigate}
+                title={compact ? 'Admin Promos' : undefined}
+                className={`flex items-center ${
+                  compact ? 'justify-center px-2 py-2.5' : 'gap-2.5 px-3.5 py-2.5'
+                } rounded-none border-l-[3px] text-xs transition-colors ${
+                  pathname?.startsWith('/dashboard/admin/promos')
+                    ? 'border-l-[#39FF14] bg-white/[0.05] text-white font-semibold shadow-[-2px_0_12px_rgba(57,255,20,0.42)]'
+                    : 'border-l-transparent text-white/70 hover:bg-white/[0.03] hover:text-white font-medium'
+                }`}
+              >
+                <Tag className={`w-4 h-4 shrink-0 ${pathname?.startsWith('/dashboard/admin/promos') ? 'text-white' : 'text-white/55'}`} />
+                {!compact && <span className="truncate">Admin Promos</span>}
+              </Link>
+            </div>
+          )}
         </nav>
 
         {/* Collapsible Extra Sections */}
@@ -391,13 +413,13 @@ export const OnepanelShell: React.FC<{ children: React.ReactNode }> = ({ childre
           ONEPANEL_EXTRA_SECTIONS.map((sec) => {
             const isCollapsed = Boolean(collapsedSections[sec.id]);
             return (
-              <div key={sec.id} className="pt-2 border-t border-[#E3E6EE] space-y-1">
+              <div key={sec.id} className="pt-2 border-t border-white/10 space-y-0.5">
                 <button
                   type="button"
                   onClick={() =>
                     setCollapsedSections((prev) => ({ ...prev, [sec.id]: !prev[sec.id] }))
                   }
-                  className="w-full flex items-center justify-between px-2.5 py-1 text-[11px] font-bold text-[#6B6E68] hover:text-[#111111] cursor-pointer"
+                  className="w-full flex items-center justify-between px-4 py-1.5 text-[10px] font-bold uppercase tracking-wider text-white/40 hover:text-white/75 cursor-pointer"
                 >
                   <span>{sec.title}</span>
                   <ChevronDown
@@ -412,17 +434,22 @@ export const OnepanelShell: React.FC<{ children: React.ReactNode }> = ({ childre
                     {sec.items.map((item) => {
                       const Icon = item.icon;
                       const isPinned = pinnedIds.includes(item.id);
+                      const active = pathname === item.href;
                       return (
                         <Link
                           key={item.id}
                           href={item.href}
                           onClick={onNavigate}
-                          className="group flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-xs font-medium text-[#374151] hover:bg-white hover:text-[#111111] transition-colors"
+                          className={`group flex items-center gap-2.5 px-3.5 py-2 rounded-none border-l-[3px] text-xs transition-colors ${
+                            active
+                              ? 'border-l-[#39FF14] bg-white/[0.05] text-white font-semibold shadow-[-2px_0_12px_rgba(57,255,20,0.4)]'
+                              : 'border-l-transparent font-medium text-white/65 hover:bg-white/[0.03] hover:text-white'
+                          }`}
                         >
-                          <Icon className="w-4 h-4 text-[#6B6E68] group-hover:text-[#1B6FC9] shrink-0" />
+                          <Icon className="w-4 h-4 text-white/55 group-hover:text-white shrink-0" />
                           <span className="flex-1 truncate">{item.label}</span>
                           {item.badge && (
-                            <span className="px-1.5 py-0.5 rounded-full bg-[#EFF5FC] text-[#1B6FC9] text-[9px] font-bold">
+                            <span className="px-1.5 py-0.5 bg-white/10 text-white/75 text-[9px] font-semibold">
                               {item.badge}
                             </span>
                           )}
@@ -433,8 +460,8 @@ export const OnepanelShell: React.FC<{ children: React.ReactNode }> = ({ childre
                               title={isPinned ? 'Unpin' : 'Add to favorites'}
                               className={`p-0.5 transition-opacity cursor-pointer ${
                                 isPinned
-                                  ? 'opacity-100 text-[#1B6FC9]'
-                                  : 'opacity-0 group-hover:opacity-70 text-[#6B6E68] hover:text-[#1B6FC9]'
+                                  ? 'opacity-100 text-white'
+                                  : 'opacity-0 group-hover:opacity-70 text-white/50 hover:text-white'
                               }`}
                             >
                               <Pin className={`w-3 h-3 ${isPinned ? 'fill-current' : ''}`} />
@@ -451,14 +478,14 @@ export const OnepanelShell: React.FC<{ children: React.ReactNode }> = ({ childre
       </div>
 
       {/* Footer Item + Sidebar Collapse Toggle */}
-      <div className="pt-3 mt-4 border-t border-[#E3E6EE] flex items-center justify-between gap-1">
+      <div className="pt-3 mt-4 border-t border-white/10 px-2 flex items-center justify-between gap-1">
         {!compact && (
           <Link
             href="/dashboard/support"
             onClick={onNavigate}
-            className="flex-1 flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-xs font-medium text-[#4B5563] hover:bg-white hover:text-[#111111] transition-colors"
+            className="flex-1 flex items-center gap-2.5 px-2 py-2 rounded-none text-xs font-medium text-white/65 hover:text-white transition-colors"
           >
-            <MessageSquarePlus className="w-4 h-4 text-[#6B6E68]" />
+            <MessageSquarePlus className="w-4 h-4 text-white/50" />
             <span>Give feedback</span>
           </Link>
         )}
@@ -466,7 +493,7 @@ export const OnepanelShell: React.FC<{ children: React.ReactNode }> = ({ childre
           type="button"
           onClick={() => setSidebarCollapsed(!sidebarCollapsed)}
           title={sidebarCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
-          className="hidden lg:inline-flex p-2 rounded-xl text-[#6B6E68] hover:bg-white hover:text-[#111111] cursor-pointer mx-auto"
+          className="hidden lg:inline-flex p-2 text-white/55 hover:text-white cursor-pointer mx-auto"
         >
           {sidebarCollapsed ? (
             <PanelLeftOpen className="w-4 h-4" />
@@ -479,9 +506,9 @@ export const OnepanelShell: React.FC<{ children: React.ReactNode }> = ({ childre
   );
 
   return (
-    <div className="min-h-screen bg-black text-[#111111] font-sans flex flex-col">
-      {/* 1. Black Top Chrome Bar with Oneallhost Blue Glow (~56px) */}
-      <header className="h-14 bg-gradient-to-r from-black via-[#091F44] to-[#0D3B85] text-white px-3 sm:px-5 flex items-center justify-between gap-3 shrink-0 z-40">
+    <div className="min-h-screen bg-[#030406] text-[#111111] font-sans flex flex-col">
+      {/* 1. Night Shiny Black Top Chrome Bar */}
+      <header className="h-14 bg-[linear-gradient(90deg,#05070B_0%,#0B1018_50%,#05070B_100%)] border-b border-white/10 shadow-[inset_0_-1px_0_rgba(255,255,255,0.06)] text-white px-3 sm:px-5 flex items-center justify-between gap-3 shrink-0 z-40">
         <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
           <Link href="/dashboard" className="flex items-center gap-2 shrink-0">
             <span className="w-8 h-8 rounded-lg bg-white flex items-center justify-center p-1">
@@ -691,11 +718,11 @@ export const OnepanelShell: React.FC<{ children: React.ReactNode }> = ({ childre
         </div>
       </header>
 
-      {/* 2. Rounded Light Workspace */}
-      <div className="flex-1 flex bg-[#F7F8FC] lg:rounded-tl-2xl overflow-hidden relative">
+      {/* 2. Night Shiny Black Sidebar + Light Workspace */}
+      <div className="flex-1 flex bg-[#F7F8FC] overflow-hidden relative">
         {isBillingRoute ? (
           <div className="hidden lg:flex shrink-0">
-            <aside className="w-14 bg-[#EAEEF6] border-r border-[#DCE1EC] py-4 flex flex-col items-center gap-2">
+            <aside className="w-14 bg-[linear-gradient(180deg,#05070B_0%,#020305_100%)] border-r border-white/10 py-3 flex flex-col items-center gap-1">
               {ONEPANEL_PRIMARY_ITEMS.map((item) => {
                 const Icon = item.icon;
                 const active = isItemActive(item);
@@ -704,10 +731,10 @@ export const OnepanelShell: React.FC<{ children: React.ReactNode }> = ({ childre
                     key={item.id}
                     href={item.href}
                     title={item.label}
-                    className={`w-10 h-10 rounded-xl flex items-center justify-center transition-colors ${
+                    className={`w-full h-10 rounded-none border-l-[3px] flex items-center justify-center transition-colors ${
                       active
-                        ? 'bg-white text-[#1B6FC9] shadow-2xs'
-                        : 'text-[#4B5563] hover:bg-white hover:text-[#111111]'
+                        ? 'border-l-[#39FF14] bg-white/[0.05] text-white shadow-[-2px_0_12px_rgba(57,255,20,0.42)]'
+                        : 'border-l-transparent text-white/55 hover:bg-white/[0.03] hover:text-white'
                     }`}
                   >
                     <Icon className="w-4 h-4" />
@@ -716,13 +743,13 @@ export const OnepanelShell: React.FC<{ children: React.ReactNode }> = ({ childre
               })}
             </aside>
 
-            <Suspense fallback={<div className="w-52 bg-[#F2F4F8] border-r border-[#E3E6EE]" />}>
+            <Suspense fallback={<div className="w-56 bg-[#06080D] border-r border-white/10" />}>
               <BillingSecondarySidebar pathname={pathname} />
             </Suspense>
           </div>
         ) : (
           <aside
-            className={`hidden lg:block shrink-0 bg-[#F2F4F8] border-r border-[#E3E6EE] overflow-y-auto transition-all ${
+            className={`hidden lg:block shrink-0 bg-[linear-gradient(180deg,#090C12_0%,#030407_52%,#080B10_100%)] border-r border-white/10 shadow-[inset_0_1px_0_rgba(255,255,255,0.07)] overflow-y-auto transition-all ${
               sidebarCollapsed ? 'w-16' : 'w-60'
             }`}
           >
@@ -735,22 +762,22 @@ export const OnepanelShell: React.FC<{ children: React.ReactNode }> = ({ childre
         </main>
       </div>
 
-      {/* 3. Mobile Drawer */}
+      {/* 3. Mobile Drawer (Night Shiny Black) */}
       {mobileNavOpen && (
         <div className="fixed inset-0 z-50 lg:hidden flex">
           <div
-            className="fixed inset-0 bg-black/50 backdrop-blur-xs"
+            className="fixed inset-0 bg-black/60 backdrop-blur-xs"
             onClick={() => setMobileNavOpen(false)}
           />
-          <div className="relative w-72 max-w-[82vw] h-full bg-[#F2F4F8] shadow-2xl z-10 overflow-y-auto">
-            <div className="p-3 border-b border-[#E3E6EE] flex items-center justify-between bg-white">
-              <span className="font-extrabold text-sm text-[#091F44]">
-                one<span className="text-[#1B6FC9]">panel</span> Menu
+          <div className="relative w-72 max-w-[82vw] h-full bg-[linear-gradient(180deg,#090C12_0%,#030407_60%,#080B10_100%)] border-r border-white/10 shadow-2xl z-10 overflow-y-auto">
+            <div className="p-3 border-b border-white/10 flex items-center justify-between bg-[#05070B]">
+              <span className="font-extrabold text-sm text-white">
+                one<span className="text-[#60A5FA]">panel</span> Menu
               </span>
               <button
                 type="button"
                 onClick={() => setMobileNavOpen(false)}
-                className="p-1.5 rounded-lg text-[#6B6E68] hover:text-[#111111]"
+                className="p-1.5 text-white/60 hover:text-white"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -780,6 +807,31 @@ export const OnepanelShell: React.FC<{ children: React.ReactNode }> = ({ childre
                   <div className="px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-[#6B6E68]">
                     Quick Jump
                   </div>
+                  {cmdQuery.trim().length > 2 && (
+                    <button
+                      type="button"
+                      onClick={async () => {
+                        const q = cmdQuery.trim();
+                        setCmdOpen(false);
+                        setCmdQuery('');
+                        try {
+                          await fetch('/api/agent/tasks', {
+                            method: 'POST',
+                            headers: clientAuthHeaders(),
+                            body: JSON.stringify({ prompt: q }),
+                          });
+                        } catch {}
+                        router.push('/dashboard/assistant');
+                      }}
+                      className="w-full flex items-center justify-between px-3 py-2 rounded-xl bg-[#EFF5FC] hover:bg-[#DCE9FA] text-xs transition-colors text-left cursor-pointer"
+                    >
+                      <div>
+                        <div className="font-bold text-[#0D3B85]">Run &ldquo;{cmdQuery.trim()}&rdquo; with Background AI Agent</div>
+                        <div className="text-[11px] text-[#6B6E68]">Executes asynchronously on your account</div>
+                      </div>
+                      <Bot className="w-4 h-4 text-[#0D3B85] shrink-0" />
+                    </button>
+                  )}
                   {filteredCommands.map((cmd) => (
                     <Link
                       key={cmd.href}
@@ -802,9 +854,13 @@ export const OnepanelShell: React.FC<{ children: React.ReactNode }> = ({ childre
             )}
 
             <div className="h-11 px-3.5 rounded-full bg-white border border-[#DCDDD8] shadow-xl flex items-center gap-2.5 focus-within:border-[#1B6FC9]">
-              <span className="w-6 h-6 rounded-full bg-[#EFF5FC] text-[#1B6FC9] flex items-center justify-center shrink-0">
-                <Sparkles className="w-3.5 h-3.5" />
-              </span>
+              <Link
+                href="/dashboard/assistant"
+                title="Background AI Assistant"
+                className="w-6 h-6 rounded-full bg-[#EFF5FC] text-[#1B6FC9] flex items-center justify-center shrink-0 hover:bg-[#0D3B85] hover:text-white transition-colors"
+              >
+                <Bot className="w-3.5 h-3.5" />
+              </Link>
               <input
                 type="text"
                 value={cmdQuery}
@@ -813,7 +869,7 @@ export const OnepanelShell: React.FC<{ children: React.ReactNode }> = ({ childre
                   setCmdQuery(e.target.value);
                   setCmdOpen(true);
                 }}
-                placeholder="Ask or search anything in onepanel..."
+                placeholder="Ask AI Agent or jump anywhere in onepanel..."
                 className="flex-1 bg-transparent text-xs text-[#111111] placeholder:text-[#6B6E68] outline-none"
               />
               <Search className="w-4 h-4 text-[#6B6E68] shrink-0" />

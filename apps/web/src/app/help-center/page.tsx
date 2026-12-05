@@ -77,7 +77,7 @@ export default function HelpCenterPage() {
           </div>
 
           <div className="bg-white p-6 rounded-2xl space-y-3 shadow-xs hover:shadow-md transition-shadow cursor-pointer border-0">
-            <div className="w-10 h-10 rounded-xl bg-orange-50 text-[#FF5A27] flex items-center justify-center">
+            <div className="w-10 h-10 rounded-xl bg-[#EFF5FC] text-[#1B6FC9] flex items-center justify-center">
               <i className="fa-solid fa-envelope text-base" />
             </div>
             <h3 className="font-bold text-sm text-[#111111]">Private Email</h3>

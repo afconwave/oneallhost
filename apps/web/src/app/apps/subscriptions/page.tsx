@@ -1,8 +1,13 @@
 'use client';
 
 import React from 'react';
-import DashboardProfilePage from '../../dashboard/profile/page';
+import { OnepanelShell } from '@/components/onepanel/OnepanelShell';
+import { BillingPanelView } from '@/components/onepanel/BillingPanelView';
 
-export default function SubscriptionsPage() {
-  return <DashboardProfilePage />;
+export default function SubscriptionsRoute() {
+  return (
+    <OnepanelShell>
+      <BillingPanelView />
+    </OnepanelShell>
+  );
 }

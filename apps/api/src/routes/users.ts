@@ -1,7 +1,15 @@
+import crypto from 'crypto';
 import { Router, Request, Response } from 'express';
 import { db, rememberAuthSecrets, attachAuthSecrets } from '@oneallhost/db';
 import { hashPassword, verifyPassword, generateTotpSecret, verifyTotpCode } from '../utils/crypto';
 import { publicUser, requireAuth, signAuthToken } from '../middleware/auth';
+import { mailerService } from '../services/mailer';
+
+const passwordResetStore = new Map<string, { userId: string; codeHash: string; exp: number }>();
+
+function hashResetCode(email: string, code: string): string {
+  return crypto.createHash('sha256').update(`${email.toLowerCase()}:${code.trim().toUpperCase()}`).digest('hex');
+}
 
 export const userRouter = Router();
 
@@ -80,6 +88,107 @@ userRouter.post('/login', async (req: Request, res: Response) => {
     user: publicUser(user),
     token: signAuthToken(user),
   });
+});
+
+userRouter.post('/forgot-password', async (req: Request, res: Response) => {
+  const { identifier, email, mode = 'password' } = req.body || {};
+  const cleanId = String(identifier || email || '').trim().toLowerCase();
+  if (!cleanId) {
+    return res.status(400).json({ success: false, error: 'Email or username is required' });
+  }
+
+  const allUsers = await db.usersRepo.list();
+  const matched = allUsers.find(
+    (u) => u.email.toLowerCase() === cleanId || u.name.toLowerCase() === cleanId
+  );
+
+  if (!matched) {
+    return res.json({
+      success: true,
+      message: 'If an active account matches, recovery instructions have been dispatched.',
+    });
+  }
+
+  if (mode === 'username') {
+    const mailRes = await mailerService.sendMail({
+      to: matched.email,
+      subject: 'Your Oneallhost Account Sign-In Details',
+      text: `Your Oneallhost account login email is: ${matched.email}`,
+      html: `<div style="font-family:Arial,sans-serif;max-width:480px;padding:24px;border:1px solid #EBEBE7">
+        <h2 style="color:#091F44;margin-top:0">Account Username Reminder</h2>
+        <p style="font-size:14px;color:#333">Use this verified email address to sign in to Onepanel:</p>
+        <p style="font-size:16px;font-weight:bold;color:#0D3B85">${matched.email}</p>
+      </div>`,
+    });
+    await db.auditLogsRepo.log('USERNAME_REMINDER_SENT', matched.email, `SMTP ok=${mailRes.success}`);
+    return res.json({
+      success: true,
+      delivery: mailRes.success ? 'smtp' : 'unavailable',
+      message: mailRes.success
+        ? 'Username reminder dispatched to your verified email.'
+        : 'Account found, but SMTP delivery is currently unconfigured.',
+    });
+  }
+
+  const code = crypto.randomBytes(4).toString('hex').toUpperCase();
+  passwordResetStore.set(matched.email.toLowerCase(), {
+    userId: matched.id,
+    codeHash: hashResetCode(matched.email, code),
+    exp: Date.now() + 30 * 60 * 1000,
+  });
+
+  const mailRes = await mailerService.sendMail({
+    to: matched.email,
+    subject: 'Oneallhost Password Reset Code',
+    text: `Your Oneallhost password reset code is: ${code} (expires in 30 minutes).`,
+    html: `<div style="font-family:Arial,sans-serif;max-width:480px;padding:24px;border:1px solid #EBEBE7">
+      <h2 style="color:#091F44;margin-top:0">Password Reset Verification</h2>
+      <p style="font-size:14px;color:#333">Enter this verification code on the Oneallhost reset page (valid for 30 minutes):</p>
+      <p style="font-size:26px;font-weight:800;letter-spacing:4px;color:#0D3B85;text-align:center">${code}</p>
+    </div>`,
+  });
+
+  await db.auditLogsRepo.log('PASSWORD_RESET_REQUESTED', matched.email, `SMTP ok=${mailRes.success}`);
+  return res.json({
+    success: true,
+    delivery: mailRes.success ? 'smtp' : 'unavailable',
+    message: mailRes.success
+      ? 'Verification code sent to your verified email address.'
+      : 'Reset token issued, but SMTP mail transport returned an error.',
+  });
+});
+
+userRouter.post('/reset-password', async (req: Request, res: Response) => {
+  const { email, code, newPassword } = req.body || {};
+  const targetEmail = String(email || '').trim().toLowerCase();
+  const cleanCode = String(code || '').trim().toUpperCase();
+
+  if (!targetEmail || !cleanCode || !newPassword) {
+    return res.status(400).json({ success: false, error: 'email, code, and newPassword are required' });
+  }
+  const pwdError = passwordValid(String(newPassword));
+  if (pwdError) {
+    return res.status(400).json({ success: false, error: pwdError });
+  }
+
+  const pending = passwordResetStore.get(targetEmail);
+  if (!pending || Date.now() > pending.exp) {
+    return res.status(400).json({ success: false, error: 'Reset code is invalid or expired' });
+  }
+
+  const expected = Buffer.from(pending.codeHash);
+  const actual = Buffer.from(hashResetCode(targetEmail, cleanCode));
+  if (expected.length !== actual.length || !crypto.timingSafeEqual(expected, actual)) {
+    return res.status(400).json({ success: false, error: 'Invalid verification code' });
+  }
+
+  const passwordHash = hashPassword(String(newPassword));
+  await db.usersRepo.update(pending.userId, { passwordHash });
+  rememberAuthSecrets(pending.userId, { passwordHash });
+  passwordResetStore.delete(targetEmail);
+
+  await db.auditLogsRepo.log('PASSWORD_RESET_COMPLETED', targetEmail, `User ${pending.userId}`);
+  return res.json({ success: true, message: 'Password updated successfully. You can now sign in.' });
 });
 
 userRouter.use(requireAuth);

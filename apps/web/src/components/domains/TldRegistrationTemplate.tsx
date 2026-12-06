@@ -2,6 +2,17 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
+import {
+  Search,
+  ArrowRight,
+  Check,
+  Lock,
+  UserCheck,
+  Server,
+  Radio,
+  Mail,
+  ChevronDown,
+} from 'lucide-react';
 import { Header } from '../Header';
 import { Footer } from '../Footer';
 
@@ -579,7 +590,7 @@ export const TldRegistrationTemplate: React.FC<{ tldKey: string; defaultCategory
           <form onSubmit={handleSearch} className="max-w-2xl mx-auto pt-4">
             <div className="flex flex-col sm:flex-row items-center gap-2 bg-white p-1.5 sm:p-2 rounded-2xl shadow-2xl">
               <div className="flex-1 flex items-center gap-2 px-3 sm:px-4 w-full">
-                <i className="fa-solid fa-magnifying-glass text-gray-400 text-xs sm:text-sm shrink-0" />
+                <Search className="w-4 h-4 text-gray-400 shrink-0" />
                 <input
                   type="text"
                   value={searchDomain}
@@ -593,7 +604,7 @@ export const TldRegistrationTemplate: React.FC<{ tldKey: string; defaultCategory
                 className="w-full sm:w-auto h-10 sm:h-11 px-5 sm:px-6 bg-[#1B6FC9] hover:bg-[#0D3B85] text-white font-extrabold text-xs sm:text-sm rounded-xl transition-all shadow-xs flex items-center justify-center gap-1.5 cursor-pointer shrink-0"
               >
                 <span>Search</span>
-                <i className="fa-solid fa-arrow-right text-[10px]" />
+                <ArrowRight className="w-3.5 h-3.5" />
               </button>
             </div>
           </form>
@@ -633,7 +644,7 @@ export const TldRegistrationTemplate: React.FC<{ tldKey: string; defaultCategory
             <div className="space-y-3 pt-2">
               {config.features.map((feature, idx) => (
                 <div key={idx} className="flex items-start gap-3 text-xs text-[#333333]">
-                  <i className="fa-solid fa-check text-[#7CB342] text-sm mt-0.5 shrink-0" />
+                  <Check className="w-4 h-4 text-[#7CB342] mt-0.5 shrink-0" />
                   <span className="font-medium leading-relaxed">{feature}</span>
                 </div>
               ))}
@@ -704,7 +715,7 @@ export const TldRegistrationTemplate: React.FC<{ tldKey: string; defaultCategory
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           <div className="bg-[#FAFAF9] p-8 rounded-3xl space-y-3 flex items-start gap-5">
             <div className="w-12 h-12 rounded-2xl bg-blue-50 text-[#0D3B85] flex items-center justify-center shrink-0">
-              <i className="fa-solid fa-lock text-xl" />
+              <Lock className="w-5 h-5" />
             </div>
             <div className="space-y-1">
               <h3 className="font-bold text-base text-[#111111]">FREE SSL &amp; 2FA Support</h3>
@@ -716,7 +727,7 @@ export const TldRegistrationTemplate: React.FC<{ tldKey: string; defaultCategory
 
           <div className="bg-[#FAFAF9] p-8 rounded-3xl space-y-3 flex items-start gap-5">
             <div className="w-12 h-12 rounded-2xl bg-green-50 text-[#7CB342] flex items-center justify-center shrink-0">
-              <i className="fa-solid fa-user-shield text-xl" />
+              <UserCheck className="w-5 h-5" />
             </div>
             <div className="space-y-1">
               <h3 className="font-bold text-base text-[#111111]">Free Lifetime Domain Privacy</h3>
@@ -772,7 +783,7 @@ export const TldRegistrationTemplate: React.FC<{ tldKey: string; defaultCategory
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           <div className="bg-white p-6 rounded-2xl space-y-3 shadow-xs border border-[#F0F0EE]">
             <div className="w-10 h-10 rounded-xl bg-blue-50 text-[#0D3B85] flex items-center justify-center">
-              <i className="fa-solid fa-server text-base" />
+              <Server className="w-4 h-4" />
             </div>
             <h3 className="font-bold text-sm text-[#111111]">Shared Hosting</h3>
             <p className="text-xs text-[#6B6E68]">NVMe speed cloud storage for your web app.</p>
@@ -783,7 +794,7 @@ export const TldRegistrationTemplate: React.FC<{ tldKey: string; defaultCategory
 
           <div className="bg-white p-6 rounded-2xl space-y-3 shadow-xs border border-[#F0F0EE]">
             <div className="w-10 h-10 rounded-xl bg-green-50 text-[#7CB342] flex items-center justify-center">
-              <i className="fa-solid fa-lock text-base" />
+              <Lock className="w-4 h-4" />
             </div>
             <h3 className="font-bold text-sm text-[#111111]">SSL Certificates</h3>
             <p className="text-xs text-[#6B6E68]">Industry-standard 256-bit TLS encryption.</p>
@@ -794,7 +805,7 @@ export const TldRegistrationTemplate: React.FC<{ tldKey: string; defaultCategory
 
           <div className="bg-white p-6 rounded-2xl space-y-3 shadow-xs border border-[#F0F0EE]">
             <div className="w-10 h-10 rounded-xl bg-[#EFF5FC] text-[#1B6FC9] flex items-center justify-center">
-              <i className="fa-solid fa-tower-cell text-base" />
+              <Radio className="w-4 h-4" />
             </div>
             <h3 className="font-bold text-sm text-[#111111]">PremiumDNS</h3>
             <p className="text-xs text-[#6B6E68]">100% DNS uptime SLA with DDoS protection.</p>
@@ -805,7 +816,7 @@ export const TldRegistrationTemplate: React.FC<{ tldKey: string; defaultCategory
 
           <div className="bg-white p-6 rounded-2xl space-y-3 shadow-xs border border-[#F0F0EE]">
             <div className="w-10 h-10 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center">
-              <i className="fa-solid fa-envelope text-base" />
+              <Mail className="w-4 h-4" />
             </div>
             <h3 className="font-bold text-sm text-[#111111]">Private Email</h3>
             <p className="text-xs text-[#6B6E68]">Look pro with @yourname.{config.tld} mail.</p>
@@ -834,7 +845,7 @@ export const TldRegistrationTemplate: React.FC<{ tldKey: string; defaultCategory
                     className="w-full p-4 text-left flex items-center justify-between text-xs sm:text-sm font-bold text-[#111111] hover:text-[#0D3B85] transition-colors cursor-pointer"
                   >
                     <span>{faq.q}</span>
-                    <i className={`fa-solid fa-chevron-down text-xs transition-transform ${isOpen ? 'rotate-180' : ''}`} />
+                    <ChevronDown className={`w-4 h-4 transition-transform ${isOpen ? 'rotate-180' : ''}`} />
                   </button>
                   {isOpen && (
                     <div className="px-4 pb-4 text-xs text-[#6B6E68] leading-relaxed border-t border-[#F0F0EE] pt-3">

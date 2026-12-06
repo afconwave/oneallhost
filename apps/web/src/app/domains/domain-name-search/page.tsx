@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
+import { Zap, UserCheck, Lock, Mail } from 'lucide-react';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { DomainSearchBar } from '@/components/domains/DomainSearchBar';
@@ -47,7 +48,7 @@ export default function DomainNameSearchPage() {
       <section className="bg-[#0B1528] text-white py-16 px-4 sm:px-8 relative overflow-hidden">
         <div className="max-w-5xl mx-auto space-y-6 text-center">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-xs font-semibold text-white backdrop-blur-xs">
-            <i className="fa-solid fa-bolt text-[#1B6FC9]" />
+            <Zap className="w-3.5 h-3.5 text-[#1B6FC9]" />
             <span>Instant Anycast DNS Propagation in Sub-3 Minutes</span>
           </div>
 
@@ -162,7 +163,7 @@ export default function DomainNameSearchPage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             <div className="bg-white p-6 rounded-2xl shadow-xs border border-[#F0F0EE] space-y-3">
               <div className="w-10 h-10 rounded-xl bg-green-50 text-emerald-600 flex items-center justify-center">
-                <i className="fa-solid fa-user-shield text-base" />
+                <UserCheck className="w-4 h-4" />
               </div>
               <h3 className="font-bold text-sm text-[#111111]">Free Lifetime Privacy</h3>
               <p className="text-xs text-[#6B6E68] leading-relaxed">
@@ -172,7 +173,7 @@ export default function DomainNameSearchPage() {
 
             <div className="bg-white p-6 rounded-2xl shadow-xs border border-[#F0F0EE] space-y-3">
               <div className="w-10 h-10 rounded-xl bg-blue-50 text-[#0D3B85] flex items-center justify-center">
-                <i className="fa-solid fa-bolt text-base" />
+                <Zap className="w-4 h-4" />
               </div>
               <h3 className="font-bold text-sm text-[#111111]">Anycast DNS Mesh</h3>
               <p className="text-xs text-[#6B6E68] leading-relaxed">
@@ -182,7 +183,7 @@ export default function DomainNameSearchPage() {
 
             <div className="bg-white p-6 rounded-2xl shadow-xs border border-[#F0F0EE] space-y-3">
               <div className="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center">
-                <i className="fa-solid fa-lock text-base" />
+                <Lock className="w-4 h-4" />
               </div>
               <h3 className="font-bold text-sm text-[#111111]">Free DNSSEC Security</h3>
               <p className="text-xs text-[#6B6E68] leading-relaxed">
@@ -192,7 +193,7 @@ export default function DomainNameSearchPage() {
 
             <div className="bg-white p-6 rounded-2xl shadow-xs border border-[#F0F0EE] space-y-3">
               <div className="w-10 h-10 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center">
-                <i className="fa-solid fa-envelope text-base" />
+                <Mail className="w-4 h-4" />
               </div>
               <h3 className="font-bold text-sm text-[#111111]">Free Email Forwarding</h3>
               <p className="text-xs text-[#6B6E68] leading-relaxed">

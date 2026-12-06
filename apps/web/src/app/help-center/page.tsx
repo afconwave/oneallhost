@@ -2,11 +2,20 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
+import { Search, Globe, Server, LayoutTemplate, Mail } from 'lucide-react';
 import { Header } from '../../components/Header';
 import { Footer } from '../../components/Footer';
 
 export default function HelpCenterPage() {
+  const router = useRouter();
   const [searchQuery, setSearchQuery] = useState('');
+
+  const handleSearch = (e: React.FormEvent) => {
+    e.preventDefault();
+    const q = searchQuery.trim();
+    router.push(q ? `/support/knowledgebase?q=${encodeURIComponent(q)}` : '/support/knowledgebase');
+  };
 
   return (
     <div className="min-h-screen bg-[#F6F7F5] text-[#111111] font-sans flex flex-col">
@@ -25,9 +34,9 @@ export default function HelpCenterPage() {
             Search 500+ tutorials, step-by-step guides, DNS troubleshooting articles, and account management FAQs.
           </p>
 
-          <form onSubmit={(e) => e.preventDefault()} className="max-w-2xl mx-auto pt-4">
-            <div className="flex items-center gap-3 bg-white px-5 h-14 rounded-2xl shadow-xl">
-              <i className="fa-solid fa-magnifying-glass text-[#6B6E68] text-lg" />
+          <form onSubmit={handleSearch} className="max-w-2xl mx-auto pt-4">
+            <div className="flex items-center gap-3 bg-white px-4 h-12 rounded-md">
+              <Search className="w-4 h-4 text-[#6B6E68] shrink-0" />
               <input
                 type="text"
                 value={searchQuery}
@@ -52,37 +61,37 @@ export default function HelpCenterPage() {
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          <div className="bg-white p-6 rounded-2xl space-y-3 shadow-xs hover:shadow-md transition-shadow cursor-pointer border-0">
-            <div className="w-10 h-10 rounded-xl bg-blue-50 text-[#0D3B85] flex items-center justify-center">
-              <i className="fa-solid fa-globe text-base" />
+          <Link href="/domains" className="bg-white p-6 rounded-md space-y-3 border border-[#EBEBE7] hover:border-[#0D3B85] transition-colors">
+            <div className="w-10 h-10 rounded-md bg-blue-50 text-[#0D3B85] flex items-center justify-center">
+              <Globe className="w-4 h-4" />
             </div>
             <h3 className="font-bold text-sm text-[#111111]">Domains &amp; DNS</h3>
             <p className="text-xs text-[#6B6E68]">Domain registration, EPP codes, WHOIS, Anycast DNS records.</p>
-          </div>
+          </Link>
 
-          <div className="bg-white p-6 rounded-2xl space-y-3 shadow-xs hover:shadow-md transition-shadow cursor-pointer border-0">
-            <div className="w-10 h-10 rounded-xl bg-green-50 text-[#7CB342] flex items-center justify-center">
-              <i className="fa-solid fa-server text-base" />
+          <Link href="/hosting" className="bg-white p-6 rounded-md space-y-3 border border-[#EBEBE7] hover:border-[#0D3B85] transition-colors">
+            <div className="w-10 h-10 rounded-md bg-green-50 text-[#7CB342] flex items-center justify-center">
+              <Server className="w-4 h-4" />
             </div>
             <h3 className="font-bold text-sm text-[#111111]">Hosting &amp; cPanel</h3>
             <p className="text-xs text-[#6B6E68]">cPanel management, FTP credentials, database setup, PHP versions.</p>
-          </div>
+          </Link>
 
-          <div className="bg-white p-6 rounded-2xl space-y-3 shadow-xs hover:shadow-md transition-shadow cursor-pointer border-0">
-            <div className="w-10 h-10 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center">
-              <i className="fa-brands fa-wordpress text-base" />
+          <Link href="/wordpress" className="bg-white p-6 rounded-md space-y-3 border border-[#EBEBE7] hover:border-[#0D3B85] transition-colors">
+            <div className="w-10 h-10 rounded-md bg-purple-50 text-purple-600 flex items-center justify-center">
+              <LayoutTemplate className="w-4 h-4" />
             </div>
             <h3 className="font-bold text-sm text-[#111111]">WordPress Cloud</h3>
             <p className="text-xs text-[#6B6E68]">1-click WP setup, plugin troubleshooting, staging &amp; speed tuning.</p>
-          </div>
+          </Link>
 
-          <div className="bg-white p-6 rounded-2xl space-y-3 shadow-xs hover:shadow-md transition-shadow cursor-pointer border-0">
-            <div className="w-10 h-10 rounded-xl bg-[#EFF5FC] text-[#1B6FC9] flex items-center justify-center">
-              <i className="fa-solid fa-envelope text-base" />
+          <Link href="/email" className="bg-white p-6 rounded-md space-y-3 border border-[#EBEBE7] hover:border-[#0D3B85] transition-colors">
+            <div className="w-10 h-10 rounded-md bg-[#EFF5FC] text-[#1B6FC9] flex items-center justify-center">
+              <Mail className="w-4 h-4" />
             </div>
             <h3 className="font-bold text-sm text-[#111111]">Private Email</h3>
             <p className="text-xs text-[#6B6E68]">Outlook &amp; iPhone IMAP configuration, DKIM/SPF records, webmail.</p>
-          </div>
+          </Link>
         </div>
 
         {/* Live Support Card */}

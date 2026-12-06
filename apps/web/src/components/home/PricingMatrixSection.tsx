@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { Button } from '@oneallhost/ui';
-import { Check, Zap, ShieldCheck, Globe, Server, ArrowRight } from 'lucide-react';
+import { Check, Zap, ShieldCheck, Globe, Server, ArrowRight, Star } from 'lucide-react';
 
 export const PricingMatrixSection: React.FC = () => {
   const [billingCycle, setBillingCycle] = useState<'annual' | 'monthly'>('annual');
@@ -117,7 +117,7 @@ export const PricingMatrixSection: React.FC = () => {
           <div className="p-8 rounded-2xl bg-[#091F44] text-white shadow-2xl flex flex-col justify-between relative border border-white/10 lg:-translate-y-3">
             {/* Top Most Popular Badge */}
             <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-[#7CB342] text-white text-[11px] font-extrabold tracking-wide uppercase shadow-md flex items-center gap-1.5">
-              <i className="fa-solid fa-star text-[10px]" />
+              <Star className="w-3 h-3 fill-current" />
               <span>Most Popular</span>
             </div>
 

@@ -3,6 +3,18 @@
 import React, { useState, useRef, useEffect } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
+import {
+  ChevronDown,
+  Gauge,
+  Globe,
+  Search,
+  Server,
+  ShoppingCart,
+  User,
+  UserCheck,
+  Wallet,
+  X,
+} from 'lucide-react';
 import { useGeoCurrency, GEO_CURRENCY_REGISTRY } from '../../lib/geoCurrency';
 
 const CURRENCIES = [
@@ -266,9 +278,9 @@ export const TopAuxiliaryBar: React.FC = () => {
                 }}
                 className="inline-flex items-center px-2.5 py-0.5 sm:px-3 sm:py-1 bg-[#0D3B85] hover:bg-[#1B6FC9] text-white font-bold rounded-lg transition-colors shadow-2xs cursor-pointer text-[11px] sm:text-xs gap-1"
               >
-                <i className="fa-solid fa-gauge-high text-[10px] sm:text-[11px]" />
+                <Gauge className="w-3 h-3" />
                 <span>Dashboard</span>
-                <i className="fa-solid fa-chevron-down text-[8px] sm:text-[9px] opacity-80" />
+                <ChevronDown className="w-3 h-3 opacity-80" />
               </Link>
             ) : (
               <Link
@@ -279,9 +291,9 @@ export const TopAuxiliaryBar: React.FC = () => {
                 }}
                 className="inline-flex items-center px-2.5 py-0.5 sm:px-3 sm:py-1 bg-white hover:bg-white/90 text-[#111111] font-bold rounded-lg transition-colors shadow-2xs cursor-pointer text-[11px] sm:text-xs"
               >
-                <i className="fa-solid fa-user text-[10px] sm:text-[11px] mr-1 text-[#0D3B85]" />
+                <User className="w-3 h-3 mr-1 text-[#0D3B85]" />
                 <span>Sign in</span>
-                <i className="fa-solid fa-chevron-down text-[8px] sm:text-[9px] ml-1 opacity-60" />
+                <ChevronDown className="w-3 h-3 ml-1 opacity-60" />
               </Link>
             )}
 
@@ -306,7 +318,7 @@ export const TopAuxiliaryBar: React.FC = () => {
                           onClick={() => setIsSignInOpen(false)}
                           className="sm:hidden text-gray-400 hover:text-gray-700"
                         >
-                          <i className="fa-solid fa-xmark text-sm" />
+                          <X className="w-4 h-4" />
                         </button>
                       </div>
 
@@ -316,7 +328,7 @@ export const TopAuxiliaryBar: React.FC = () => {
                           onClick={() => setIsSignInOpen(false)}
                           className="flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-bold text-[#111111] hover:bg-[#F0F3F9] hover:text-[#0D3B85] transition-colors"
                         >
-                          <i className="fa-solid fa-gauge-high text-xs text-[#0D3B85]" />
+                          <Gauge className="w-3.5 h-3.5 text-[#0D3B85]" />
                           <span>Console Overview</span>
                         </Link>
                         <Link
@@ -324,7 +336,7 @@ export const TopAuxiliaryBar: React.FC = () => {
                           onClick={() => setIsSignInOpen(false)}
                           className="flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-semibold text-[#111111] hover:bg-[#F0F3F9] hover:text-[#0D3B85] transition-colors"
                         >
-                          <i className="fa-solid fa-globe text-xs text-gray-500" />
+                          <Globe className="w-3.5 h-3.5 text-gray-500" />
                           <span>Domain Manager</span>
                         </Link>
                         <Link
@@ -332,7 +344,7 @@ export const TopAuxiliaryBar: React.FC = () => {
                           onClick={() => setIsSignInOpen(false)}
                           className="flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-semibold text-[#111111] hover:bg-[#F0F3F9] hover:text-[#0D3B85] transition-colors"
                         >
-                          <i className="fa-solid fa-server text-xs text-gray-500" />
+                          <Server className="w-3.5 h-3.5 text-gray-500" />
                           <span>Hosting Instances</span>
                         </Link>
                         <Link
@@ -340,7 +352,7 @@ export const TopAuxiliaryBar: React.FC = () => {
                           onClick={() => setIsSignInOpen(false)}
                           className="flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-semibold text-[#111111] hover:bg-[#F0F3F9] hover:text-[#0D3B85] transition-colors"
                         >
-                          <i className="fa-solid fa-wallet text-xs text-gray-500" />
+                          <Wallet className="w-3.5 h-3.5 text-gray-500" />
                           <span>Wallet &amp; Invoices</span>
                         </Link>
                         <Link
@@ -348,7 +360,7 @@ export const TopAuxiliaryBar: React.FC = () => {
                           onClick={() => setIsSignInOpen(false)}
                           className="flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-semibold text-[#111111] hover:bg-[#F0F3F9] hover:text-[#0D3B85] transition-colors"
                         >
-                          <i className="fa-solid fa-user-shield text-xs text-gray-500" />
+                          <UserCheck className="w-3.5 h-3.5 text-gray-500" />
                           <span>Profile &amp; 2FA Security</span>
                         </Link>
                       </div>
@@ -469,7 +481,7 @@ export const TopAuxiliaryBar: React.FC = () => {
               href="/checkout"
               className="hover:text-[#0D3B85] transition-colors py-0.5 sm:py-1 flex items-center gap-1 cursor-pointer text-[11px] sm:text-xs"
             >
-              <i className="fa-solid fa-cart-shopping text-xs sm:text-sm" />
+              <ShoppingCart className="w-3.5 h-3.5" />
               <span className="hidden sm:inline font-bold">Cart ($0.00)</span>
             </Link>
 
@@ -484,7 +496,7 @@ export const TopAuxiliaryBar: React.FC = () => {
                     </div>
 
                     <div className="text-center py-4 space-y-1">
-                      <i className="fa-solid fa-cart-arrow-down text-2xl text-[#888888]/40 mb-1" />
+                      <ShoppingCart className="w-6 h-6 text-[#888888]/40 mx-auto mb-1" />
                       <div className="text-xs font-semibold text-[#111111]">Your cart is empty</div>
                       <p className="text-[11px] text-[#6B6E68]">Explore domains and hosting plans.</p>
                     </div>
@@ -520,7 +532,7 @@ export const TopAuxiliaryBar: React.FC = () => {
               className="hover:text-[#0D3B85] transition-colors font-bold flex items-center gap-1 py-0.5 sm:py-1 cursor-pointer text-[11px] sm:text-xs"
             >
               <span>{geoConfig.currencySymbol} {geoConfig.currencyCode}</span>
-              <i className="fa-solid fa-chevron-down text-[8px] sm:text-[9px] opacity-60" />
+              <ChevronDown className="w-3 h-3 opacity-60" />
             </button>
 
             {isCurrencyOpen && (
@@ -535,7 +547,7 @@ export const TopAuxiliaryBar: React.FC = () => {
                         onClick={() => setIsCurrencyOpen(false)}
                         className="sm:hidden text-gray-400 hover:text-gray-700"
                       >
-                        <i className="fa-solid fa-xmark text-xs" />
+                        <X className="w-3.5 h-3.5" />
                       </button>
                     </div>
 
@@ -583,7 +595,7 @@ export const TopAuxiliaryBar: React.FC = () => {
                 isSearchOpen ? 'text-[#0D3B85]' : ''
               }`}
             >
-              <i className="fa-solid fa-magnifying-glass" />
+              <Search className="w-3.5 h-3.5" />
             </button>
 
             {/* Site Search Popover Attached Directly Under Top Nav */}
@@ -599,7 +611,7 @@ export const TopAuxiliaryBar: React.FC = () => {
                         onClick={() => setIsSearchOpen(false)}
                         className="text-[#6B6E68] hover:text-[#111111] text-xs cursor-pointer p-1"
                       >
-                        <i className="fa-solid fa-xmark text-sm" />
+                        <X className="w-4 h-4" />
                       </button>
                     </div>
 
@@ -612,7 +624,7 @@ export const TopAuxiliaryBar: React.FC = () => {
                         placeholder="Search pages, hosting, SSL, guides..."
                         className="w-full h-10 pl-9 pr-4 rounded-lg border border-[#E2E4E8] text-xs outline-none focus:border-[#0D3B85] bg-[#FDFDFD]"
                       />
-                      <i className="fa-solid fa-magnifying-glass text-xs text-[#6B6E68] absolute left-3 top-1/2 -translate-y-1/2" />
+                      <Search className="w-3.5 h-3.5 text-[#6B6E68] absolute left-3 top-1/2 -translate-y-1/2" />
                     </form>
 
                     <div className="space-y-1">

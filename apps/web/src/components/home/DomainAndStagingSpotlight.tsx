@@ -2,6 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
+import { ArrowRight } from 'lucide-react';
 import { Button } from '@oneallhost/ui';
 
 export const DomainAndStagingSpotlight: React.FC = () => {
@@ -33,7 +34,7 @@ export const DomainAndStagingSpotlight: React.FC = () => {
                 className="w-full sm:w-auto bg-white text-[#0D3B85] hover:bg-[#FAFAF9] font-bold text-xs sm:text-sm h-11 px-5 rounded-xl shadow-xs"
               >
                 <span>Search Domain Availability</span>
-                <i className="fa-solid fa-arrow-right ml-2 text-xs" />
+                <ArrowRight className="w-3.5 h-3.5 ml-2" />
               </Button>
             </a>
             <span className="text-xs font-mono text-blue-200">Live Anycast Mesh</span>
@@ -65,7 +66,7 @@ export const DomainAndStagingSpotlight: React.FC = () => {
                 className="w-full sm:w-auto bg-[#0D3B85] text-white hover:bg-[#1B6FC9] font-bold text-xs sm:text-sm h-11 px-5 rounded-xl shadow-xs"
               >
                 <span>Browse Staging Leases</span>
-                <i className="fa-solid fa-arrow-right ml-2 text-xs" />
+                <ArrowRight className="w-3.5 h-3.5 ml-2" />
               </Button>
             </Link>
             <span className="text-xs font-mono text-emerald-700 font-semibold">100% Rebate Guaranteed</span>

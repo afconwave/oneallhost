@@ -2,6 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
+import { MailOpen, Check } from 'lucide-react';
 import { Header } from '../../components/Header';
 import { Footer } from '../../components/Footer';
 
@@ -33,8 +34,8 @@ export default function EmailPage() {
           </div>
 
           <div className="bg-white/5 p-8 rounded-3xl border border-white/10 space-y-6 text-center">
-            <div className="w-16 h-16 rounded-2xl bg-[#0D3B85] text-white flex items-center justify-center mx-auto text-3xl shadow-xl">
-              <i className="fa-solid fa-envelope-open-text" />
+            <div className="w-16 h-16 rounded-2xl bg-[#0D3B85] text-white flex items-center justify-center mx-auto shadow-xl">
+              <MailOpen className="w-8 h-8" />
             </div>
             <h3 className="text-xl font-bold text-white">Ad-Free &amp; Secure Webmail</h3>
             <p className="text-xs text-white/70 leading-relaxed">
@@ -65,14 +66,14 @@ export default function EmailPage() {
                 $0.99 <span className="text-xs text-[#6B6E68] font-normal">/ mo</span>
               </div>
               <ul className="space-y-2.5 text-xs text-[#333333] pt-2">
-                <li className="flex items-center gap-2"><i className="fa-solid fa-check text-[#7CB342]" /> 5 GB Email Storage</li>
-                <li className="flex items-center gap-2"><i className="fa-solid fa-check text-[#7CB342]" /> 1 Domain Mailbox</li>
-                <li className="flex items-center gap-2"><i className="fa-solid fa-check text-[#7CB342]" /> Anti-Spam &amp; Anti-Virus</li>
-                <li className="flex items-center gap-2"><i className="fa-solid fa-check text-[#7CB342]" /> Webmail, Mobile &amp; Desktop Sync</li>
+                <li className="flex items-center gap-2"><Check className="w-4 h-4 text-[#7CB342]" /> 5 GB Email Storage</li>
+                <li className="flex items-center gap-2"><Check className="w-4 h-4 text-[#7CB342]" /> 1 Domain Mailbox</li>
+                <li className="flex items-center gap-2"><Check className="w-4 h-4 text-[#7CB342]" /> Anti-Spam &amp; Anti-Virus</li>
+                <li className="flex items-center gap-2"><Check className="w-4 h-4 text-[#7CB342]" /> Webmail, Mobile &amp; Desktop Sync</li>
               </ul>
             </div>
-            <Link href="/auth/register">
-              <button className="w-full h-11 bg-[#0D3B85] hover:bg-[#091F44] text-white font-bold text-xs rounded-xl transition-colors">
+            <Link href="/dashboard/private-email">
+              <button className="w-full h-11 bg-[#0D3B85] hover:bg-[#091F44] text-white font-bold text-xs rounded-md transition-colors cursor-pointer">
                 Order Starter
               </button>
             </Link>
@@ -90,14 +91,14 @@ export default function EmailPage() {
                 $2.49 <span className="text-xs text-[#6B6E68] font-normal">/ mo</span>
               </div>
               <ul className="space-y-2.5 text-xs text-[#333333] pt-2">
-                <li className="flex items-center gap-2"><i className="fa-solid fa-check text-[#7CB342]" /> 30 GB Email Storage</li>
-                <li className="flex items-center gap-2"><i className="fa-solid fa-check text-[#7CB342]" /> 3 Mailboxes Included</li>
-                <li className="flex items-center gap-2"><i className="fa-solid fa-check text-[#7CB342]" /> Shared Contacts &amp; Calendar</li>
-                <li className="flex items-center gap-2"><i className="fa-solid fa-check text-[#7CB342]" /> Advanced Spam Guard</li>
+                <li className="flex items-center gap-2"><Check className="w-4 h-4 text-[#7CB342]" /> 30 GB Email Storage</li>
+                <li className="flex items-center gap-2"><Check className="w-4 h-4 text-[#7CB342]" /> 3 Mailboxes Included</li>
+                <li className="flex items-center gap-2"><Check className="w-4 h-4 text-[#7CB342]" /> Shared Contacts &amp; Calendar</li>
+                <li className="flex items-center gap-2"><Check className="w-4 h-4 text-[#7CB342]" /> Advanced Spam Guard</li>
               </ul>
             </div>
-            <Link href="/auth/register">
-              <button className="w-full h-11 bg-[#D32F2F] hover:bg-red-700 text-white font-bold text-xs rounded-xl transition-colors">
+            <Link href="/dashboard/private-email">
+              <button className="w-full h-11 bg-[#D32F2F] hover:bg-red-700 text-white font-bold text-xs rounded-md transition-colors cursor-pointer">
                 Order Pro Mail
               </button>
             </Link>
@@ -112,14 +113,14 @@ export default function EmailPage() {
                 $4.99 <span className="text-xs text-[#6B6E68] font-normal">/ mo</span>
               </div>
               <ul className="space-y-2.5 text-xs text-[#333333] pt-2">
-                <li className="flex items-center gap-2"><i className="fa-solid fa-check text-[#7CB342]" /> 75 GB Storage</li>
-                <li className="flex items-center gap-2"><i className="fa-solid fa-check text-[#7CB342]" /> 5 Mailboxes Included</li>
-                <li className="flex items-center gap-2"><i className="fa-solid fa-check text-[#7CB342]" /> Full Team Collaboration Suite</li>
-                <li className="flex items-center gap-2"><i className="fa-solid fa-check text-[#7CB342]" /> Priority Technical Support</li>
+                <li className="flex items-center gap-2"><Check className="w-4 h-4 text-[#7CB342]" /> 75 GB Storage</li>
+                <li className="flex items-center gap-2"><Check className="w-4 h-4 text-[#7CB342]" /> 5 Mailboxes Included</li>
+                <li className="flex items-center gap-2"><Check className="w-4 h-4 text-[#7CB342]" /> Full Team Collaboration Suite</li>
+                <li className="flex items-center gap-2"><Check className="w-4 h-4 text-[#7CB342]" /> Priority Technical Support</li>
               </ul>
             </div>
-            <Link href="/auth/register">
-              <button className="w-full h-11 bg-[#0D3B85] hover:bg-[#091F44] text-white font-bold text-xs rounded-xl transition-colors">
+            <Link href="/dashboard/private-email">
+              <button className="w-full h-11 bg-[#0D3B85] hover:bg-[#091F44] text-white font-bold text-xs rounded-md transition-colors cursor-pointer">
                 Order Ultimate
               </button>
             </Link>

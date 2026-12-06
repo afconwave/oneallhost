@@ -2,6 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
+import { ShieldCheck, LifeBuoy, Lock, Check, UserCheck, Radio } from 'lucide-react';
 import { Header } from '../../components/Header';
 import { Footer } from '../../components/Footer';
 
@@ -40,7 +41,7 @@ export default function SecurityPage() {
           <div className="flex justify-center">
             <div className="relative w-full max-w-md aspect-square rounded-3xl bg-gradient-to-br from-blue-900/40 to-indigo-950/60 p-8 border border-white/10 flex flex-col items-center justify-center text-center space-y-4 shadow-2xl">
               <div className="w-20 h-20 rounded-2xl bg-[#0D3B85] text-white flex items-center justify-center shadow-xl">
-                <i className="fa-solid fa-shield-halved text-4xl" />
+                <ShieldCheck className="w-10 h-10" />
               </div>
               <h3 className="text-xl font-bold text-white">100% Guaranteed Protection</h3>
               <p className="text-xs text-white/70 leading-relaxed">
@@ -55,8 +56,8 @@ export default function SecurityPage() {
       <section className="bg-[#D32F2F] text-white py-6 px-4 sm:px-8">
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-4">
-            <div className="w-10 h-10 rounded-full bg-white text-[#D32F2F] flex items-center justify-center shrink-0 font-black text-lg">
-              <i className="fa-solid fa-kit-medical" />
+            <div className="w-10 h-10 rounded-full bg-white text-[#D32F2F] flex items-center justify-center shrink-0">
+              <LifeBuoy className="w-5 h-5" />
             </div>
             <div>
               <h4 className="font-extrabold text-sm sm:text-base">Website Compromised or Hacked?</h4>
@@ -87,20 +88,20 @@ export default function SecurityPage() {
           <div className="bg-white p-8 rounded-3xl space-y-5 shadow-xs border-0 flex flex-col justify-between">
             <div className="space-y-4">
               <div className="w-12 h-12 rounded-2xl bg-blue-50 text-[#0D3B85] flex items-center justify-center">
-                <i className="fa-solid fa-lock text-xl" />
+                <Lock className="w-5 h-5" />
               </div>
               <h3 className="text-xl font-bold text-[#111111]">SSL Certificates</h3>
               <p className="text-xs text-[#6B6E68] leading-relaxed">
                 Encrypt sensitive customer data, boost SEO rankings, and display the trusted padlock icon in browsers.
               </p>
               <ul className="space-y-2 text-xs text-[#333333] pt-2">
-                <li className="flex items-center gap-2"><i className="fa-solid fa-check text-[#7CB342]" /> 256-bit Industry Encryption</li>
-                <li className="flex items-center gap-2"><i className="fa-solid fa-check text-[#7CB342]" /> Instant 1-Click Auto Install</li>
-                <li className="flex items-center gap-2"><i className="fa-solid fa-check text-[#7CB342]" /> $50,000 Relying Party Warranty</li>
+                <li className="flex items-center gap-2"><Check className="w-4 h-4 text-[#7CB342]" /> 256-bit Industry Encryption</li>
+                <li className="flex items-center gap-2"><Check className="w-4 h-4 text-[#7CB342]" /> Instant 1-Click Auto Install</li>
+                <li className="flex items-center gap-2"><Check className="w-4 h-4 text-[#7CB342]" /> $50,000 Relying Party Warranty</li>
               </ul>
             </div>
-            <Link href="/auth/register" className="pt-4">
-              <button className="w-full h-11 bg-[#0D3B85] hover:bg-[#091F44] text-white font-bold text-xs rounded-xl transition-colors">
+            <Link href="/security/ssl-certificates" className="pt-4">
+              <button className="w-full h-11 bg-[#0D3B85] hover:bg-[#091F44] text-white font-bold text-xs rounded-md transition-colors cursor-pointer">
                 Explore SSL Options
               </button>
             </Link>
@@ -110,7 +111,7 @@ export default function SecurityPage() {
           <div className="bg-white p-8 rounded-3xl space-y-5 shadow-xs border-0 flex flex-col justify-between">
             <div className="space-y-4">
               <div className="w-12 h-12 rounded-2xl bg-green-50 text-[#7CB342] flex items-center justify-center">
-                <i className="fa-solid fa-user-shield text-xl" />
+                <UserCheck className="w-5 h-5" />
               </div>
               <div className="flex items-center gap-2">
                 <h3 className="text-xl font-bold text-[#111111]">Domain Privacy Guard</h3>
@@ -120,9 +121,9 @@ export default function SecurityPage() {
                 Keep your personal phone number, home address, and personal email address completely hidden from public WHOIS databases.
               </p>
               <ul className="space-y-2 text-xs text-[#333333] pt-2">
-                <li className="flex items-center gap-2"><i className="fa-solid fa-check text-[#7CB342]" /> 100% Free Lifetime Guard</li>
-                <li className="flex items-center gap-2"><i className="fa-solid fa-check text-[#7CB342]" /> Blocks Telemarketers &amp; Spam</li>
-                <li className="flex items-center gap-2"><i className="fa-solid fa-check text-[#7CB342]" /> Automatic Setup on Registration</li>
+                <li className="flex items-center gap-2"><Check className="w-4 h-4 text-[#7CB342]" /> 100% Free Lifetime Guard</li>
+                <li className="flex items-center gap-2"><Check className="w-4 h-4 text-[#7CB342]" /> Blocks Telemarketers &amp; Spam</li>
+                <li className="flex items-center gap-2"><Check className="w-4 h-4 text-[#7CB342]" /> Automatic Setup on Registration</li>
               </ul>
             </div>
             <Link href="/domains" className="pt-4">
@@ -136,20 +137,20 @@ export default function SecurityPage() {
           <div className="bg-white p-8 rounded-3xl space-y-5 shadow-xs border-0 flex flex-col justify-between">
             <div className="space-y-4">
               <div className="w-12 h-12 rounded-2xl bg-[#EFF5FC] text-[#1B6FC9] flex items-center justify-center">
-                <i className="fa-solid fa-tower-cell text-xl" />
+                <Radio className="w-5 h-5" />
               </div>
               <h3 className="text-xl font-bold text-[#111111]">PremiumDNS Anycast</h3>
               <p className="text-xs text-[#6B6E68] leading-relaxed">
                 Global Anycast DNS nodes deliver ultra-fast domain resolution and continuous 100% DNS uptime SLA.
               </p>
               <ul className="space-y-2 text-xs text-[#333333] pt-2">
-                <li className="flex items-center gap-2"><i className="fa-solid fa-check text-[#7CB342]" /> 100% Uptime Guarantee</li>
-                <li className="flex items-center gap-2"><i className="fa-solid fa-check text-[#7CB342]" /> DDoS Mitigation Built-in</li>
-                <li className="flex items-center gap-2"><i className="fa-solid fa-check text-[#7CB342]" /> Global Low-Latency Anycast Nodes</li>
+                <li className="flex items-center gap-2"><Check className="w-4 h-4 text-[#7CB342]" /> 100% Uptime Guarantee</li>
+                <li className="flex items-center gap-2"><Check className="w-4 h-4 text-[#7CB342]" /> DDoS Mitigation Built-in</li>
+                <li className="flex items-center gap-2"><Check className="w-4 h-4 text-[#7CB342]" /> Global Low-Latency Anycast Nodes</li>
               </ul>
             </div>
-            <Link href="/auth/register" className="pt-4">
-              <button className="w-full h-11 bg-[#0D3B85] hover:bg-[#091F44] text-white font-bold text-xs rounded-xl transition-colors">
+            <Link href="/security/premiumdns" className="pt-4">
+              <button className="w-full h-11 bg-[#0D3B85] hover:bg-[#091F44] text-white font-bold text-xs rounded-md transition-colors cursor-pointer">
                 Upgrade to PremiumDNS
               </button>
             </Link>

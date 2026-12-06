@@ -2,6 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
+import { LayoutTemplate, Zap, RefreshCw, Headphones } from 'lucide-react';
 import { Header } from '../../components/Header';
 import { Footer } from '../../components/Footer';
 
@@ -15,7 +16,7 @@ export default function WordPressPage() {
         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
           <div className="space-y-6">
             <div className="flex items-center gap-2">
-              <i className="fa-brands fa-wordpress text-3xl text-blue-400" />
+              <LayoutTemplate className="w-7 h-7 text-blue-400" />
               <span className="text-xs font-black uppercase tracking-wider bg-blue-500/20 text-blue-300 px-3 py-1 rounded">
                 Managed WordPress Cloud
               </span>
@@ -41,8 +42,8 @@ export default function WordPressPage() {
           </div>
 
           <div className="bg-white/5 p-8 rounded-3xl border border-white/10 space-y-6 text-center">
-            <div className="w-16 h-16 rounded-2xl bg-blue-600 text-white flex items-center justify-center mx-auto text-3xl shadow-xl">
-              <i className="fa-brands fa-wordpress" />
+            <div className="w-16 h-16 rounded-2xl bg-blue-600 text-white flex items-center justify-center mx-auto shadow-xl">
+              <LayoutTemplate className="w-8 h-8" />
             </div>
             <h3 className="text-xl font-bold text-white">Why Choose Our WordPress Cloud?</h3>
             <div className="grid grid-cols-2 gap-4 text-left pt-2">
@@ -81,7 +82,7 @@ export default function WordPressPage() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           <div className="bg-white p-8 rounded-3xl space-y-4 shadow-xs border-0">
             <div className="w-12 h-12 rounded-2xl bg-blue-50 text-[#0D3B85] flex items-center justify-center">
-              <i className="fa-solid fa-[#0D3B85] fa-bolt text-xl" />
+              <Zap className="w-5 h-5" />
             </div>
             <h3 className="text-xl font-bold text-[#111111]">NVMe Speed Storage</h3>
             <p className="text-xs text-[#6B6E68] leading-relaxed">
@@ -91,7 +92,7 @@ export default function WordPressPage() {
 
           <div className="bg-white p-8 rounded-3xl space-y-4 shadow-xs border-0">
             <div className="w-12 h-12 rounded-2xl bg-green-50 text-[#7CB342] flex items-center justify-center">
-              <i className="fa-solid fa-arrows-rotate text-xl" />
+              <RefreshCw className="w-5 h-5" />
             </div>
             <h3 className="text-xl font-bold text-[#111111]">Auto Backups &amp; Staging</h3>
             <p className="text-xs text-[#6B6E68] leading-relaxed">
@@ -101,7 +102,7 @@ export default function WordPressPage() {
 
           <div className="bg-white p-8 rounded-3xl space-y-4 shadow-xs border-0">
             <div className="w-12 h-12 rounded-2xl bg-[#EFF5FC] text-[#1B6FC9] flex items-center justify-center">
-              <i className="fa-solid fa-headset text-xl" />
+              <Headphones className="w-5 h-5" />
             </div>
             <h3 className="text-xl font-bold text-[#111111]">24/7 WordPress Experts</h3>
             <p className="text-xs text-[#6B6E68] leading-relaxed">

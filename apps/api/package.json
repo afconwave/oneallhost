@@ -21,7 +21,7 @@
     "express": "^4.21.2",
     "jspdf": "^2.5.2",
     "jspdf-autotable": "^3.8.4",
-    "nodemailer": "^6.9.16",
+    "nodemailer": "^9.0.5",
     "typescript": "^5.7.3"
   },
   "devDependencies": {

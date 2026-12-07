@@ -1,7 +1,6 @@
 import { Router, Request, Response } from 'express';
 import { swychrClient, SUPPORTED_AFRICAN_COUNTRIES } from '@oneallhost/payments';
 import { db } from '@oneallhost/db';
-import { sendTransactionEmail } from '../utils/mailer';
 import { requireAuth, requireWebhookSecret } from '../middleware/auth';
 
 export const paymentRouter = Router();

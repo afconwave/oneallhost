@@ -1,0 +1,2 @@
+export { AdminPromosManagerView } from './AdminPromosManagerView';
+

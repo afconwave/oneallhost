@@ -254,4 +254,22 @@ CREATE TABLE IF NOT EXISTS public.agent_tasks (
 CREATE INDEX IF NOT EXISTS idx_agent_tasks_user_id ON public.agent_tasks (user_id);
 CREATE INDEX IF NOT EXISTS idx_agent_tasks_status ON public.agent_tasks (status);
 
+-- 15. WEBAUTHN PASSKEYS (FINGERPRINT / FACE ID / HARDWARE KEYS)
+CREATE TABLE IF NOT EXISTS public.passkeys (
+    id TEXT PRIMARY KEY DEFAULT ('pk-' || substr(md5(random()::text), 1, 12)),
+    user_id TEXT NOT NULL REFERENCES public.users(id) ON DELETE CASCADE,
+    credential_id TEXT UNIQUE NOT NULL,
+    public_key_pem TEXT NOT NULL,
+    cose_alg INTEGER NOT NULL DEFAULT -7,
+    counter BIGINT NOT NULL DEFAULT 0,
+    transports TEXT[] DEFAULT ARRAY['internal']::TEXT[],
+    device_label TEXT NOT NULL DEFAULT 'Platform Biometric Passkey',
+    aaguid TEXT DEFAULT '',
+    created_at TIMESTAMPTZ DEFAULT NOW(),
+    last_used_at TIMESTAMPTZ
+);
+CREATE INDEX IF NOT EXISTS idx_passkeys_user_id ON public.passkeys (user_id);
+CREATE INDEX IF NOT EXISTS idx_passkeys_credential_id ON public.passkeys (credential_id);
+
+
 

@@ -13,8 +13,8 @@ import {
   Mail,
   ChevronDown,
 } from 'lucide-react';
-import { Header } from '../Header';
-import { Footer } from '../Footer';
+import { Header } from '@/components/layout';
+import { Footer } from '@/components/layout';
 
 export interface TldConfig {
   tld: string;

@@ -4,8 +4,8 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { Search, Globe, Server, LayoutTemplate, Mail } from 'lucide-react';
-import { Header } from '../../components/Header';
-import { Footer } from '../../components/Footer';
+import { Header } from '@/components/layout';
+import { Footer } from '@/components/layout';
 
 export default function HelpCenterPage() {
   const router = useRouter();

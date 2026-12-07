@@ -1,5 +1,5 @@
 import React from 'react';
-import { Header } from '../components/Header';
+import { Header } from '@/components/layout';
 import { HeroSection } from '../components/home/HeroSection';
 import { TopDealsSection } from '../components/home/TopDealsSection';
 import { DomainAndStagingSpotlight } from '../components/home/DomainAndStagingSpotlight';
@@ -12,7 +12,7 @@ import { SupportedPaymentMethodsSection } from '../components/home/SupportedPaym
 import { NewsletterSection } from '../components/home/NewsletterSection';
 import { FaqSection } from '../components/home/FaqSection';
 import { PreFooterCtaSection } from '../components/home/PreFooterCtaSection';
-import { Footer } from '../components/Footer';
+import { Footer } from '@/components/layout';
 
 export default function HomePage() {
   return (

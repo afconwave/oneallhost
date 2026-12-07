@@ -3,8 +3,8 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { Zap, UserCheck, Lock, Mail } from 'lucide-react';
-import { Header } from '@/components/Header';
-import { Footer } from '@/components/Footer';
+import { Header } from '@/components/layout';
+import { Footer } from '@/components/layout';
 import { DomainSearchBar } from '@/components/domains/DomainSearchBar';
 
 export default function DomainNameSearchPage() {

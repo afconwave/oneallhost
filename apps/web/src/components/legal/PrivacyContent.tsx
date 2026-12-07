@@ -1,8 +1,8 @@
 'use client';
 
 import React from 'react';
-import { Header } from '../Header';
-import { Footer } from '../Footer';
+import { Header } from '@/components/layout';
+import { Footer } from '@/components/layout';
 import { ShieldCheck, Lock, Eye, Server, UserCheck } from 'lucide-react';
 
 export const PrivacyContent: React.FC = () => {

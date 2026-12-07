@@ -1,13 +1,25 @@
-export function clientAuthHeaders(): HeadersInit {
-  if (typeof window === 'undefined') return { 'Content-Type': 'application/json' };
+export interface ClientSessionData {
+  token?: string;
+  username?: string;
+  name?: string;
+  loggedIn?: boolean;
+  loginTime?: string;
+}
+
+export function getClientSession(): ClientSessionData | null {
+  if (typeof window === 'undefined') return null;
   try {
     const raw = localStorage.getItem('oneallhost_user_session');
-    const session = raw ? JSON.parse(raw) : null;
-    return {
-      'Content-Type': 'application/json',
-      ...(session?.token ? { Authorization: `Bearer ${session.token}` } : {}),
-    };
+    return raw ? (JSON.parse(raw) as ClientSessionData) : null;
   } catch {
-    return { 'Content-Type': 'application/json' };
+    return null;
   }
+}
+
+export function clientAuthHeaders(): HeadersInit {
+  const session = getClientSession();
+  return {
+    'Content-Type': 'application/json',
+    ...(session?.token ? { Authorization: `Bearer ${session.token}` } : {}),
+  };
 }

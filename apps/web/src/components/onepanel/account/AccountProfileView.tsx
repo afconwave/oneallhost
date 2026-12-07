@@ -4,6 +4,7 @@ import React, { useState, useEffect, useCallback } from 'react';
 import { Button, Badge } from '@oneallhost/ui';
 import { User, ShieldCheck, KeyRound, CheckCircle2, AlertCircle, RefreshCw, Clock } from 'lucide-react';
 import { clientAuthHeaders } from '@/lib/session';
+import { PasskeySecurityManager } from '@/components/auth';
 
 interface UserProfile {
   id: string;
@@ -30,7 +31,10 @@ export const AccountProfileView: React.FC = () => {
   const [saveSuccess, setSaveSuccess] = useState(false);
 
   const [isEnabling2FA, setIsEnabling2FA] = useState(false);
+  const [isConfirming2FA, setIsConfirming2FA] = useState(false);
   const [twoFactorSecret, setTwoFactorSecret] = useState('');
+  const [twoFactorCode, setTwoFactorCode] = useState('');
+  const [twoFactorError, setTwoFactorError] = useState('');
 
   const fetchProfile = useCallback(async () => {
     setIsLoading(true);
@@ -84,19 +88,44 @@ export const AccountProfileView: React.FC = () => {
   };
 
   const handleEnable2FA = async () => {
+    setTwoFactorError('');
     setIsEnabling2FA(true);
     try {
       const res = await fetch('/api/users/2fa/enable', {
         method: 'POST',
         headers: clientAuthHeaders(),
       });
-      if (res.ok) {
-        const data = await res.json();
-        setTwoFactorSecret(data.secret);
-        setProfile((prev) => (prev ? { ...prev, twoFactorEnabled: true } : null));
+      const data = await res.json();
+      if (!res.ok) {
+        setTwoFactorError(data.error || 'Could not initialize 2FA setup');
+        return;
       }
+      setTwoFactorSecret(data.secret);
     } finally {
       setIsEnabling2FA(false);
+    }
+  };
+
+  const handleConfirm2FA = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setTwoFactorError('');
+    setIsConfirming2FA(true);
+    try {
+      const res = await fetch('/api/users/2fa/confirm', {
+        method: 'POST',
+        headers: clientAuthHeaders(),
+        body: JSON.stringify({ code: twoFactorCode }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setTwoFactorError(data.error || 'Invalid 6-digit authenticator code');
+        return;
+      }
+      setProfile((prev) => (prev ? { ...prev, twoFactorEnabled: true } : null));
+      setTwoFactorSecret('');
+      setTwoFactorCode('');
+    } finally {
+      setIsConfirming2FA(false);
     }
   };
 
@@ -278,15 +307,42 @@ export const AccountProfileView: React.FC = () => {
               )}
             </div>
 
-            {twoFactorSecret && (
-              <div className="p-4 rounded-md bg-blue-50 border border-blue-200 text-xs space-y-2">
-                <div className="font-bold text-[#0D3B85]">Manual Setup Key:</div>
+            {twoFactorError && (
+              <div className="p-3 rounded-md bg-red-50 border border-red-200 text-xs text-red-800">{twoFactorError}</div>
+            )}
+
+            {twoFactorSecret && !profile.twoFactorEnabled && (
+              <form onSubmit={handleConfirm2FA} className="p-4 rounded-md bg-blue-50 border border-blue-200 text-xs space-y-3">
+                <div className="font-bold text-[#0D3B85]">1. Add this Manual Setup Key to your Authenticator App:</div>
                 <div className="bg-white p-2 rounded border border-blue-200 text-sm font-bold tracking-widest text-[#0D3B85]">
                   {twoFactorSecret}
                 </div>
-              </div>
+                <div className="font-bold text-[#0D3B85]">2. Enter the 6-digit code to activate 2FA:</div>
+                <div className="flex flex-col sm:flex-row gap-2">
+                  <input
+                    type="text"
+                    maxLength={6}
+                    required
+                    value={twoFactorCode}
+                    onChange={(e) => setTwoFactorCode(e.target.value.replace(/[^0-9]/g, ''))}
+                    placeholder="000000"
+                    className="h-10 px-3 rounded-md border border-blue-200 bg-white font-mono text-sm tracking-widest"
+                  />
+                  <Button
+                    type="submit"
+                    variant="primary"
+                    size="sm"
+                    isLoading={isConfirming2FA}
+                    className="bg-[#0D3B85] hover:bg-[#1B6FC9] text-white font-bold text-xs px-4 h-10 rounded-md"
+                  >
+                    Confirm &amp; Activate 2FA
+                  </Button>
+                </div>
+              </form>
             )}
           </div>
+
+          <PasskeySecurityManager />
         </div>
       )}
     </div>

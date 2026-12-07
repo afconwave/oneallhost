@@ -3,8 +3,8 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { ArrowRight, Copy, Check, Tag } from 'lucide-react';
-import { Header } from '@/components/Header';
-import { Footer } from '@/components/Footer';
+import { Header } from '@/components/layout';
+import { Footer } from '@/components/layout';
 import { CountdownTimer } from '@/components/promos/CountdownTimer';
 
 interface LivePromoCampaign {

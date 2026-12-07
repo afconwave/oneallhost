@@ -10,6 +10,7 @@ import { receiptsRouter } from './routes/receipts';
 import { sessionsRouter } from './routes/sessions';
 import { healthRouter } from './routes/health';
 import { userRouter } from './routes/users';
+import { passkeysRouter } from './routes/passkeys';
 import { adminRouter } from './routes/admin';
 import { toolsRouter } from './routes/tools';
 import { hostingRouter } from './routes/hosting';
@@ -96,6 +97,7 @@ function requireAuthForDomainWrites(req: Request, res: Response, next: NextFunct
 
 const v1Router = express.Router();
 v1Router.use('/users', userRouter);
+v1Router.use('/auth/passkeys', passkeysRouter);
 v1Router.use('/sessions', sessionsRouter);
 v1Router.use('/admin', requireStaff, adminRouter);
 v1Router.post('/domains/register', requireAuth, registerDomainPaid);

@@ -3,8 +3,8 @@
 import React from 'react';
 import Link from 'next/link';
 import { ShieldCheck, LifeBuoy, Lock, Check, UserCheck, Radio } from 'lucide-react';
-import { Header } from '../../components/Header';
-import { Footer } from '../../components/Footer';
+import { Header } from '@/components/layout';
+import { Footer } from '@/components/layout';
 
 export default function SecurityPage() {
   return (

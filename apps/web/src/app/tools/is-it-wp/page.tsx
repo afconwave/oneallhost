@@ -2,8 +2,8 @@
 
 import React, { useState, useEffect } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { Header } from '../../../components/Header';
-import { Footer } from '../../../components/Footer';
+import { Header } from '@/components/layout';
+import { Footer } from '@/components/layout';
 import { Card, Button, Badge } from '@oneallhost/ui';
 import {
   Search,

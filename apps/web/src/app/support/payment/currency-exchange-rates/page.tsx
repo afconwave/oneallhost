@@ -2,8 +2,8 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import { Header } from '../../../../components/Header';
-import { Footer } from '../../../../components/Footer';
+import { Header } from '@/components/layout';
+import { Footer } from '@/components/layout';
 import { Card, Badge, Button, Table, TableHeader, TableBody, TableRow, TableHead, TableCell } from '@oneallhost/ui';
 import { RefreshCw, Search, ExternalLink, HelpCircle, MessageSquare } from 'lucide-react';
 

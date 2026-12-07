@@ -2,8 +2,8 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import { Header } from '../../components/Header';
-import { Footer } from '../../components/Footer';
+import { Header } from '@/components/layout';
+import { Footer } from '@/components/layout';
 import { Button } from '@oneallhost/ui';
 import { Check, Search, Server, Shield, Zap, Headphones, ArrowRight, Layers, Layout, HardDrive, Cpu } from 'lucide-react';
 

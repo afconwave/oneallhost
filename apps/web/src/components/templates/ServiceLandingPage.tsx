@@ -3,8 +3,8 @@
 import React from 'react';
 import Link from 'next/link';
 import { ArrowRight, CheckCircle2, ShieldCheck } from 'lucide-react';
-import { Header } from '../Header';
-import { Footer } from '../Footer';
+import { Header } from '@/components/layout';
+import { Footer } from '@/components/layout';
 
 export interface ServiceLandingConfig {
   badge: string;

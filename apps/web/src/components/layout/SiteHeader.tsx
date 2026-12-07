@@ -1,9 +1,9 @@
 'use client';
 
 import React from 'react';
-import { TopAuxiliaryBar } from './nav/TopAuxiliaryBar';
-import { MainNav } from './nav/MainNav';
-import { SubPromoBanner } from './nav/SubPromoBanner';
+import { TopAuxiliaryBar } from '../nav/TopAuxiliaryBar';
+import { MainNav } from '../nav/MainNav';
+import { SubPromoBanner } from '../nav/SubPromoBanner';
 
 export const Header: React.FC = () => {
   return (

@@ -2,8 +2,8 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import { Header } from '../../components/Header';
-import { Footer } from '../../components/Footer';
+import { Header } from '@/components/layout';
+import { Footer } from '@/components/layout';
 import { DomainSearchBar } from '../../components/domains/DomainSearchBar';
 import { Button } from '@oneallhost/ui';
 import { Search, ShieldCheck, Zap, RefreshCw, Lock, ArrowRight, Layers, Cpu, ArrowRightLeft } from 'lucide-react';

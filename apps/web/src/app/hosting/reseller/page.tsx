@@ -2,9 +2,9 @@
 
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { Header } from '../../../components/Header';
-import { Footer } from '../../../components/Footer';
-import { ProductReel } from '../../../components/ProductReel';
+import { Header } from '@/components/layout';
+import { Footer } from '@/components/layout';
+import { ProductReel } from '@/components/catalog';
 
 interface Plan {
   id: string;

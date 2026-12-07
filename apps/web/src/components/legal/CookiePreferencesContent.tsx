@@ -1,8 +1,8 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { Header } from '../Header';
-import { Footer } from '../Footer';
+import { Header } from '@/components/layout';
+import { Footer } from '@/components/layout';
 import { Cookie, ToggleLeft, ToggleRight, Check, Save } from 'lucide-react';
 
 export const CookiePreferencesContent: React.FC = () => {

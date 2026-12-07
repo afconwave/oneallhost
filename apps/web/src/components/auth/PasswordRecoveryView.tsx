@@ -3,8 +3,8 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { Header } from '@/components/Header';
-import { Footer } from '@/components/Footer';
+import { Header } from '@/components/layout';
+import { Footer } from '@/components/layout';
 import { Button, toast } from '@oneallhost/ui';
 import { CheckCircle2, KeyRound } from 'lucide-react';
 

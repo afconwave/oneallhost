@@ -1,8 +1,8 @@
 'use client';
 
 import React from 'react';
-import { OnepanelShell } from '@/components/onepanel/OnepanelShell';
-import { BillingPanelView } from '@/components/onepanel/BillingPanelView';
+import { OnepanelShell } from '@/components/onepanel/shell';
+import { BillingPanelView } from '@/components/onepanel/billing';
 
 export default function SubscriptionsRoute() {
   return (

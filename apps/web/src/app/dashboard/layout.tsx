@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { OnepanelShell } from '@/components/onepanel/OnepanelShell';
+import { OnepanelShell } from '@/components/onepanel/shell';
 
 export default function DashboardLayout({
   children,

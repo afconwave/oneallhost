@@ -3,8 +3,8 @@ import './print.css';
 import type { Metadata, Viewport } from 'next';
 import { Toaster } from '@oneallhost/ui';
 import { JsonLd } from '../components/seo/JsonLd';
-import { ProductReel } from '../components/ProductReel';
-import { ConfirmHost } from '../components/ConfirmHost';
+import { ProductReel } from '@/components/catalog';
+import { ConfirmHost } from '@/components/layout';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://oneallhost.com'),

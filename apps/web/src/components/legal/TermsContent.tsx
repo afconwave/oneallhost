@@ -1,8 +1,8 @@
 'use client';
 
 import React from 'react';
-import { Header } from '../Header';
-import { Footer } from '../Footer';
+import { Header } from '@/components/layout';
+import { Footer } from '@/components/layout';
 import { Scale, FileText, Globe, Lock, AlertCircle, ShieldCheck } from 'lucide-react';
 
 export const TermsContent: React.FC = () => {

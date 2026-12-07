@@ -1,7 +1,7 @@
 'use client';
 
 import React, { Suspense } from 'react';
-import { BillingPanelView } from '@/components/onepanel/BillingPanelView';
+import { BillingPanelView } from '@/components/onepanel/billing';
 
 export default function BillingManagementPage() {
   return (

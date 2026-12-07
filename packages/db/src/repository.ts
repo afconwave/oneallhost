@@ -176,6 +176,20 @@ export interface AgentTaskRecord {
   updatedAt: string;
 }
 
+export interface PasskeyCredentialRecord {
+  id: string;
+  userId: string;
+  credentialId: string;
+  publicKeyPem: string;
+  coseAlg: number;
+  counter: number;
+  transports: string[];
+  deviceLabel: string;
+  aaguid: string;
+  createdAt: string;
+  lastUsedAt?: string;
+}
+
 class SupabaseDatabaseEngine {
   // Resilient memory cache backing live Supabase sync
   private usersCache: Map<string, UserRecord> = new Map();
@@ -189,6 +203,7 @@ class SupabaseDatabaseEngine {
   private promosCache: PromoCampaignRecord[] = [];
   private hostingCache: HostingAccountRecord[] = [];
   private agentTasksCache: AgentTaskRecord[] = [];
+  private passkeysCache: PasskeyCredentialRecord[] = [];
   private localStateDir = path.join(os.tmpdir(), 'oneallhost-db-state');
   private pricingCache: any = {
     domain_extensions: [
@@ -301,6 +316,8 @@ class SupabaseDatabaseEngine {
     if (Array.isArray(hosting)) this.hostingCache = hosting;
     const tasks = this.readSnapshot<AgentTaskRecord[]>('agent_tasks');
     if (Array.isArray(tasks)) this.agentTasksCache = tasks;
+    const passkeys = this.readSnapshot<PasskeyCredentialRecord[]>('passkeys');
+    if (Array.isArray(passkeys)) this.passkeysCache = passkeys;
   }
 
   // --- Users & Wallet ---
@@ -1668,6 +1685,139 @@ class SupabaseDatabaseEngine {
         } catch {}
       }
       return this.agentTasksCache.length < before;
+    },
+  };
+
+  // --- WebAuthn Passkeys (Fingerprint / Face ID / Hardware Keys) ---
+  public passkeysRepo = {
+    listByUser: async (userId: string): Promise<PasskeyCredentialRecord[]> => {
+      if (isSupabaseConfigured) {
+        try {
+          const { data } = await supabase
+            .from('passkeys')
+            .select('*')
+            .eq('user_id', userId)
+            .order('created_at', { ascending: false });
+          if (data && data.length > 0) {
+            return data.map((row: any) => ({
+              id: row.id,
+              userId: row.user_id,
+              credentialId: row.credential_id,
+              publicKeyPem: row.public_key_pem,
+              coseAlg: Number(row.cose_alg),
+              counter: Number(row.counter || 0),
+              transports: Array.isArray(row.transports) ? row.transports : ['internal'],
+              deviceLabel: row.device_label || 'Platform Passkey',
+              aaguid: row.aaguid || '',
+              createdAt: row.created_at,
+              lastUsedAt: row.last_used_at || undefined,
+            }));
+          }
+        } catch (err) {
+          console.error('[Supabase passkeys.listByUser]', err);
+        }
+      }
+      return this.passkeysCache
+        .filter((p) => p.userId === userId)
+        .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
+    },
+
+    findByCredentialId: async (credentialId: string): Promise<PasskeyCredentialRecord | undefined> => {
+      if (isSupabaseConfigured) {
+        try {
+          const { data } = await supabase
+            .from('passkeys')
+            .select('*')
+            .eq('credential_id', credentialId)
+            .limit(1);
+          if (data && data[0]) {
+            const row: any = data[0];
+            return {
+              id: row.id,
+              userId: row.user_id,
+              credentialId: row.credential_id,
+              publicKeyPem: row.public_key_pem,
+              coseAlg: Number(row.cose_alg),
+              counter: Number(row.counter || 0),
+              transports: Array.isArray(row.transports) ? row.transports : ['internal'],
+              deviceLabel: row.device_label || 'Platform Passkey',
+              aaguid: row.aaguid || '',
+              createdAt: row.created_at,
+              lastUsedAt: row.last_used_at || undefined,
+            };
+          }
+        } catch (err) {
+          console.error('[Supabase passkeys.findByCredentialId]', err);
+        }
+      }
+      return this.passkeysCache.find((p) => p.credentialId === credentialId);
+    },
+
+    create: async (
+      input: Omit<PasskeyCredentialRecord, 'id' | 'createdAt' | 'lastUsedAt'>
+    ): Promise<PasskeyCredentialRecord> => {
+      const now = new Date().toISOString();
+      const record: PasskeyCredentialRecord = {
+        ...input,
+        id: `pk-${Date.now()}-${Math.floor(100 + Math.random() * 900)}`,
+        createdAt: now,
+      };
+      if (isSupabaseConfigured) {
+        try {
+          await supabase.from('passkeys').insert({
+            id: record.id,
+            user_id: record.userId,
+            credential_id: record.credentialId,
+            public_key_pem: record.publicKeyPem,
+            cose_alg: record.coseAlg,
+            counter: record.counter,
+            transports: record.transports,
+            device_label: record.deviceLabel,
+            aaguid: record.aaguid,
+          });
+        } catch (err) {
+          console.error('[Supabase passkeys.create]', err);
+        }
+      }
+      this.passkeysCache = this.passkeysCache.filter((p) => p.credentialId !== record.credentialId);
+      this.passkeysCache.unshift(record);
+      this.writeSnapshot('passkeys', this.passkeysCache);
+      return record;
+    },
+
+    touchUsage: async (credentialId: string, counter: number): Promise<void> => {
+      const now = new Date().toISOString();
+      const item = this.passkeysCache.find((p) => p.credentialId === credentialId);
+      if (item) {
+        item.counter = counter;
+        item.lastUsedAt = now;
+        this.writeSnapshot('passkeys', this.passkeysCache);
+      }
+      if (isSupabaseConfigured) {
+        try {
+          await supabase
+            .from('passkeys')
+            .update({ counter, last_used_at: now })
+            .eq('credential_id', credentialId);
+        } catch (err) {
+          console.error('[Supabase passkeys.touchUsage]', err);
+        }
+      }
+    },
+
+    delete: async (id: string, userId: string): Promise<boolean> => {
+      const before = this.passkeysCache.length;
+      this.passkeysCache = this.passkeysCache.filter((p) => !(p.id === id && p.userId === userId));
+      this.writeSnapshot('passkeys', this.passkeysCache);
+      if (isSupabaseConfigured) {
+        try {
+          await supabase.from('passkeys').delete().eq('id', id).eq('user_id', userId);
+          return true;
+        } catch (err) {
+          console.error('[Supabase passkeys.delete]', err);
+        }
+      }
+      return this.passkeysCache.length < before;
     },
   };
 

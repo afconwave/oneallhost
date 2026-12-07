@@ -1,8 +1,8 @@
 'use client';
 
 import React from 'react';
-import { Header } from '../Header';
-import { Footer } from '../Footer';
+import { Header } from '@/components/layout';
+import { Footer } from '@/components/layout';
 import { Shield, Eye, Lock, FileText } from 'lucide-react';
 
 export const DataDisclosureContent: React.FC = () => {
